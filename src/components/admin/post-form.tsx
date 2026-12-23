@@ -132,7 +132,7 @@ export function PostForm({ id, initial, categories, authors, otherPosts }: PostF
             </div>
           )}
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button type="submit" disabled={pending} className="inline-flex min-h-10 items-center rounded-lg bg-accent px-5 text-sm font-medium text-white hover:bg-[#f5343c] disabled:opacity-60">
+            <button type="submit" disabled={pending} className="inline-flex min-h-10 items-center rounded-lg bg-accent-fill px-5 text-sm font-medium text-white hover:bg-[#C81F26] disabled:opacity-60">
               {pending ? "Saving…" : saveLabel}
             </button>
             {postId && <Link href={`/admin/blog/${postId}/preview`} target="_blank" className="text-sm text-muted underline-offset-4 hover:text-white hover:underline">Preview ↗</Link>}

@@ -45,7 +45,7 @@ export function AuthCard({ title, subtitle, children }: { title: string; subtitl
 
 export function Submit({ pending, children }: { pending: boolean; children: React.ReactNode }) {
   return (
-    <button type="submit" disabled={pending} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-6 font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3)] transition hover:bg-[#f5343c] active:scale-[0.99] disabled:opacity-60">
+    <button type="submit" disabled={pending} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent-fill px-6 font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3)] transition hover:bg-[#C81F26] active:scale-[0.99] disabled:opacity-60">
       {pending ? "Please wait…" : children}
     </button>
   );

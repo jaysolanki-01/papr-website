@@ -1,0 +1,27 @@
+# Launch checklist
+
+Things only you can do, or that need real services. None of these are done by the code.
+
+## Must do before opening registration
+- [ ] **Pick the Supabase project** for Papr, set `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` (and `NEXT_PUBLIC_SITE_URL`, `SIGNUP_HASH_SECRET`) in the host's environment settings.
+- [ ] Run migrations `0001`, `0002`, `0003` in order; promote the first admin.
+- [ ] Supabase Auth: **Confirm email ON**, password minimum 10 with lower/upper/digit, Site URL + redirect URLs (`/auth/callback`), custom SMTP, branded email templates. Details: `docs/AUTH.md`.
+- [ ] **Do a real end-to-end test**: sign up with a real inbox, click the link, confirm the trial appears on `/account`, then try a duplicate email variant and confirm no second trial. (Only tested so far against a stub and a scratch database.)
+- [ ] Publish reviewed **Terms** and **Privacy Policy** text (Admin → Site content). Sign-up links to both.
+- [ ] Test RLS with a real non-admin account: they must not read/write other people's data or admin tables.
+
+## Content and brand
+- [ ] Supply the logo (the "Papr." wordmark is temporary) and an Open Graph image.
+- [ ] Confirm pricing, plan features and the annual discount (`annualDiscountPercent` is `null` until you decide).
+- [ ] Review the Enterprise CTA target (currently sarvopaya.com) and add a Contact page if wanted.
+- [ ] Only add testimonials/customer claims that are real; the section hides itself when empty.
+- [ ] Keep the Claude demo labelled illustrative; make no Anthropic partnership claims.
+
+## Not built yet
+- Subscription checkout/activation (needs a billing provider; trial expiry, plan list and data preservation are ready).
+- The customer workspace itself; gate features with `canUsePaidFeatures` in `src/lib/trial.ts`.
+
+## Operational
+- [ ] Deploy with a production domain and HTTPS; confirm `robots.txt` / `sitemap.xml` show the real domain.
+- [ ] Submit the sitemap to Google Search Console.
+- [ ] Consider monitoring and a plan for stronger repeat-trial abuse prevention (phone verification) if needed.

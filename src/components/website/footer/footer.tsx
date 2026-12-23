@@ -18,7 +18,7 @@ export async function Footer() {
             <ul className="space-y-2">
               {c.links.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-sm text-muted transition-colors hover:text-white">{l.label}</Link>
+                  <Link href={l.href} className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white lg:min-h-8">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -30,7 +30,7 @@ export async function Footer() {
           <p>{f.copyright}</p>
           <p>
             Papr by Sarvopaya · Built by{" "}
-            <a href={siteConfig.builder.url} className="text-white underline-offset-4 hover:underline" rel="noopener">
+            <a href={siteConfig.builder.url} className="text-white underline underline-offset-4" rel="noopener">
               {siteConfig.builder.name}
             </a>
           </p>

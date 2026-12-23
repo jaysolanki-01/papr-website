@@ -21,7 +21,7 @@ const kpis = [
   ["Payments received", formatINR(412000)],
 ];
 
-const statusTone = (s: string) => (s === "Overdue" ? "text-accent" : "text-muted");
+const statusTone = (s: string) => (s === "Overdue" ? "text-accent-text" : "text-muted");
 
 export function ProductPreview() {
   return (

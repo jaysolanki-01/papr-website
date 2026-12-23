@@ -8,7 +8,7 @@ export function Logo({ className, tone = "dark" }: { className?: string; tone?: 
       href="/"
       aria-label="Papr home"
       className={cn(
-        "inline-flex items-baseline text-[1.35rem] font-bold tracking-tight",
+        "inline-flex min-h-11 items-center text-[1.35rem] font-bold tracking-tight",
         tone === "dark" ? "text-white" : "text-black",
         className,
       )}

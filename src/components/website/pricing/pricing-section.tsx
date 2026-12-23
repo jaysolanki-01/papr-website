@@ -13,7 +13,7 @@ const options: { value: Interval; label: string }[] = [
   { value: "annual", label: "Annual" },
 ];
 
-export function PricingSection({ pricing, trialDays }: { pricing: PricingData; trialDays: number }) {
+export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = "h3" }: { pricing: PricingData; trialDays: number; planHeading?: "h2" | "h3" }) {
   const [interval, setInterval] = useState<Interval>("monthly");
   const reduce = useReducedMotion();
   const groupId = useId();
@@ -72,9 +72,9 @@ export function PricingSection({ pricing, trialDays }: { pricing: PricingData; t
               )}
             >
               {plan.popular && (
-                <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-medium text-white">Most popular</span>
+                <span className="absolute -top-3 left-6 rounded-full bg-accent-fill px-3 py-1 text-xs font-medium text-white">Most popular</span>
               )}
-              <h3 className="text-lg font-semibold">{plan.name}</h3>
+              <PlanHeading className="text-lg font-semibold">{plan.name}</PlanHeading>
               <p className="mt-1 min-h-10 text-sm text-muted">{plan.description}</p>
               <div className="mt-5 min-h-[4.5rem]">
                 {d.kind === "custom" ? (

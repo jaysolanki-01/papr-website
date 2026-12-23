@@ -17,20 +17,20 @@ export function InvoiceSheet({ compact = false, className }: { compact?: boolean
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4 text-[0.72rem] leading-relaxed">
         <div>
-          <p className="text-neutral-400">From</p>
+          <p className="text-neutral-500">From</p>
           <p className="font-semibold">{inv.from.name}</p>
           <p className="text-neutral-500">{inv.from.detail}</p>
           {!compact && <p className="text-neutral-500">GSTIN {inv.from.gstin}</p>}
         </div>
         <div>
-          <p className="text-neutral-400">Billed to</p>
+          <p className="text-neutral-500">Billed to</p>
           <p className="font-semibold">{inv.to.name}</p>
           <p className="text-neutral-500">{inv.to.detail}</p>
         </div>
       </div>
       <table className="mt-4 w-full text-[0.72rem]">
         <thead>
-          <tr className="border-b border-neutral-200 text-left text-neutral-400">
+          <tr className="border-b border-neutral-200 text-left text-neutral-500">
             <th className="pb-1.5 font-normal">Item</th>
             <th className="pb-1.5 text-right font-normal">Amount</th>
           </tr>

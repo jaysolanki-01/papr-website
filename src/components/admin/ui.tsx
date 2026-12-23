@@ -31,7 +31,7 @@ export function SubmitButton({ children, pendingText = "Saving…", variant = "p
       disabled={pending}
       className={cn(
         "inline-flex min-h-10 items-center justify-center rounded-lg px-4 text-sm font-medium transition-opacity disabled:opacity-60",
-        variant === "primary" && "bg-accent text-white hover:bg-[#f5343c]",
+        variant === "primary" && "bg-accent-fill text-white hover:bg-[#C81F26]",
         variant === "danger" && "border border-accent/50 text-accent hover:bg-accent/10",
         variant === "plain" && "border border-border text-white hover:bg-white/5",
       )}

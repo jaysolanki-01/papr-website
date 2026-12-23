@@ -13,7 +13,7 @@ export default async function Preview({ params }: { params: Promise<{ id: string
   const post = toPost(data);
   return (
     <div className="-m-5 sm:-m-8">
-      <p className="bg-accent px-4 py-2 text-center text-sm font-medium text-white">Preview — visitors see this only once the article is published.</p>
+      <p className="bg-accent-fill px-4 py-2 text-center text-sm font-medium text-white">Preview — visitors see this only once the article is published.</p>
       <ArticleView post={post} related={[]} preview />
     </div>
   );

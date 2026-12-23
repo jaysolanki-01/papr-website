@@ -20,7 +20,7 @@ export default async function AdminBlog() {
     <div className="max-w-5xl">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Blog</h1>
-        <Link href="/admin/blog/new" className="inline-flex min-h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-[#f5343c]">New article</Link>
+        <Link href="/admin/blog/new" className="inline-flex min-h-10 items-center rounded-lg bg-accent-fill px-4 text-sm font-medium text-white hover:bg-[#C81F26]">New article</Link>
       </div>
       {!posts?.length ? (
         <p className="mt-8 rounded-xl border border-dashed border-border p-10 text-center text-muted">No articles yet. Create your first one.</p>

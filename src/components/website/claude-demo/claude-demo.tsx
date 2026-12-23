@@ -56,7 +56,7 @@ export function ClaudeDemo() {
                 key={s.title}
                 className={cn(
                   "flex items-start gap-3 rounded-xl px-3 py-2.5 transition-all duration-500",
-                  complete || active ? "opacity-100" : "opacity-30",
+                  complete || active ? "text-white" : "text-muted",
                   active && "bg-white/[0.04]",
                 )}
               >
@@ -70,7 +70,7 @@ export function ClaudeDemo() {
                 </span>
                 <span className="text-sm">
                   <span className="font-medium">{s.title}</span>
-                  <span className="block text-muted">{s.detail}</span>
+                  <span className={cn("block", complete || active ? "text-muted" : "text-[#8a8a8a]")}>{s.detail}</span>
                 </span>
               </li>
             );
@@ -109,7 +109,7 @@ export function ClaudeDemo() {
               <InvoiceSheet />
               <div className="glass mt-3 flex items-center justify-between rounded-2xl px-4 py-3">
                 <span className="text-sm text-white/90">{finished ? "Draft ready for your review" : "Finishing up…"}</span>
-                <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">Draft</span>
+                <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-text">Draft</span>
               </div>
             </motion.div>
           ) : (

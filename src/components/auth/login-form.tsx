@@ -40,7 +40,7 @@ export function LoginForm({ configured, next, linkError }: { configured: boolean
       <Field id="password" label="Password" error={errors.password?.message}>
         <PasswordInput id="password" autoComplete="current-password" invalid={!!errors.password} {...register("password")} />
       </Field>
-      <div className="text-right text-sm"><Link href="/forgot-password" className="text-muted underline-offset-4 hover:text-white hover:underline">Forgot password?</Link></div>
+      <div className="text-right text-sm"><Link href="/forgot-password" className="inline-block py-3 text-muted underline-offset-4 hover:text-white hover:underline">Forgot password?</Link></div>
       <Submit pending={pending}>Sign in</Submit>
     </form>
   );

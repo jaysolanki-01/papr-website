@@ -114,7 +114,7 @@ export function ContentForm({ contentKey, fields, initial }: { contentKey: strin
     >
       <Card><Fields fields={fields} prefix="" ctx={ctx} /></Card>
       <div className="sticky bottom-0 -mx-5 flex items-center gap-4 border-t border-border bg-black/90 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8">
-        <button type="submit" disabled={pending} className="inline-flex min-h-10 items-center rounded-lg bg-accent px-5 text-sm font-medium text-white hover:bg-[#f5343c] disabled:opacity-60">
+        <button type="submit" disabled={pending} className="inline-flex min-h-10 items-center rounded-lg bg-accent-fill px-5 text-sm font-medium text-white hover:bg-[#C81F26] disabled:opacity-60">
           {pending ? "Saving…" : "Save changes"}
         </button>
         {result?.ok && <Notice tone="success">Saved. The website updates within moments.</Notice>}

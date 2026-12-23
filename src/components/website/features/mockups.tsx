@@ -101,7 +101,7 @@ export function PaymentsMock() {
             <span className="min-w-0 truncate">{name}</span>
             <span className="flex shrink-0 items-center gap-3">
               <span className="tabular-nums text-muted">{formatINR(amt)}</span>
-              <span className={cn("text-xs", st === "Overdue" ? "text-accent" : "text-muted")}>{st}</span>
+              <span className={cn("text-xs", st === "Overdue" ? "text-accent-text" : "text-muted")}>{st}</span>
             </span>
           </li>
         ))}

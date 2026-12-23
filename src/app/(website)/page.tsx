@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/website/hero/hero";
 import { ClaudeSection } from "@/components/website/claude-demo";
 import { Features } from "@/components/website/features/features";
@@ -27,3 +28,5 @@ export default function HomePage() {
     </>
   );
 }
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };

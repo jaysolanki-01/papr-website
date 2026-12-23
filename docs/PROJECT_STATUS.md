@@ -18,6 +18,16 @@ Admin sign-in with admin-only access, blog CRUD (draft / publish / schedule / pr
 Signup (validation, password rules, terms, phone optional), email verification with resend, login (unverified handling), forgot/reset password, `/account` with trial countdown / expired / not-eligible states, 7-day trial created by a database trigger on verification, one-trial-per-person/company controls, sign-up rate limit, disposable-email refusal, `/terms` and `/privacy` (CMS text), Login link in navigation, migration `0003_trial.sql`.
 **Verification:** migration run on a scratch Postgres 16 (trial timing, duplicate-trial blocking, rate limit, users can't edit trials); full flows driven in a browser against a stub of Supabase Auth (validation, verify, resend, rate limit, wrong/unverified/valid login, open-redirect blocked, account states, forgot/reset, bad callback, mobile overflow); `scripts/check-trial.ts` unit checks. **Not yet verified against real Supabase:** actual email delivery, the PKCE verification link, and Supabase's own password policy.
 
+## Phase 5 — done
+Measured, not assumed (production build, local):
+- **Accessibility:** axe-core (WCAG 2.0/2.1 A+AA + best practices) on 8 pages × desktop and mobile — 0 violations after fixes. Fixes made: white-on-red buttons darkened slightly (`--color-accent-fill`, 4.24→4.7:1), small red/grey text lightened, invoice-sheet greys, always-underlined in-text links, `/pricing` now has an `<h1>` with a correct heading order, 44px tap targets for logo and footer links on touch widths.
+- **Lighthouse (headless):** Accessibility 100, Best Practices 100, SEO 100 on `/` and `/pricing`; Performance 99–100 (mobile LCP 0.8–0.9 s, CLS 0, TBT 100–130 ms; desktop LCP 0.2 s). `/signup` SEO scores 63 by design (it is `noindex`).
+- **SEO:** one `<h1>` per page, titles/descriptions/Open Graph, canonicals (added to `/`), FAQPage JSON-LD, `robots.txt` blocks `/admin`, sitemap includes `/terms` and `/privacy`.
+- **Keyboard & motion:** nav focus rings, pricing toggle arrow keys, FAQ Enter/Space, `prefers-reduced-motion` shows content and the final demo state instantly.
+- **Responsive:** no horizontal overflow at 320/360/390/768/1024/1440 on home, pricing, blog, signup and login.
+- `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm check:logic` (40 checks) pass.
+- Not measured: real-device testing, screen-reader listening tests, Lighthouse against a deployed URL with real network and a populated blog. See `docs/LAUNCH_CHECKLIST.md`.
+
 ## Deliberately not yet built
 - Enterprise CTA currently links to sarvopaya.com (no contact route yet).
 - Contact page/link (no route yet). Terms and Privacy pages exist but have no text until you add it in the CMS.

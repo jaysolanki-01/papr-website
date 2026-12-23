@@ -33,7 +33,7 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
     <div>
       <div className="flex flex-wrap items-center gap-3">
         <input ref={fileRef} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} onChange={(e) => onFiles(e.target.files)} />
-        <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-[#f5343c] disabled:opacity-60">
+        <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-accent-fill px-4 text-sm font-medium text-white hover:bg-[#C81F26] disabled:opacity-60">
           <ImageUp size={16} /> {busy ? "Uploading…" : "Upload images"}
         </button>
         <span className="text-xs text-muted">JPG, PNG, WebP, GIF or AVIF. Up to 5 MB each.</span>
