@@ -63,3 +63,19 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Article body (CMS-authored HTML). */
+.prose-papr { font-size: 1.0625rem; line-height: 1.75; color: #d4d4d4; overflow-wrap: anywhere; }
+.prose-papr > * + * { margin-top: 1.25em; }
+.prose-papr h2 { color: #fff; font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin-top: 2.2em; }
+.prose-papr h3 { color: #fff; font-size: 1.3rem; font-weight: 600; margin-top: 1.8em; }
+.prose-papr a { color: #fff; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+.prose-papr ul, .prose-papr ol { padding-left: 1.4em; }
+.prose-papr ul { list-style: disc; } .prose-papr ol { list-style: decimal; }
+.prose-papr li + li { margin-top: 0.4em; }
+.prose-papr blockquote { border-left: 2px solid var(--color-accent); padding-left: 1.1em; color: #fff; }
+.prose-papr img { border-radius: 12px; border: 1px solid var(--color-border); max-width: 100%; height: auto; }
+.prose-papr pre, .prose-papr code { font-family: var(--font-mono); font-size: 0.9em; }
+.prose-papr pre { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 1em; overflow-x: auto; }
+.prose-papr table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose-papr th, .prose-papr td { border: 1px solid var(--color-border); padding: 0.5em 0.8em; text-align: left; }

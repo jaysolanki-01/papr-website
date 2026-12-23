@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "clsx": "^2.1.1",
     "geist": "^1.10.0",
     "lucide-react": "^1.96.0",
