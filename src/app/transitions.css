@@ -65,6 +65,8 @@
 }
 .t-shake, .t-shake-invalid[aria-invalid="true"] { animation: t-input-shake 280ms var(--shake-ease); }
 
+@keyframes connect-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 @media (prefers-reduced-motion: reduce) {
   .t-dropdown, .t-panel, .t-backdrop, .t-acc-content, .t-acc-chevron, .t-shake, .t-shake-invalid { animation: none !important; transition: none !important; }
 }

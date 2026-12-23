@@ -31,6 +31,10 @@ Measured, not assumed (production build, local):
 ## UI libraries pass — done (see docs/THIRD_PARTY.md)
 Ark UI (nav dialog, FAQ accordion, billing toggle, account menu), transitions.dev motion, EvilCharts area chart in the product preview, BoardUI-style stat cards + progress on `/account`. Verified in a browser: Escape/focus-return/link-close on the nav sheet, ArrowRight on the billing toggle, FAQ Enter/Space, account menu keyboard use and sign-out, error shake, reduced motion disables animations; axe 0 violations (8 pages x 2 widths); Lighthouse mobile perf 99 (chart library deferred until near viewport). `kobra.systems` was requested but is not yet used (see report).
 
+## Connect-to-Claude walkthrough — done
+New homepage section `#connect` (after the Claude demo): five steps, animated. Autoplays only while on screen, pauses on hover/focus or with the Pause button, any step can be clicked, a real "Copy address" button copies the connector URL, and with reduced motion it never autoplays and shows final states instantly. Wording, sub-steps, connector URL and example questions are editable in Admin → Site content → "Homepage: connect to Claude" (`home.connect`); the small interface pictures are illustrative, fixed and labelled. Includes the "not affiliated with Anthropic" line.
+Verified in a browser (autoplay, click, pause, copy, reduced motion, 390px no overflow); axe 0 violations; Lighthouse mobile perf 98 / a11y 100 / SEO 100.
+
 ## Deliberately not yet built
 - Enterprise CTA currently links to sarvopaya.com (no contact route yet).
 - Contact page/link (no route yet). Terms and Privacy pages exist but have no text until you add it in the CMS.

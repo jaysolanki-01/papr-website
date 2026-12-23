@@ -32,6 +32,15 @@ const features = z.object({
   items: z.array(z.object({ mockup: z.enum(FEATURE_MOCKUPS.map((m) => m.value) as [string, ...string[]]), title: z.string().min(1), body: z.string().min(1) })),
 });
 const how = z.object({ title: z.string().min(1), steps: z.array(z.object({ title: z.string().min(1), body: z.string().min(1) })) });
+const connect = z.object({
+  eyebrow: z.string(),
+  title: z.string().min(1),
+  intro: z.string(),
+  steps: z.array(z.object({ title: z.string().min(1), body: z.string(), details: z.string() })),
+  connectorUrl: z.string().min(1),
+  successTitle: z.string(),
+  prompts: z.array(z.string()),
+});
 const cta = z.object({ title: z.string().min(1), body: z.string(), button: z.string().min(1) });
 const pricingIntro = z.object({ eyebrow: z.string(), title: z.string().min(1), intro: z.string() });
 const pricingData = z.object({
@@ -168,6 +177,39 @@ export const specs = {
         { name: "title", label: "Title", type: "text" },
         { name: "body", label: "Description", type: "textarea" },
       ] },
+    ] satisfies FieldDef[],
+  },
+  "home.connect": {
+    title: "Homepage: connect to Claude",
+    description: "The animated walkthrough. Edit the wording, URL and example questions here. The small interface pictures beside each step are illustrative and fixed (they follow the step order).",
+    schema: connect,
+    defaults: {
+      eyebrow: "Setup",
+      title: "How to connect Papr to Claude AI",
+      intro: "Five short steps, and Claude can answer questions about your business.",
+      steps: [
+        { title: "Get your access token from Papr", body: "Create a token in your Papr settings.", details: "Log in to papr.sarvopaya.com\nGo to Settings → Claude AI\nClick “Generate Token”\nCopy the token shown" },
+        { title: "Open Claude.ai settings", body: "Go to claude.ai → profile icon → Settings → Connectors.", details: "" },
+        { title: "Add a custom connector", body: "Click “Add custom connector” and enter the Papr address below.", details: "" },
+        { title: "Enter your token", body: "When prompted for an API key or access token, paste the token you copied from Papr settings.", details: "" },
+        { title: "You’re connected!", body: "Ask Claude anything about your business.", details: "" },
+      ],
+      connectorUrl: "https://papr.sarvopaya.com/api/mcp",
+      successTitle: "Try asking",
+      prompts: ["What are my pending invoices?", "Show me overdue payments", "Summarise my finances this month", "List my open proposals"],
+    },
+    fields: [
+      { name: "eyebrow", label: "Small label above the heading", type: "text" },
+      { name: "title", label: "Heading", type: "text" },
+      { name: "intro", label: "Intro", type: "textarea" },
+      { name: "steps", label: "Steps (keep the order: token, Claude settings, connector, paste token, connected)", type: "list", itemLabel: "Step", fields: [
+        { name: "title", label: "Title", type: "text" },
+        { name: "body", label: "Description", type: "textarea" },
+        { name: "details", label: "Sub-steps (one per line, optional)", type: "textarea" },
+      ] },
+      { name: "connectorUrl", label: "Connector address people paste into Claude", type: "text" },
+      { name: "successTitle", label: "Heading above example questions", type: "text" },
+      { name: "prompts", label: "Example questions (one per line)", type: "lines" },
     ] satisfies FieldDef[],
   },
   "home.cta": {
