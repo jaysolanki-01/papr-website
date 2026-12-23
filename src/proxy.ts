@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Keeps the Supabase session fresh and bounces signed-out visitors away from /admin.
+ * Keeps the Supabase session fresh and bounces signed-out visitors away from /admin and /account.
  * This is a first gate only: every admin page and action re-checks admin rights on the server.
  */
 export async function proxy(request: NextRequest) {
@@ -23,14 +23,14 @@ export async function proxy(request: NextRequest) {
   });
   const { data } = await supabase.auth.getUser();
 
-  const isLogin = request.nextUrl.pathname === "/admin/login";
-  if (!data.user && !isLogin) {
+  const path = request.nextUrl.pathname;
+  if (!data.user && path !== "/admin/login") {
     const to = request.nextUrl.clone();
-    to.pathname = "/admin/login";
-    to.search = "";
+    to.pathname = path.startsWith("/admin") ? "/admin/login" : "/login";
+    to.search = path.startsWith("/admin") ? "" : `?next=${encodeURIComponent(path)}`;
     return NextResponse.redirect(to);
   }
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/account"] };

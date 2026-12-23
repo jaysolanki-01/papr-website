@@ -1,0 +1,110 @@
+"use server";
+
+import { createHash } from "node:crypto";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { siteConfig } from "@/config/site";
+import { safeNext } from "@/lib/auth/safe-next";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { createSupabaseServer } from "@/lib/supabase/server";
+import { forgotSchema, loginSchema, resetSchema, signUpSchema, type ForgotInput, type LoginInput, type ResetInput, type SignUpInput } from "@/lib/validations/auth";
+import { isDisposableEmail } from "@/lib/validations/email-domains";
+
+export type AuthResult = { ok: true } | { ok: false; error: string; field?: "email" | "password" | "confirm" | "unverified" };
+
+const NOT_CONFIGURED: AuthResult = { ok: false, error: "Account services are not connected yet, so this can’t be completed right now." };
+const GENERIC: AuthResult = { ok: false, error: "Something went wrong. Please try again." };
+
+async function origin() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https");
+  return host ? `${proto}://${host}` : siteConfig.url;
+}
+
+async function ipHash() {
+  const h = await headers();
+  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+  return createHash("sha256").update(`${process.env.SIGNUP_HASH_SECRET ?? "papr"}:${ip}`).digest("hex");
+}
+
+export async function signUp(input: SignUpInput): Promise<AuthResult> {
+  if (!isSupabaseConfigured) return NOT_CONFIGURED;
+  const parsed = signUpSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  const v = { ...parsed.data, email: parsed.data.email.toLowerCase() };
+
+  if (isDisposableEmail(v.email)) return { ok: false, field: "email", error: "Please use a permanent email address. Temporary email services aren’t supported." };
+
+  const supabase = await createSupabaseServer();
+  const { data: allowed, error: rateError } = await supabase.rpc("register_signup_attempt", { p_ip_hash: await ipHash() });
+  if (rateError) return GENERIC;
+  if (allowed === false) return { ok: false, error: "Too many sign-up attempts from your network. Please try again in an hour." };
+
+  const { error } = await supabase.auth.signUp({
+    email: v.email,
+    password: v.password,
+    options: {
+      emailRedirectTo: `${await origin()}/auth/callback?next=/account`,
+      data: { full_name: v.fullName, company: v.company, phone: v.phone },
+    },
+  });
+  if (error) {
+    if (error.code === "weak_password") return { ok: false, field: "password", error: "That password is too easy to guess. Try a longer, less common one." };
+    if (error.code === "over_email_send_rate_limit") return { ok: false, error: "We’ve sent several emails recently. Please wait a few minutes and try again." };
+    return GENERIC;
+  }
+  // Supabase answers identically for new and already-registered addresses, so we never reveal which accounts exist.
+  return { ok: true };
+}
+
+export async function resendVerification(email: string): Promise<AuthResult> {
+  if (!isSupabaseConfigured) return NOT_CONFIGURED;
+  const parsed = forgotSchema.safeParse({ email });
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  const supabase = await createSupabaseServer();
+  const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data.email.toLowerCase(), options: { emailRedirectTo: `${await origin()}/auth/callback?next=/account` } });
+  if (error?.code === "over_email_send_rate_limit") return { ok: false, error: "Please wait a minute before requesting another email." };
+  return error ? GENERIC : { ok: true };
+}
+
+export async function login(input: LoginInput, next?: string): Promise<AuthResult> {
+  if (!isSupabaseConfigured) return NOT_CONFIGURED;
+  const parsed = loginSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  const supabase = await createSupabaseServer();
+  const { error } = await supabase.auth.signInWithPassword({ email: parsed.data.email.toLowerCase(), password: parsed.data.password });
+  if (error) {
+    if (error.code === "email_not_confirmed") return { ok: false, field: "unverified", error: "Please verify your email address first. We can send the link again." };
+    return { ok: false, error: "Incorrect email or password." };
+  }
+  redirect(safeNext(next));
+}
+
+export async function requestPasswordReset(input: ForgotInput): Promise<AuthResult> {
+  if (!isSupabaseConfigured) return NOT_CONFIGURED;
+  const parsed = forgotSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  const supabase = await createSupabaseServer();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email.toLowerCase(), { redirectTo: `${await origin()}/auth/callback?next=/reset-password` });
+  if (error?.code === "over_email_send_rate_limit") return { ok: false, error: "Please wait a minute before requesting another email." };
+  // Same answer whether or not the address has an account.
+  return { ok: true };
+}
+
+export async function updatePassword(input: ResetInput): Promise<AuthResult> {
+  if (!isSupabaseConfigured) return NOT_CONFIGURED;
+  const parsed = resetSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  const supabase = await createSupabaseServer();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { ok: false, error: "This reset link has expired. Request a new one." };
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return error.code === "weak_password" ? { ok: false, field: "password", error: "That password is too easy to guess. Try a longer, less common one." } : GENERIC;
+  redirect("/account");
+}
+
+export async function logout() {
+  if (isSupabaseConfigured) await (await createSupabaseServer()).auth.signOut();
+  redirect("/login");
+}

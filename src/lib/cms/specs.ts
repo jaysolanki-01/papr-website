@@ -64,6 +64,7 @@ const faqs = z.object({ items: z.array(z.object({ question: z.string().min(1), a
 const testimonials = z.object({
   items: z.array(z.object({ quote: z.string().min(1), name: z.string().min(1), role: z.string(), company: z.string() })),
 });
+const legal = z.object({ title: z.string().min(1), body: z.string() });
 const seo = z.object({
   defaultTitle: z.string(),
   description: z.string().max(300),
@@ -269,7 +270,8 @@ export const specs = {
           { label: "Pricing", href: "/pricing" },
         ] },
         { title: "Resources", links: [{ label: "Blog", href: "/blog" }] },
-        { title: "Get started", links: [{ label: "Start free trial", href: "/signup" }] },
+        { title: "Get started", links: [{ label: "Start free trial", href: "/signup" }, { label: "Sign in", href: "/login" }] },
+        { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms and Conditions", href: "/terms" }] },
       ],
       copyright: "",
     },
@@ -303,6 +305,26 @@ export const specs = {
       { name: "role", label: "Role", type: "text" },
       { name: "company", label: "Company", type: "text" },
     ] }] satisfies FieldDef[],
+  },
+  "legal.terms": {
+    title: "Terms and Conditions",
+    description: "Shown at /terms and linked from sign-up. Supply your own reviewed legal text. Leave a blank line between paragraphs; start a line with ## for a heading.",
+    schema: legal,
+    defaults: { title: "Terms and Conditions", body: "" },
+    fields: [
+      { name: "title", label: "Page title", type: "text" },
+      { name: "body", label: "Text", type: "textarea" },
+    ] satisfies FieldDef[],
+  },
+  "legal.privacy": {
+    title: "Privacy Policy",
+    description: "Shown at /privacy and linked from sign-up. Supply your own reviewed legal text. Leave a blank line between paragraphs; start a line with ## for a heading.",
+    schema: legal,
+    defaults: { title: "Privacy Policy", body: "" },
+    fields: [
+      { name: "title", label: "Page title", type: "text" },
+      { name: "body", label: "Text", type: "textarea" },
+    ] satisfies FieldDef[],
   },
   "site.seo": {
     title: "SEO settings",

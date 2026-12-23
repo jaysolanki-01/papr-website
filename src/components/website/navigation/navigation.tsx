@@ -61,6 +61,7 @@ export function Navigation({ links }: { links: NavLink[] }) {
           ))}
         </ul>
         <div className="hidden items-center gap-2 md:flex">
+          <Link href="/login" className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-white">Login</Link>
           <Button href="/signup" className="min-h-10 px-5 text-sm">
             Start free trial
           </Button>
@@ -107,6 +108,7 @@ export function Navigation({ links }: { links: NavLink[] }) {
                 </motion.li>
               ))}
             </ul>
+            <Link href="/login" onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-medium text-white hover:bg-white/5">Login</Link>
             <Button href="/signup" onClick={() => setOpen(false)} className="mt-2 w-full">
               Start free trial
             </Button>
