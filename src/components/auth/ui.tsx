@@ -17,7 +17,7 @@ export function Field({ id, label, error, hint, children }: { id: string; label:
 }
 
 export const TextInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function TextInput({ invalid, className, id, ...p }, ref) {
-  return <input ref={ref} id={id} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined} className={cn(inputCls, "min-h-11", invalid && "border-accent", className)} {...p} />;
+  return <input ref={ref} id={id} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined} className={cn(inputCls, "t-shake-invalid min-h-11", invalid && "border-accent", className)} {...p} />;
 });
 
 export const PasswordInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function PasswordInput({ invalid, id, ...p }, ref) {

@@ -11,6 +11,7 @@
     "check:logic": "tsx scripts/check-content.ts && tsx scripts/check-sanitize.ts && tsx scripts/check-trial.ts"
   },
   "dependencies": {
+    "@ark-ui/react": "^5.40.3",
     "@hookform/resolvers": "^7.0.26",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
@@ -26,6 +27,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
+    "recharts": "^3.11.3",
     "sanitize-html": "^2.19.0",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"

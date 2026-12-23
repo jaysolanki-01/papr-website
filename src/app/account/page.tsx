@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { CalendarClock, ShieldCheck } from "lucide-react";
+import { CalendarClock, Hourglass, ShieldCheck } from "lucide-react";
+import { AccountMenu } from "@/components/account/account-menu";
+import { StatCard } from "@/components/dashboard/stat-card";
+import { ProgressTrack } from "@/components/dashboard/progress";
+import { siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/logo";
-import { SubmitButton } from "@/components/admin/ui";
-import { logout } from "@/lib/auth/actions";
 import { getPricing } from "@/lib/content";
 import { priceDisplay } from "@/lib/pricing";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -13,6 +15,9 @@ import { accessState, type WorkspaceRow } from "@/lib/trial";
 export const metadata: Metadata = { title: "Your account", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
+const TRIAL_DAYS = siteConfig.trial.days;
+const fmtDate = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+const fmtTime = (d: Date) => d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
 const fmt = (d: Date) => d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
 
 export default async function AccountPage() {
@@ -28,10 +33,7 @@ export default async function AccountPage() {
     <div className="mx-auto min-h-dvh max-w-3xl px-5 py-8 sm:px-8">
       <header className="flex items-center justify-between">
         <Logo />
-        <form action={logout} className="flex items-center gap-3">
-          <span className="hidden text-sm text-muted sm:block">{auth.user.email}</span>
-          <SubmitButton variant="plain" pendingText="Signing out…">Sign out</SubmitButton>
-        </form>
+        <AccountMenu email={auth.user.email ?? ""} />
       </header>
 
       <main className="mt-14">
@@ -42,13 +44,22 @@ export default async function AccountPage() {
           </p>
         )}
 
-        {state?.kind === "trial" && (
-          <section aria-labelledby="trial-title" className="mt-6 rounded-2xl border border-border bg-surface p-6">
-            <p id="trial-title" className="flex items-center gap-2 text-sm text-muted"><CalendarClock size={16} aria-hidden /> Free trial</p>
-            <p className="mt-2 text-4xl font-bold tabular-nums tracking-tight">{state.daysRemaining} <span className="text-lg font-medium text-muted">{state.daysRemaining === 1 ? "day" : "days"} remaining</span></p>
-            <p className="mt-2 text-muted">Your trial ends on <strong className="font-medium text-white">{fmt(state.endsAt)}</strong>. You have full access to every available feature until then. No payment details are needed.</p>
-            <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10" role="presentation">
-              <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(4, (state.daysRemaining / 7) * 100)}%` }} />
+        {state?.kind === "trial" && ws?.trial_started_at && (
+          <section aria-labelledby="trial-title" className="mt-6">
+            <h2 id="trial-title" className="sr-only">Free trial</h2>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <StatCard icon={<CalendarClock size={18} aria-hidden />} label="Trial remaining" number={state.daysRemaining} unit={state.daysRemaining === 1 ? "day" : "days"} />
+              <StatCard icon={<Hourglass size={18} aria-hidden />} label="Trial ends" text={fmtDate(state.endsAt)} hint={fmtTime(state.endsAt)} />
+              <StatCard icon={<ShieldCheck size={18} aria-hidden />} label="Access" text="Full" hint="Every available feature" />
+            </div>
+            <div className="mt-3 rounded-2xl border border-border bg-surface p-5">
+              <ProgressTrack
+                label="Trial progress"
+                value={Math.min(TRIAL_DAYS, Math.max(0, TRIAL_DAYS - state.daysRemaining))}
+                max={TRIAL_DAYS}
+                valueText={`${state.daysRemaining} of ${TRIAL_DAYS} days remaining`}
+              />
+              <p className="mt-3 text-sm text-muted">No payment details are needed during your trial. You choose a package after it ends, and nothing you create is deleted.</p>
             </div>
           </section>
         )}

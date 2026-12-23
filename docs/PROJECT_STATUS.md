@@ -28,6 +28,9 @@ Measured, not assumed (production build, local):
 - `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm check:logic` (40 checks) pass.
 - Not measured: real-device testing, screen-reader listening tests, Lighthouse against a deployed URL with real network and a populated blog. See `docs/LAUNCH_CHECKLIST.md`.
 
+## UI libraries pass — done (see docs/THIRD_PARTY.md)
+Ark UI (nav dialog, FAQ accordion, billing toggle, account menu), transitions.dev motion, EvilCharts area chart in the product preview, BoardUI-style stat cards + progress on `/account`. Verified in a browser: Escape/focus-return/link-close on the nav sheet, ArrowRight on the billing toggle, FAQ Enter/Space, account menu keyboard use and sign-out, error shake, reduced motion disables animations; axe 0 violations (8 pages x 2 widths); Lighthouse mobile perf 99 (chart library deferred until near viewport). `kobra.systems` was requested but is not yet used (see report).
+
 ## Deliberately not yet built
 - Enterprise CTA currently links to sarvopaya.com (no contact route yet).
 - Contact page/link (no route yet). Terms and Privacy pages exist but have no text until you add it in the CMS.

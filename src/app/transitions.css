@@ -1,0 +1,70 @@
+/*
+ * Motion adapted from transitions.dev (https://transitions.dev; Transitions.dev License: free for
+ * commercial use, not for redistribution as a competing library). Timings, easing, scales and
+ * distances are the published defaults. They are written as keyframes keyed to Ark UI's
+ * data-state attribute because Ark waits for CSS animations before unmounting a closing element.
+ * Every block honours prefers-reduced-motion.
+ */
+:root {
+  --dropdown-open-dur: 250ms;
+  --dropdown-close-dur: 150ms;
+  --dropdown-pre-scale: 0.97;
+  --dropdown-closing-scale: 0.99;
+  --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --panel-open-dur: 400ms;
+  --panel-close-dur: 350ms;
+  --panel-blur: 2px;
+  --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --acc-expand: 250ms;
+  --acc-collapse: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shake-distance: 6px;
+  --shake-overshoot: 4px;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Menu dropdown: origin-aware scale + fade (transitions.dev "Menu dropdown") ---- */
+@keyframes t-dropdown-in { from { opacity: 0; transform: scale(var(--dropdown-pre-scale)); } to { opacity: 1; transform: scale(1); } }
+@keyframes t-dropdown-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(var(--dropdown-closing-scale)); } }
+.t-dropdown { transform-origin: var(--transform-origin, top right); }
+.t-dropdown[data-state="open"] { animation: t-dropdown-in var(--dropdown-open-dur) var(--dropdown-ease) both; }
+.t-dropdown[data-state="closed"] { animation: t-dropdown-out var(--dropdown-close-dur) var(--dropdown-ease) both; }
+.t-dropdown[data-origin="top-center"] { --transform-origin: top center; }
+
+/* ---- Panel reveal: slide + blur (transitions.dev "Panel reveal"), scaled down for the nav sheet ---- */
+@keyframes t-panel-in { from { opacity: 0; transform: translateY(-12px) scale(0.98); filter: blur(var(--panel-blur)); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes t-panel-out { from { opacity: 1; transform: none; filter: blur(0); } to { opacity: 0; transform: translateY(-12px) scale(0.98); filter: blur(var(--panel-blur)); } }
+.t-panel { transform-origin: top center; }
+.t-panel[data-state="open"] { animation: t-panel-in var(--panel-open-dur) var(--panel-ease) both; }
+.t-panel[data-state="closed"] { animation: t-panel-out var(--panel-close-dur) var(--panel-ease) both; }
+
+@keyframes t-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t-fade-out { from { opacity: 1; } to { opacity: 0; } }
+.t-backdrop[data-state="open"] { animation: t-fade-in var(--dropdown-open-dur) var(--dropdown-ease) both; }
+.t-backdrop[data-state="closed"] { animation: t-fade-out var(--dropdown-close-dur) var(--dropdown-ease) both; }
+
+/* ---- Accordion: height + fade + blur, chevron flip (transitions.dev "Accordion") ---- */
+@keyframes t-acc-open { from { height: 0; opacity: 0; filter: blur(2px); } to { height: var(--height); opacity: 1; filter: blur(0); } }
+@keyframes t-acc-close { from { height: var(--height); opacity: 1; filter: blur(0); } to { height: 0; opacity: 0; filter: blur(2px); } }
+.t-acc-content { overflow: hidden; }
+.t-acc-content[data-state="open"] { animation: t-acc-open var(--acc-expand) var(--acc-ease) both; }
+.t-acc-content[data-state="closed"] { animation: t-acc-close var(--acc-collapse) var(--acc-ease) both; }
+.t-acc-chevron { display: inline-flex; transition: transform var(--acc-expand) var(--acc-ease); }
+[data-part="item-trigger"][data-state="open"] .t-acc-chevron { transform: scaleY(-1); }
+
+/* ---- Error shake (transitions.dev "Error state shake") ---- */
+@keyframes t-input-shake {
+  0% { transform: translateX(0); }
+  28.57% { transform: translateX(var(--shake-distance)); }
+  57.14% { transform: translateX(calc(var(--shake-distance) * -1)); }
+  78.57% { transform: translateX(var(--shake-overshoot)); }
+  100% { transform: translateX(0); }
+}
+.t-shake, .t-shake-invalid[aria-invalid="true"] { animation: t-input-shake 280ms var(--shake-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-dropdown, .t-panel, .t-backdrop, .t-acc-content, .t-acc-chevron, .t-shake, .t-shake-invalid { animation: none !important; transition: none !important; }
+}

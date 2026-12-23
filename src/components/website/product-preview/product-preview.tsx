@@ -1,19 +1,8 @@
+import { RevenueChartLazy } from "@/components/charts/revenue-chart-lazy";
 import { Reveal } from "@/components/animations/reveal";
 import { InvoiceSheet } from "@/components/website/invoice-sheet";
-import { formatINR, sampleActivity, sampleClients, sampleDocuments, sampleRevenue } from "@/config/sample-data";
+import { formatINR, sampleActivity, sampleClients, sampleDocuments } from "@/config/sample-data";
 import { cn } from "@/lib/utils";
-
-function RevenueChart() {
-  const w = 480, h = 140, max = 100;
-  const pts = sampleRevenue.map((v, i) => [(i / (sampleRevenue.length - 1)) * w, h - (v / max) * h] as const);
-  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-  return (
-    <svg viewBox={`0 0 ${w} ${h + 4}`} className="h-36 w-full" role="img" aria-label="Revenue trend, illustrative">
-      <path d={`${line} L${w} ${h} L0 ${h} Z`} fill="rgb(237 40 48 / 0.12)" />
-      <path d={line} fill="none" stroke="#ED2830" strokeWidth="2" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 const kpis = [
   ["Total invoices", "42"],
@@ -51,7 +40,7 @@ export function ProductPreview() {
 
               <div className="mt-4 rounded-xl border border-border bg-black/40 p-4">
                 <p className="text-xs text-muted">Revenue, last 12 months</p>
-                <RevenueChart />
+                <RevenueChartLazy />
               </div>
 
               <div className="mt-4 grid gap-4 md:grid-cols-2">

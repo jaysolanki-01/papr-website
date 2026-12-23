@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import { SegmentGroup } from "@ark-ui/react/segment-group";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,8 +15,6 @@ const options: { value: Interval; label: string }[] = [
 
 export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = "h3" }: { pricing: PricingData; trialDays: number; planHeading?: "h2" | "h3" }) {
   const [interval, setInterval] = useState<Interval>("monthly");
-  const reduce = useReducedMotion();
-  const groupId = useId();
   const maxSavings = Math.max(
     0,
     ...pricing.plans.map((p) => {
@@ -28,34 +26,25 @@ export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = 
   return (
     <div>
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-        <div role="radiogroup" aria-label="Billing interval" className="glass inline-flex rounded-full p-1">
-          {options.map((o) => {
-            const active = interval === o.value;
-            return (
-              <button
-                key={o.value}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => setInterval(o.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowRight" || e.key === "ArrowLeft") setInterval(interval === "monthly" ? "annual" : "monthly");
-                }}
-                tabIndex={active ? 0 : -1}
-                className={cn("relative min-h-10 rounded-full px-5 text-sm font-medium transition-colors", active ? "text-black" : "text-muted hover:text-white")}
-              >
-                {active && (
-                  <motion.span
-                    layoutId={`pill-${groupId}`}
-                    className="absolute inset-0 rounded-full bg-white"
-                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 38 }}
-                  />
-                )}
-                <span className="relative">{o.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <SegmentGroup.Root
+          value={interval}
+          onValueChange={(d) => d.value && setInterval(d.value as Interval)}
+          aria-label="Billing interval"
+          className="glass relative inline-flex rounded-full p-1"
+        >
+          <SegmentGroup.Indicator className="absolute left-[var(--left)] top-[var(--top)] h-[var(--height)] w-[var(--width)] rounded-full bg-white transition-[left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none" />
+          {options.map((o) => (
+            <SegmentGroup.Item
+              key={o.value}
+              value={o.value}
+              className="relative z-10 inline-flex min-h-10 cursor-pointer items-center rounded-full px-5 text-sm font-medium text-muted transition-colors data-[state=checked]:text-black hover:text-white data-[state=checked]:hover:text-black focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white"
+            >
+              <SegmentGroup.ItemText>{o.label}</SegmentGroup.ItemText>
+              <SegmentGroup.ItemControl />
+              <SegmentGroup.ItemHiddenInput />
+            </SegmentGroup.Item>
+          ))}
+        </SegmentGroup.Root>
         {maxSavings > 0 && <p className="text-sm text-accent">Save up to {maxSavings}% with annual billing</p>}
       </div>
 
