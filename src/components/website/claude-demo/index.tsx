@@ -1,20 +1,19 @@
 import { Reveal } from "@/components/animations/reveal";
+import { getContent } from "@/lib/content";
 import { ClaudeDemo } from "./claude-demo";
 
-export function ClaudeSection() {
+export async function ClaudeSection() {
+  const c = await getContent("home.claude");
   return (
     <section id="claude" className="py-24 sm:py-32" aria-labelledby="claude-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="mb-12 max-w-3xl sm:mb-16">
-            <p className="mb-4 text-sm font-medium text-accent">Claude integration</p>
+            {c.eyebrow && <p className="mb-4 text-sm font-medium text-accent">{c.eyebrow}</p>}
             <h2 id="claude-title" className="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-              Your AI assistant. Your business documents. One workflow.
+              {c.title}
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              Describe what you need in plain language. Papr prepares the document, applies the tax and hands it back for
-              your approval. Nothing is sent without you.
-            </p>
+            {c.intro && <p className="mt-5 text-lg leading-relaxed text-muted">{c.intro}</p>}
           </div>
         </Reveal>
         <ClaudeDemo />

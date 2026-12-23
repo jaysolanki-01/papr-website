@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import { getContent } from "@/lib/content";
 import { CategoryFilter } from "@/components/website/blog/category-filter";
 import { PostCard } from "@/components/website/blog/post-card";
 import { getCategories, getPosts } from "@/lib/blog";
 
 export const revalidate = 300;
-export const metadata: Metadata = {
-  title: "Resources",
-  description: "Articles on invoicing, proposals, GST and running your business with Claude and Papr.",
-  alternates: { canonical: "/blog" },
-  openGraph: { title: "Resources | Papr", description: "Articles on invoicing, proposals, GST and running your business with Claude and Papr." },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getContent("site.seo");
+  return {
+    title: seo.blogTitle,
+    description: seo.blogDescription,
+    alternates: { canonical: "/blog" },
+    openGraph: { title: `${seo.blogTitle} | Papr`, description: seo.blogDescription },
+  };
+}
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams;

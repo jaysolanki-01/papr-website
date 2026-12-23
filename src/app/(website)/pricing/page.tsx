@@ -3,15 +3,18 @@ import { Pricing } from "@/components/website/pricing";
 import { ComparisonTable } from "@/components/website/pricing/comparison-table";
 import { FaqSection } from "@/components/website/faq";
 import { TrialCta } from "@/components/website/cta/trial-cta";
-import { getPricing } from "@/lib/content";
+import { getContent, getPricing } from "@/lib/content";
 
 export const revalidate = 300;
-export const metadata: Metadata = {
-  title: "Pricing",
-  description: "Compare Papr plans. Every plan starts with a 7-day free trial and no credit card.",
-  alternates: { canonical: "/pricing" },
-  openGraph: { title: "Pricing | Papr", description: "Compare Papr plans. Every plan starts with a 7-day free trial and no credit card." },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getContent("site.seo");
+  return {
+    title: seo.pricingTitle,
+    description: seo.pricingDescription,
+    alternates: { canonical: "/pricing" },
+    openGraph: { title: `${seo.pricingTitle} | Papr`, description: seo.pricingDescription },
+  };
+}
 
 export default async function PricingPage() {
   const pricing = await getPricing();

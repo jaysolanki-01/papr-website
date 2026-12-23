@@ -79,3 +79,4 @@ body {
 .prose-papr pre { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 1em; overflow-x: auto; }
 .prose-papr table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose-papr th, .prose-papr td { border: 1px solid var(--color-border); padding: 0.5em 0.8em; text-align: left; }
+.prose-papr > :first-child { margin-top: 0; }

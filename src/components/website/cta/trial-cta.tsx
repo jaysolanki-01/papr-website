@@ -1,7 +1,9 @@
 import { Reveal } from "@/components/animations/reveal";
 import { Button } from "@/components/ui/button";
+import { getContent } from "@/lib/content";
 
-export function TrialCta() {
+export async function TrialCta() {
+  const c = await getContent("home.cta");
   return (
     <section className="px-5 py-24 sm:px-8 sm:py-32" aria-labelledby="cta-title">
       <Reveal>
@@ -9,13 +11,11 @@ export function TrialCta() {
           <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 w-[34rem] max-w-full"
             style={{ background: "radial-gradient(closest-side, rgb(237 40 48 / 0.22), transparent)" }} />
           <h2 id="cta-title" className="relative mx-auto max-w-3xl text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-            Experience a smarter way to manage your business.
+            {c.title}
           </h2>
-          <p className="relative mx-auto mt-5 max-w-xl text-lg text-muted">
-            Try every Papr feature free for 7 days. No credit card. No commitments.
-          </p>
+          {c.body && <p className="relative mx-auto mt-5 max-w-xl text-lg text-muted">{c.body}</p>}
           <div className="relative mt-9 flex justify-center">
-            <Button href="/signup" className="min-h-12 px-8 text-base">Start your free trial</Button>
+            <Button href="/signup" className="min-h-12 px-8 text-base">{c.button}</Button>
           </div>
         </div>
       </Reveal>

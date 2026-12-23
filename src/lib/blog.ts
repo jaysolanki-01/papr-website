@@ -26,6 +26,7 @@ type PostRow = {
 
 const SUMMARY_COLS =
   "slug,title,excerpt,featured_image_url,featured_image_alt,published_at,reading_time_minutes,category:categories(name,slug),author:authors(name,avatar_url)";
+export const POST_DETAIL_COLS = `id,${SUMMARY_COLS},updated_at,content_html,meta_title,meta_description,canonical_url,og_title,og_description,og_image_url,noindex,post_tags(tags(name,slug))`;
 const LIVE = ["published", "scheduled"]; // scheduled posts go live once published_at has passed
 
 function toSummary(r: PostRow): PostSummary {
@@ -35,7 +36,7 @@ function toSummary(r: PostRow): PostSummary {
     excerpt: r.excerpt ?? "",
     featuredImageUrl: r.featured_image_url,
     featuredImageAlt: r.featured_image_alt ?? "",
-    publishedAt: r.published_at,
+    publishedAt: r.published_at ?? new Date().toISOString(), // drafts have no date yet (admin preview)
     readingTimeMinutes: r.reading_time_minutes ?? 1,
     category: r.category,
     author: r.author ? { name: r.author.name, avatarUrl: r.author.avatar_url } : null,
@@ -78,20 +79,8 @@ export async function getPostSlugs(): Promise<{ slug: string; updatedAt: string;
 
 type PostDetailRow = PostRow & { id: string };
 
-export async function getPost(slug: string): Promise<(Post & { id: string }) | null> {
-  const db = getPublicSupabase();
-  if (!db) return null;
-  const { data, error } = await db
-    .from("posts")
-    .select(
-      `id,${SUMMARY_COLS},updated_at,content_html,meta_title,meta_description,canonical_url,og_title,og_description,og_image_url,noindex,post_tags(tags(name,slug))`,
-    )
-    .eq("slug", slug)
-    .in("status", LIVE)
-    .lte("published_at", new Date().toISOString())
-    .maybeSingle();
-  if (error || !data) return null;
-  const r = data as unknown as PostDetailRow;
+export function toPost(row: unknown): Post & { id: string } {
+  const r = row as PostDetailRow;
   return {
     ...toSummary(r),
     id: r.id,
@@ -108,6 +97,20 @@ export async function getPost(slug: string): Promise<(Post & { id: string }) | n
       noindex: r.noindex ?? false,
     },
   };
+}
+
+export async function getPost(slug: string): Promise<(Post & { id: string }) | null> {
+  const db = getPublicSupabase();
+  if (!db) return null;
+  const { data, error } = await db
+    .from("posts")
+    .select(POST_DETAIL_COLS)
+    .eq("slug", slug)
+    .in("status", LIVE)
+    .lte("published_at", new Date().toISOString())
+    .maybeSingle();
+  if (error || !data) return null;
+  return toPost(data);
 }
 
 /** Editor-chosen related posts first, topped up with the latest from the same category. */

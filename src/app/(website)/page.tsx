@@ -5,6 +5,7 @@ import { HowItWorks } from "@/components/website/how-it-works/how-it-works";
 import { ProductPreview } from "@/components/website/product-preview/product-preview";
 import { Pricing } from "@/components/website/pricing";
 import { ResourcesSection } from "@/components/website/blog/resources-section";
+import { Testimonials } from "@/components/website/testimonials";
 import { FaqSection } from "@/components/website/faq";
 import { TrialCta } from "@/components/website/cta/trial-cta";
 
@@ -20,6 +21,7 @@ export default function HomePage() {
       <HowItWorks />
       <Pricing />
       <ResourcesSection />
+      <Testimonials />
       <FaqSection />
       <TrialCta />
     </>
