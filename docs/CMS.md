@@ -5,13 +5,8 @@ The admin lives at `/admin` and is separate from any customer area. Everything p
 ## One-time setup
 1. Create or choose a Supabase project and set the variables in `.env.example`.
 2. Run `supabase/migrations/0001_content.sql`, then `0002_cms.sql` (SQL editor or `supabase db push`). `0002` drops the unused `faqs` table from `0001` and adds `site_content`, `registration_enquiries` and the public `media` storage bucket.
-3. In Authentication, create your admin user (email + password). Then promote it in the SQL editor:
-   ```sql
-   insert into public.profiles (id, role)
-   select id, 'admin' from auth.users where email = 'you@example.com'
-   on conflict (id) do update set role = 'admin';
-   ```
-4. Disable public sign-ups for the admin project's auth settings until Phase 4 (customer registration) is built, or anyone could create a non-admin account. Non-admin accounts cannot read or write any admin data.
+3. **Shared project note:** this project also hosts the existing invoicing app. The migrations never create or change `public.profiles`. A website admin is an **active `profiles` row with `role = 'super_admin'`** (the existing app's own top role). Anyone else, including every `owner`, is a normal user here and cannot read or write website admin data.
+4. Customer registration is now live, so public sign-up stays enabled. Non-admin accounts cannot read or write any admin data.
 
 ## How access is enforced
 - `src/proxy.ts` redirects signed-out visitors away from `/admin/*`.

@@ -46,7 +46,7 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
     password: v.password,
     options: {
       emailRedirectTo: `${await origin()}/auth/callback?next=/account`,
-      data: { full_name: v.fullName, company: v.company, phone: v.phone },
+      data: { signup_source: "papr-website", full_name: v.fullName, company: v.company, phone: v.phone },
     },
   });
   if (error) {

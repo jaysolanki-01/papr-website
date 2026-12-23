@@ -69,10 +69,13 @@ begin
 end $$;
 grant execute on function public.register_signup_attempt(text) to anon, authenticated;
 
--- Record every registration for the admin "Registration enquiries" list.
+-- Only sign-ups made through the Papr website are touched (they carry signup_source in their metadata).
+-- Users created by the invoicing app itself are ignored, so they never get a trial or an enquiry row.
+-- Record every website registration for the admin "Registration enquiries" list.
 create or replace function public.on_user_created() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  if coalesce(new.raw_user_meta_data ->> 'signup_source', '') <> 'papr-website' then return new; end if;
   insert into registration_enquiries (full_name, email, company, phone)
   values (coalesce(new.raw_user_meta_data ->> 'full_name', ''), new.email, new.raw_user_meta_data ->> 'company', nullif(new.raw_user_meta_data ->> 'phone', ''));
   return new;
@@ -88,6 +91,7 @@ declare
   e text := normalize_email(new.email);
   d text := lower(split_part(new.email, '@', 2));
 begin
+  if coalesce(new.raw_user_meta_data ->> 'signup_source', '') <> 'papr-website' then return new; end if;
   if new.email_confirmed_at is null then return new; end if;
   if tg_op = 'UPDATE' and old.email_confirmed_at is not null then return new; end if;
 

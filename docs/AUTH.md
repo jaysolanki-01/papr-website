@@ -23,6 +23,7 @@
 - **URL configuration:** Site URL = your production URL; add `https://YOUR-DOMAIN/auth/callback` and `http://localhost:3000/auth/callback` to Redirect URLs.
 - **Emails:** configure custom SMTP for production (the built-in sender is heavily rate-limited), and edit the templates to use the Papr name.
 - Run `0003_trial.sql` after `0001` and `0002`.
+- **Shared project:** the trial triggers act only on sign-ups that carry `signup_source = 'papr-website'` (set by the sign-up form). Users created by the invoicing app are ignored, so they never get a trial or an enquiry row.
 
 ## Legal pages
 `/terms` and `/privacy` render text you enter under Admin → Site content. Until you publish real text they show "This document hasn't been published yet." Sign-up links to both, so publish them **before** opening registration.
