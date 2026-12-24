@@ -58,6 +58,41 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
   return { ok: true };
 }
 
+export type OAuthResult = { ok: true; url: string } | { ok: false; error: string };
+
+export type SocialProvider = "google" | "microsoft" | "claude";
+const PROVIDERS: Record<SocialProvider, { id: string; scopes?: string; label: string }> = {
+  google: { id: "google", label: "Google" },
+  microsoft: { id: "azure", scopes: "email", label: "Microsoft" },
+  // Claude is added in Supabase as a custom OIDC provider with the identifier "claude".
+  claude: { id: "custom:claude", label: "Claude" },
+};
+
+/** Starts "Continue with Google / Microsoft / Claude". The browser is sent to the provider, then back to /auth/callback. */
+export async function signInWithProvider(provider: SocialProvider, next?: string): Promise<OAuthResult> {
+  if (!isSupabaseConfigured) return { ok: false, error: "Account services are not connected yet, so this can’t be completed right now." };
+  const cfg = PROVIDERS[provider];
+  if (!cfg) return { ok: false, error: "Something went wrong. Please try again." };
+  const supabase = await createSupabaseServer();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: cfg.id as "google",
+    options: {
+      redirectTo: `${await origin()}/auth/callback?flow=oauth&next=${encodeURIComponent(safeNext(next))}`,
+      scopes: cfg.scopes,
+      queryParams: provider === "google" ? { prompt: "select_account" } : undefined,
+    },
+  });
+  if (error || !data.url) return { ok: false, error: "Something went wrong. Please try again." };
+  // If the provider is switched off in Supabase, the authorize URL answers 400. Say so instead of sending people to a raw error page.
+  try {
+    const probe = await fetch(data.url, { redirect: "manual", signal: AbortSignal.timeout(4000) });
+    if (probe.status === 400) return { ok: false, error: `${cfg.label} sign-in isn’t switched on yet. Please use your email and password for now.` };
+  } catch {
+    /* unreachable from the server: let the browser try */
+  }
+  return { ok: true, url: data.url };
+}
+
 export async function resendVerification(email: string): Promise<AuthResult> {
   if (!isSupabaseConfigured) return NOT_CONFIGURED;
   const parsed = forgotSchema.safeParse({ email });
