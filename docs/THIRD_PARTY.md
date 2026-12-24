@@ -12,3 +12,6 @@
 - The revenue chart on the website shows **illustrative sample data** and says so. The account dashboard shows **only real values** (days remaining, dates, access state).
 - Ark gotcha: never set your own `id` on an Ark part (`Dialog.Content` etc.). Ark finds its elements by generated ids; overriding them silently disables focus trapping, Escape and outside-click.
 - To re-sync a vendored file, diff against the upstream repo and re-run `pnpm lint && pnpm typecheck`.
+
+## Brand assets
+The Papr logo files in `public/brand/` and `public/og.png` come from artwork supplied by the project owner. `papr-logo-dark.png`, `papr-lockup-dark.png` and `papr-mark.png` are the dark-background artwork with the black background made transparent; `papr-logo-light.png` and `papr-mark-light.png` are kept for light backgrounds (not used on the site yet). `src/app/icon.png` and `apple-icon.png` are the mark on a black tile.
