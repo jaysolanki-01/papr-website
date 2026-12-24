@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { FileText, LayoutDashboard, Users, Wallet, Sparkles } from "lucide-react";
 import { InvoiceSheet } from "@/components/website/invoice-sheet";
 import { formatINR, sampleDocuments } from "@/config/sample-data";
@@ -8,7 +9,7 @@ import { formatINR, sampleDocuments } from "@/config/sample-data";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function HeroVisual() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const enter = (delay: number, x = 0, y = 32) =>
     reduce
       ? {}

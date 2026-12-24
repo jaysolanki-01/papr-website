@@ -3,6 +3,7 @@ import { Hero } from "@/components/website/hero/hero";
 import { ClaudeSection } from "@/components/website/claude-demo";
 import { ConnectSection } from "@/components/website/connect";
 import { Features } from "@/components/website/features/features";
+import { FlowSection } from "@/components/website/flow";
 import { HowItWorks } from "@/components/website/how-it-works/how-it-works";
 import { ProductPreview } from "@/components/website/product-preview/product-preview";
 import { Pricing } from "@/components/website/pricing";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <ConnectSection />
       <Features />
       <HowItWorks />
+      <FlowSection />
       <Pricing />
       <ResourcesSection />
       <Testimonials />

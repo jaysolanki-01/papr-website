@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Check, Copy, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ContentOf } from "@/lib/cms/specs";
@@ -11,7 +12,7 @@ type Content = ContentOf<"home.connect">;
 const STEP_MS = 6000;
 
 export function ConnectWalkthrough({ content }: { content: Content }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const steps = content.steps;
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);

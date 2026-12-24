@@ -41,6 +41,12 @@ const connect = z.object({
   successTitle: z.string(),
   prompts: z.array(z.string()),
 });
+const flow = z.object({
+  eyebrow: z.string(),
+  title: z.string().min(1),
+  intro: z.string(),
+  steps: z.array(z.object({ title: z.string().min(1), body: z.string() })).min(2),
+});
 const cta = z.object({ title: z.string().min(1), body: z.string(), button: z.string().min(1) });
 const pricingIntro = z.object({ eyebrow: z.string(), title: z.string().min(1), intro: z.string() });
 const pricingData = z.object({
@@ -210,6 +216,32 @@ export const specs = {
       { name: "connectorUrl", label: "Connector address people paste into Claude", type: "text" },
       { name: "successTitle", label: "Heading above example questions", type: "text" },
       { name: "prompts", label: "Example questions (one per line)", type: "lines" },
+    ] satisfies FieldDef[],
+  },
+  "home.flow": {
+    title: "Homepage: process diagram",
+    description: "The interactive diagram of how a request becomes a document. One box per step, in order. Keep it to what Papr really does.",
+    schema: flow,
+    defaults: {
+      eyebrow: "The process",
+      title: "From a sentence to a finished document",
+      intro: "Follow a request through Papr, from your first message to a document you have approved.",
+      steps: [
+        { title: "You ask in Claude", body: "Describe what you need in plain language, for example an invoice for a client with applicable GST." },
+        { title: "Claude reaches Papr", body: "Through the connector you set up, using your own access token." },
+        { title: "Papr prepares a draft", body: "The document is assembled from your instruction: client, items and taxes." },
+        { title: "You review and approve", body: "Nothing is final until you have checked and approved it." },
+        { title: "Track and manage", body: "Keep your documents, clients and payments organised in one place." },
+      ],
+    },
+    fields: [
+      { name: "eyebrow", label: "Small label above the heading", type: "text" },
+      { name: "title", label: "Heading", type: "text" },
+      { name: "intro", label: "Intro", type: "textarea" },
+      { name: "steps", label: "Steps (2 or more, in order)", type: "list", itemLabel: "Step", fields: [
+        { name: "title", label: "Title", type: "text" },
+        { name: "body", label: "Description", type: "textarea" },
+      ] },
     ] satisfies FieldDef[],
   },
   "home.cta": {
