@@ -14,10 +14,10 @@ const statusTone = (s: string) => (s === "Overdue" ? "text-accent-text" : "text-
 
 export function ProductPreview() {
   return (
-    <section id="product" className="py-24 sm:py-32" aria-labelledby="product-title">
+    <section id="product" className="py-14 sm:py-20" aria-labelledby="product-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="mb-12 max-w-2xl">
+          <div className="mb-8 max-w-2xl">
             <p className="mb-4 text-sm font-medium text-accent">Product</p>
             <h2 id="product-title" className="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em]">
               A clear view of your whole business.

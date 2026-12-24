@@ -23,7 +23,7 @@ export default async function PricingPage() {
       <div className="pt-6 sm:pt-10">
         <Pricing showCompareLink={false} asPageHeading />
       </div>
-      <section id="compare" className="pb-24" aria-labelledby="compare-title">
+      <section id="compare" className="pb-14" aria-labelledby="compare-title">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <h2 id="compare-title" className="mb-8 text-3xl font-bold tracking-tight">Compare plans</h2>
           <ComparisonTable pricing={pricing} />

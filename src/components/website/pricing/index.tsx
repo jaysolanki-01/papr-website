@@ -8,7 +8,7 @@ export async function Pricing({ showCompareLink = true, asPageHeading = false }:
   const Heading = asPageHeading ? "h1" : "h2";
   const [pricing, intro] = await Promise.all([getPricing(), getContent("pricing.intro")]);
   return (
-    <section id="pricing" className="py-24 sm:py-32" aria-labelledby="pricing-title">
+    <section id="pricing" className="py-14 sm:py-20" aria-labelledby="pricing-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="mb-10 max-w-2xl">

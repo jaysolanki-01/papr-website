@@ -8,7 +8,7 @@ export async function ResourcesSection() {
   const posts = await getPosts({ limit: 3 });
   if (!posts.length) return null;
   return (
-    <section id="resources" className="py-24 sm:py-32" aria-labelledby="resources-title">
+    <section id="resources" className="py-14 sm:py-20" aria-labelledby="resources-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="mb-10 flex items-end justify-between gap-4">
