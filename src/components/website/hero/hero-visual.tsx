@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
-import { FileText, LayoutDashboard, Users, Wallet, Sparkles } from "lucide-react";
+import { FileText, LayoutDashboard, Users, Wallet } from "lucide-react";
+import { ClaudeIcon } from "@/components/ui/claude-icon";
 import { InvoiceSheet } from "@/components/website/invoice-sheet";
 import { formatINR, sampleDocuments } from "@/config/sample-data";
 
@@ -33,7 +34,7 @@ function useClaudeSequence(enabled: boolean) {
       at(typedAt + 2100, () => setPhase("done"));
       at(typedAt + 2100 + 6500, run);
     };
-    at(0, run);
+    at(2200, run); // after first paint, so it never competes with loading
     return () => { cancelled = true; timers.forEach(clearTimeout); };
   }, [enabled]);
   return { typed, phase };
@@ -118,7 +119,7 @@ export function HeroVisual() {
       >
         <div
           className={`rotate-[2deg] rounded-2xl transition-all duration-700 ${
-            phase === "done" ? "opacity-100 shadow-[0_0_0_1px_rgb(237_40_48/0.55),0_0_48px_-8px_rgb(237_40_48/0.6)]" : "opacity-30 blur-[1.5px]"
+            phase === "done" ? "brightness-100 shadow-[0_0_0_1px_rgb(237_40_48/0.55),0_0_48px_-8px_rgb(237_40_48/0.6)]" : "brightness-[0.35] blur-[1.5px]"
           }`}
         >
           <InvoiceSheet compact />
@@ -132,7 +133,7 @@ export function HeroVisual() {
         className="glass rounded-2xl p-4"
       >
         <div className="mb-3 flex items-center gap-2 text-xs text-muted">
-          <Sparkles size={14} className="text-accent" aria-hidden /> Claude · Papr workspace
+          <ClaudeIcon size={16} /> Claude · Papr workspace
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2 py-0.5 text-[0.65rem] text-white/80">
             <span className={`size-1.5 rounded-full bg-accent ${phase === "working" ? "claude-pulse animate-[claude-pulse_1s_ease-in-out_infinite]" : ""}`} aria-hidden />
             Papr connected

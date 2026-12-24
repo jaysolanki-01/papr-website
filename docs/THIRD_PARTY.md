@@ -15,3 +15,5 @@
 
 ## Brand assets
 The Papr logo files in `public/brand/` and `public/og.png` come from artwork supplied by the project owner. `papr-logo-dark.png`, `papr-lockup-dark.png` and `papr-mark.png` are the dark-background artwork with the black background made transparent; `papr-logo-light.png` and `papr-mark-light.png` are kept for light backgrounds (not used on the site yet). `src/app/icon.png` and `apple-icon.png` are the mark on a black tile.
+
+The Claude mark in `public/brand/claude-icon.png` was supplied by the project owner and is shown before the word "Claude" to name the integration. It does not imply any partnership with or endorsement by Anthropic; the site keeps its "not affiliated" statement.

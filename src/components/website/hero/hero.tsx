@@ -1,4 +1,5 @@
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
+import { ClaudeIcon } from "@/components/ui/claude-icon";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/animations/reveal";
 import { getContent } from "@/lib/content";
@@ -29,7 +30,7 @@ export async function Hero() {
                 <span className="relative inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-medium text-white transition-colors group-hover:bg-[#120506]">
                   <span className="relative grid size-5 place-items-center">
                     <span aria-hidden className="claude-pulse absolute inset-0 rounded-full bg-accent/40 blur-[6px] animate-[claude-pulse_2.4s_ease-in-out_infinite]" />
-                    <Sparkles size={15} className="relative text-accent-text" aria-hidden />
+                    <ClaudeIcon size={18} className="relative" />
                   </span>
                   {c.badge}
                   <span aria-hidden className="text-muted transition-transform group-hover:translate-x-0.5">→</span>
