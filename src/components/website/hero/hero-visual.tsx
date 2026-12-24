@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { FileText, LayoutDashboard, Users, Wallet, Sparkles } from "lucide-react";
@@ -8,8 +9,39 @@ import { formatINR, sampleDocuments } from "@/config/sample-data";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+const PROMPT = "Create an invoice for ABC Technologies for website development worth ₹50,000 with GST.";
+
+/**
+ * Loops: the request is typed, Claude "works in Papr", the draft appears and the invoice lights up.
+ * It starts in the finished state so the server HTML, no-JS and reduced-motion visitors see the whole story.
+ */
+function useClaudeSequence(enabled: boolean) {
+  const [typed, setTyped] = useState(PROMPT.length);
+  const [phase, setPhase] = useState<"typing" | "working" | "done">("done");
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const at = (ms: number, fn: () => void) => timers.push(setTimeout(() => { if (!cancelled) fn(); }, ms));
+    const run = () => {
+      setTyped(0);
+      setPhase("typing");
+      const per = 28;
+      for (let i = 1; i <= PROMPT.length; i++) at(500 + i * per, () => setTyped(i));
+      const typedAt = 500 + PROMPT.length * per;
+      at(typedAt + 300, () => setPhase("working"));
+      at(typedAt + 2100, () => setPhase("done"));
+      at(typedAt + 2100 + 6500, run);
+    };
+    at(0, run);
+    return () => { cancelled = true; timers.forEach(clearTimeout); };
+  }, [enabled]);
+  return { typed, phase };
+}
+
 export function HeroVisual() {
   const reduce = useSafeReducedMotion();
+  const { typed, phase } = useClaudeSequence(!reduce);
   const enter = (delay: number, x = 0, y = 32) =>
     reduce
       ? {}
@@ -84,26 +116,57 @@ export function HeroVisual() {
         {...enter(0.7, 24, 24)}
         className="absolute -bottom-10 right-0 hidden w-[300px] md:block lg:right-6 lg:w-[330px]"
       >
-        <div className="rotate-[2deg]">
+        <div
+          className={`rotate-[2deg] rounded-2xl transition-all duration-700 ${
+            phase === "done" ? "opacity-100 shadow-[0_0_0_1px_rgb(237_40_48/0.55),0_0_48px_-8px_rgb(237_40_48/0.6)]" : "opacity-30 blur-[1.5px]"
+          }`}
+        >
           <InvoiceSheet compact />
         </div>
       </motion.div>
 
       {/* Floating Claude conversation (liquid glass) */}
+      <div className="relative z-10 mx-auto mt-4 w-full max-w-sm md:absolute md:-bottom-12 md:left-6 md:mx-0 md:mt-0 md:w-[340px] lg:left-12">
       <motion.div
         {...enter(1.0, -16, 24)}
-        className="glass relative z-10 mx-auto mt-4 w-full max-w-sm rounded-2xl p-4 md:absolute md:-bottom-12 md:left-6 md:mt-0 md:w-[340px] lg:left-12"
+        className="glass rounded-2xl p-4"
       >
         <div className="mb-3 flex items-center gap-2 text-xs text-muted">
           <Sparkles size={14} className="text-accent" aria-hidden /> Claude · Papr workspace
+          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2 py-0.5 text-[0.65rem] text-white/80">
+            <span className={`size-1.5 rounded-full bg-accent ${phase === "working" ? "claude-pulse animate-[claude-pulse_1s_ease-in-out_infinite]" : ""}`} aria-hidden />
+            Papr connected
+          </span>
         </div>
-        <p className="rounded-xl rounded-br-sm bg-white/10 px-3.5 py-2.5 text-sm leading-snug">
-          Create an invoice for ABC Technologies for website development worth ₹50,000 with GST.
+        <p className="min-h-[4.25rem] rounded-xl rounded-br-sm bg-white/10 px-3.5 py-2.5 text-sm leading-snug">
+          {PROMPT.slice(0, typed)}
+          {phase === "typing" && <span aria-hidden className="ml-0.5 inline-block h-[1em] w-px translate-y-[2px] animate-pulse bg-white" />}
         </p>
-        <p className="mt-2.5 rounded-xl rounded-bl-sm border border-white/10 px-3.5 py-2.5 text-sm leading-snug text-white/90">
-          Draft INV-0042 is ready: ₹50,000 + 18% GST = <span className="font-semibold">₹59,000</span>. Review and approve?
-        </p>
+        <div className="mt-2.5 min-h-[4.5rem]">
+          {phase === "working" && (
+            <p className="flex items-center gap-2 rounded-xl rounded-bl-sm border border-white/10 px-3.5 py-2.5 text-sm text-muted">
+              Preparing the draft in Papr
+              <span className="inline-flex gap-1" aria-hidden>
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="claude-dot size-1 rounded-full bg-accent animate-[claude-dot_1s_ease-in-out_infinite]" style={{ animationDelay: `${i * 0.15}s` }} />
+                ))}
+              </span>
+            </p>
+          )}
+          {phase === "done" && (
+            <motion.p
+              key="reply"
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease }}
+              className="rounded-xl rounded-bl-sm border border-white/10 px-3.5 py-2.5 text-sm leading-snug text-white/90"
+            >
+              Draft INV-0042 is ready: ₹50,000 + 18% GST = <span className="font-semibold">₹59,000</span>. Review and approve?
+            </motion.p>
+          )}
+        </div>
       </motion.div>
+      </div>
       <div className="h-4 md:h-24" />
     </div>
   );

@@ -70,3 +70,12 @@
 @media (prefers-reduced-motion: reduce) {
   .t-dropdown, .t-panel, .t-backdrop, .t-acc-content, .t-acc-chevron, .t-shake, .t-shake-invalid { animation: none !important; transition: none !important; }
 }
+
+/* Hero: "Connect Papr to Claude" badge, a light that circles the pill's border. */
+@keyframes claude-orbit { to { transform: rotate(360deg); } }
+@keyframes claude-pulse { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes claude-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+@keyframes claude-flow { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .claude-orbit, .claude-pulse, .claude-dot, .claude-flow { animation: none !important; }
+}

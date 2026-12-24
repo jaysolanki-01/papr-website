@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/animations/reveal";
 import { getContent } from "@/lib/content";
@@ -15,6 +15,28 @@ export async function Hero() {
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-3xl">
+          {c.badge && (
+            <Reveal>
+              <a
+                href="#claude"
+                className="group relative mb-6 inline-flex min-h-11 overflow-hidden rounded-full p-px"
+              >
+                <span
+                  aria-hidden
+                  className="claude-orbit absolute left-1/2 top-1/2 size-[300%] -translate-x-1/2 -translate-y-1/2 animate-[claude-orbit_4s_linear_infinite]"
+                  style={{ background: "conic-gradient(from 0deg, transparent 0 60%, #ED2830 85%, #ffd0d2 95%, transparent 100%)" }}
+                />
+                <span className="relative inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-medium text-white transition-colors group-hover:bg-[#120506]">
+                  <span className="relative grid size-5 place-items-center">
+                    <span aria-hidden className="claude-pulse absolute inset-0 rounded-full bg-accent/40 blur-[6px] animate-[claude-pulse_2.4s_ease-in-out_infinite]" />
+                    <Sparkles size={15} className="relative text-accent-text" aria-hidden />
+                  </span>
+                  {c.badge}
+                  <span aria-hidden className="text-muted transition-transform group-hover:translate-x-0.5">→</span>
+                </span>
+              </a>
+            </Reveal>
+          )}
           <Reveal>
             {c.eyebrow && <p className="mb-5 text-sm font-medium text-accent">{c.eyebrow}</p>}
           </Reveal>
