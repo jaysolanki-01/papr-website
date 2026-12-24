@@ -28,15 +28,31 @@
 ## Legal pages
 `/terms` and `/privacy` render text you enter under Admin → Site content. Until you publish real text they show "This document hasn't been published yet." Sign-up links to both, so publish them **before** opening registration.
 
-## Continue with Google
+## Continue with Google, Microsoft and Claude
 
-The login and sign-up pages have a "Continue with Google" button. It needs three things, all outside the code:
+The login and sign-up pages show provider buttons above the email form. Which ones appear is set by `NEXT_PUBLIC_AUTH_PROVIDERS` (default `google,microsoft`; add `claude` when it is ready). Only list a provider once it is switched on in Supabase. If one is listed but off, the button shows "<Provider> sign-in isn't switched on yet" instead of failing.
 
-1. **Google Cloud Console** → APIs and Services → OAuth consent screen (set the app name, support email, and your domain), then Credentials → Create OAuth client ID → Web application. Under *Authorised redirect URIs* add Supabase's callback, shown in Supabase under Authentication → Sign In / Providers → Google (it looks like `https://<project-ref>.supabase.co/auth/v1/callback`). Copy the Client ID and Client secret.
-2. **Supabase** → Authentication → Sign In / Providers → Google → switch on, paste the Client ID and secret, save.
-3. **Supabase** → Authentication → URL Configuration: the same Site URL and `/auth/callback` Redirect URLs as for email. If Google sends people to the home page instead of /account, change the entry to `https://YOUR-DOMAIN/auth/callback**`.
-4. **Database:** run `supabase/migrations/0004_google_signin.sql` once in the SQL editor.
+All providers share these parts:
+- **Supabase → Authentication → URL Configuration:** the same Site URL and `/auth/callback` Redirect URLs as for email. If a provider sends people to the home page instead of /account, change the entry to `https://YOUR-DOMAIN/auth/callback**`.
+- **Database:** run `supabase/migrations/0004_google_signin.sql` once in the SQL editor (re-run it if you ran an earlier copy: it now also covers Microsoft and Claude).
+- **Trial:** these providers confirm the email, so there is no verification email. After the first sign-in, `/auth/callback` calls `start_trial_for_current_user()`, which starts the 7-day trial only for an account that is brand new (under 30 minutes old), came from Google, Microsoft or Claude, is verified, and has no workspace yet. One-trial-per-person and per-company-domain rules apply as for email sign-ups. Anyone else, including existing invoicing-app users, is left alone.
 
-How the trial works for Google users: Google confirms the email, so there is no verification email. After the first Google sign-in, `/auth/callback` calls `start_trial_for_current_user()`, which starts the 7-day trial only for an account that is brand new (under 30 minutes old), signed in with Google, verified, and has no workspace yet. The one-trial-per-person and per-company-domain rules apply as for email sign-ups. Anyone else is left alone, so existing invoicing-app users who use Google are not given a trial.
+### Google
+1. Google Cloud Console → APIs and Services → OAuth consent screen (app name, support email, your domain), then Credentials → Create OAuth client ID → Web application. Add Supabase's callback as an *Authorised redirect URI* (shown in Supabase under Authentication → Sign In / Providers → Google, like `https://<project-ref>.supabase.co/auth/v1/callback`).
+2. Supabase → Authentication → Sign In / Providers → Google: switch on, paste Client ID and secret.
 
-Until step 2 is done, the button shows "Google sign-in isn't switched on yet" instead of failing.
+### Microsoft (Supabase calls it "Azure")
+1. Microsoft Entra admin centre → App registrations → New registration. Supported account types: "Accounts in any organizational directory and personal Microsoft accounts". Redirect URI (Web): the Supabase callback URL from Authentication → Sign In / Providers → Azure.
+2. Certificates & secrets → New client secret (copy the *value*). Copy the Application (client) ID.
+3. Supabase → Authentication → Sign In / Providers → Azure: switch on, paste the client ID and secret. Leave the tenant URL empty for the default "common" tenant (any Microsoft account).
+4. Under API permissions make sure `email` and `openid` are present (the site requests the `email` scope).
+
+### Claude ("Sign in with Claude", beta)
+Anthropic offers this as an OpenID Connect sign-in. Per its docs it is in beta, needs a Claude Console organisation, and until Anthropic reviews and publishes the app only listed test users can sign in. It gives the app a name and email only, never access to Claude conversations or billing.
+1. Register an OAuth app in the Claude Console and copy the client ID and secret. Use Supabase's callback URL as the redirect URI. Follow Anthropic's current guide: https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude
+2. Supabase → Authentication → Sign In / Providers → Custom OIDC providers → add one with the identifier **`claude`** (it becomes `custom:claude`) and the issuer, client ID and secret from step 1.
+3. Add `claude` to `NEXT_PUBLIC_AUTH_PROVIDERS` and redeploy.
+Check Anthropic's branding rules for the button before launch. Signing in with Claude does not mean Anthropic endorses Papr; the site's "not affiliated" statement stays.
+
+### ChatGPT
+Not offered. OpenAI's "Sign in with ChatGPT" is currently limited to selected partners who register through OpenAI, so there is no way for us to switch it on. Revisit when it opens up; it would be added the same way as Claude (a custom OIDC provider).

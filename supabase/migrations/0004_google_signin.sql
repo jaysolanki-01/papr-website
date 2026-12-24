@@ -1,9 +1,9 @@
--- Papr: "Continue with Google". Run after 0003_trial.sql (safe to run more than once).
+-- Papr: "Continue with Google / Microsoft / Claude". Run after 0003_trial.sql (safe to run more than once, and safe to re-run after an update).
 --
--- Google users arrive with a verified email and no website metadata, so the trial trigger from 0003
--- (which only reacts to website sign-ups) skips them. This function lets a freshly created Google
--- user start their own trial, exactly once, under the same one-trial-per-person and per-company rules.
--- It does nothing for anyone who already has a workspace, who did not sign up with Google, or whose
+-- Users who sign in with a provider arrive with a verified email and no website metadata, so the trial trigger
+-- from 0003 (which only reacts to website sign-ups) skips them. This function lets a freshly created
+-- Google, Microsoft (azure) or Claude (custom OIDC provider named "claude") user start their own trial, exactly once, under the same one-trial-per-person and per-company rules.
+-- It does nothing for anyone who already has a workspace, who did not sign up with one of those providers, or whose
 -- account is older than 30 minutes, so existing invoicing-app users are never touched.
 
 create or replace function public.start_trial_for_current_user() returns text
@@ -18,7 +18,7 @@ begin
   if not found then return 'no_user'; end if;
   if exists (select 1 from workspaces where owner_id = u.id) then return 'exists'; end if;
   if u.email_confirmed_at is null then return 'unverified'; end if;
-  if coalesce(u.raw_app_meta_data ->> 'provider', '') <> 'google' then return 'not_google'; end if;
+  if coalesce(u.raw_app_meta_data ->> 'provider', '') not in ('google', 'azure', 'custom:claude') then return 'not_social'; end if;
   if u.created_at < now() - interval '30 minutes' then return 'not_new'; end if;
 
   e := normalize_email(u.email);
