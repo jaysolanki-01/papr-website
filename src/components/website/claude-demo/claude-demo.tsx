@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Check, Loader2, RotateCcw } from "lucide-react";
 import { InvoiceSheet } from "@/components/website/invoice-sheet";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,7 @@ const STEP_MS = 1100;
 export function ClaudeDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-120px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const [progress, setProgress] = useState(0); // completed steps (animated)
   const [run, setRun] = useState(0);
 

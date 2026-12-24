@@ -35,6 +35,10 @@ Ark UI (nav dialog, FAQ accordion, billing toggle, account menu), transitions.de
 New homepage section `#connect` (after the Claude demo): five steps, animated. Autoplays only while on screen, pauses on hover/focus or with the Pause button, any step can be clicked, a real "Copy address" button copies the connector URL, and with reduced motion it never autoplays and shows final states instantly. Wording, sub-steps, connector URL and example questions are editable in Admin → Site content → "Homepage: connect to Claude" (`home.connect`); the small interface pictures are illustrative, fixed and labelled. Includes the "not affiliated with Anthropic" line.
 Verified in a browser (autoplay, click, pause, copy, reduced motion, 390px no overflow); axe 0 violations; Lighthouse mobile perf 98 / a11y 100 / SEO 100.
 
+## Process diagram + hydration fix — done
+Homepage `#process` section: animated read-only flow (xyflow) of how a request becomes an approved document, editable in Admin → Site content → "Homepage: process diagram" (`home.flow`). Horizontal from 1024px, vertical below. Edges stop animating with reduced motion.
+Also fixed a Phase 1 bug: with "reduce motion" on, the home page logged React hydration error #418 (Claude demo icons / replay button). New hook `useSafeReducedMotion` renders the server's markup first. Verified no errors on `/`, `/pricing`, `/blog`, `/login`, `/terms` with reduced motion.
+
 ## Deliberately not yet built
 - Enterprise CTA currently links to sarvopaya.com (no contact route yet).
 - Contact page/link (no route yet). Terms and Privacy pages exist but have no text until you add it in the CMS.
