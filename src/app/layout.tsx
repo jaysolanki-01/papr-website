@@ -16,9 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: siteConfig.name,
       title: seo.defaultTitle,
       description: seo.description,
-      images: seo.ogImage ? [seo.ogImage] : undefined,
+      images: [{ url: seo.ogImage || "/og.png", width: 1200, height: 630, alt: "Papr: Create, Send, Grow" }],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", images: [seo.ogImage || "/og.png"] },
   };
 }
 

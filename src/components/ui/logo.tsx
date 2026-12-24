@@ -1,19 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Temporary typographic wordmark. Replace with the supplied logo asset when available. */
-export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+/** The Papr logo (mark + wordmark, built for dark backgrounds). Source files live in /public/brand. */
+export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
       aria-label="Papr home"
-      className={cn(
-        "inline-flex min-h-11 items-center text-[1.35rem] font-bold tracking-tight",
-        tone === "dark" ? "text-white" : "text-black",
-        className,
-      )}
+      className={cn("inline-flex min-h-11 items-center", className)}
     >
-      Papr<span className="text-accent">.</span>
+      <Image
+        src="/brand/papr-logo-dark.png"
+        alt=""
+        width={480}
+        height={142}
+        priority
+        className="h-10 w-auto"
+      />
     </Link>
   );
 }
