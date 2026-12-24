@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/website/hero/hero";
+import { AudienceSection } from "@/components/website/audience";
+import { BenefitsSection } from "@/components/website/benefits";
 import { ClaudeSection } from "@/components/website/claude-demo";
 import { ConnectSection } from "@/components/website/connect";
 import { Features } from "@/components/website/features/features";
@@ -18,7 +20,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <AudienceSection />
       <ProductPreview />
+      <BenefitsSection />
       <ClaudeSection />
       <ConnectSection />
       <Features />

@@ -39,6 +39,9 @@ Verified in a browser (autoplay, click, pause, copy, reduced motion, 390px no ov
 Homepage `#process` section: animated read-only flow (xyflow) of how a request becomes an approved document, editable in Admin → Site content → "Homepage: process diagram" (`home.flow`). Horizontal from 1024px, vertical below. Edges stop animating with reduced motion.
 Also fixed a Phase 1 bug: with "reduce motion" on, the home page logged React hydration error #418 (Claude demo icons / replay button). New hook `useSafeReducedMotion` renders the server's markup first. Verified no errors on `/`, `/pricing`, `/blog`, `/login`, `/terms` with reduced motion.
 
+## Service-business content — done
+New editable homepage sections: `home.audience` ("Built for service businesses", 8 business types, `#built-for`) and `home.benefits` (7 tabbed benefit groups, `#benefits`, Ark Tabs with replaying animations). Hero, Claude section, features, how-it-works, FAQ (4 new questions), SEO description and nav were rewritten to match. Claims taken from the owner's brief and worth re-confirming before launch: "legally binding" digital signing, Razorpay payment links, reminders on day 1/7/14, role names (owner/admin/employee/accountant), audit trail. Plan limits for these features are not stated anywhere yet.
+
 ## Deliberately not yet built
 - Enterprise CTA currently links to sarvopaya.com (no contact route yet).
 - Contact page/link (no route yet). Terms and Privacy pages exist but have no text until you add it in the CMS.

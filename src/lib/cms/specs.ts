@@ -18,6 +18,42 @@ export const FEATURE_MOCKUPS = [
   { value: "reports", label: "Business report" },
 ] as const;
 
+export const AUDIENCE_ICONS = [
+  { value: "code", label: "Code" },
+  { value: "palette", label: "Palette" },
+  { value: "megaphone", label: "Megaphone" },
+  { value: "building", label: "Building" },
+  { value: "scale", label: "Scales" },
+  { value: "calendar", label: "Calendar" },
+  { value: "camera", label: "Camera" },
+  { value: "briefcase", label: "Briefcase" },
+] as const;
+export const BENEFIT_ICONS = [
+  { value: "handshake", label: "Handshake (deals)" },
+  { value: "wallet", label: "Wallet (payments)" },
+  { value: "repeat", label: "Repeat (recurring)" },
+  { value: "users", label: "Users (clients)" },
+  { value: "shield", label: "Shield (team)" },
+  { value: "sparkles", label: "Sparkles (Claude)" },
+  { value: "chart", label: "Chart (finance)" },
+] as const;
+const iconEnum = <T extends readonly { value: string }[]>(o: T) => z.enum(o.map((x) => x.value) as [string, ...string[]]);
+
+const audience = z.object({
+  eyebrow: z.string(),
+  title: z.string().min(1),
+  intro: z.string(),
+  items: z.array(z.object({ icon: iconEnum(AUDIENCE_ICONS), title: z.string().min(1) })).min(1),
+});
+const benefits = z.object({
+  eyebrow: z.string(),
+  title: z.string().min(1),
+  intro: z.string(),
+  groups: z
+    .array(z.object({ icon: iconEnum(BENEFIT_ICONS), title: z.string().min(1), summary: z.string(), points: z.array(z.string()) }))
+    .min(1),
+});
+
 const hero = z.object({
   eyebrow: z.string(),
   headline: z.string().min(1),
@@ -92,13 +128,17 @@ const seo = z.object({
 });
 
 const defaultFaqItems = [
-  ["What is Papr?", "Papr is a business document platform for creating and managing invoices and proposals, keeping client records, tracking payments and expenses, and reviewing reports. It is designed to work with Claude, so you can describe the document you need in plain language."],
+  ["What is Papr?", "Papr is invoicing and proposals software for service-based businesses. You can send proposals, create GST-compliant invoices, collect payments, set up recurring invoices, manage clients and your team, and review reports. It works with Claude, so you can describe the work in plain language."],
+  ["Who is Papr built for?", "Service businesses: IT and software teams, design agencies, marketing and advertising agencies, architects and interior designers, legal and CA firms, event managers, photographers and videographers, and consultants of any kind."],
+  ["Can clients sign proposals and pay online?", "Yes. Clients sign proposals digitally, so nothing needs printing, and every invoice carries a Razorpay payment link so clients can pay online. An accepted proposal converts to an invoice automatically."],
+  ["Does Papr chase overdue invoices?", "Yes. Automated reminders go out for overdue invoices on day 1, 7 and 14. Papr also tracks partial payments, which suits milestone-based projects."],
+  ["Can I bill retainers automatically?", "Yes. Recurring invoices can be generated on a schedule (weekly, monthly, quarterly or yearly) for retainers, monthly maintenance and subscriptions."],
   ["How does Claude integration work?", "You connect Claude to your Papr workspace and describe what you need, for example an invoice for a client with applicable GST. Papr prepares a draft and presents it for your review and approval. The conversation shown on this website is an illustrative demonstration."],
   ["Can I create GST invoices?", "Yes. GST and non-GST invoicing is included on the Pro plan and above. See the plan comparison for details."],
   ["Can I create proposals?", "Yes. Every plan includes proposals, with monthly limits that depend on the plan. You can prepare proposals, manage approvals and track their status."],
   ["What happens after my 7-day free trial?", "You choose a paid package. Until you do, paid functionality is restricted, but your customer data, invoices, proposals and documents are preserved. Nothing is deleted."],
   ["Do I need to provide payment details to start?", "No. You don’t need a credit card or any payment details to register. The 7-day trial starts after you verify your email and includes full access to all available features."],
-  ["Can multiple employees use Papr?", "Yes. Solo includes 1 user, Pro includes 3 users and Business includes 10 users. Enterprise offers custom user limits."],
+  ["Can multiple employees use Papr?", "Yes. Solo includes 1 user, Pro includes 3 users and Business includes 10 users. Enterprise offers custom user limits. Access is role-based (owner, admin, employee and accountant), employees can raise invoices while only owners can approve or cancel, and every action is recorded in an audit trail."],
   ["Can I change my subscription plan?", "You select a package when your trial ends. Details of changing plans after that will be confirmed before paid subscriptions open."],
 ].map(([question, answer]) => ({ question, answer }));
 
@@ -110,7 +150,7 @@ export const specs = {
     defaults: {
       eyebrow: "Your business workflow, reimagined",
       headline: "From conversation\nto invoice.",
-      body: "Create invoices, manage proposals and organise your business documents with the power of Claude and Papr.",
+      body: "Papr is built for service businesses. Send proposals, get paid faster and manage clients, and let Claude handle the paperwork when you simply describe the work.",
       primaryCta: "Start 7-day free trial",
       secondaryCta: "Explore the product",
       reassurance: "No credit card required.",
@@ -126,6 +166,136 @@ export const specs = {
       { name: "badge", label: "Claude badge above the headline", type: "text", help: "The glowing pill that links to the Claude section. Leave empty to hide it." },
     ] satisfies FieldDef[],
   },
+  "home.audience": {
+    title: "Homepage: who Papr is for",
+    description: "The row of business types under the hero.",
+    schema: audience,
+    defaults: {
+      eyebrow: "Built for service businesses",
+      title: "If you sell your time and expertise, Papr is for you.",
+      intro: "From proposal to payment, Papr covers the paperwork of businesses that work on projects, retainers and clients.",
+      items: [
+        { icon: "code", title: "IT and software development" },
+        { icon: "palette", title: "Design agencies: logo, web, branding" },
+        { icon: "megaphone", title: "Marketing and advertising agencies" },
+        { icon: "building", title: "Architecture and interior design" },
+        { icon: "scale", title: "Legal and CA firms" },
+        { icon: "calendar", title: "Event management" },
+        { icon: "camera", title: "Photographers and videographers" },
+        { icon: "briefcase", title: "Consultants of any kind" },
+      ],
+    },
+    fields: [
+      { name: "eyebrow", label: "Eyebrow", type: "text" },
+      { name: "title", label: "Heading", type: "textarea" },
+      { name: "intro", label: "Intro", type: "textarea" },
+      {
+        name: "items", label: "Business types", type: "list", itemLabel: "Business type",
+        fields: [
+          { name: "title", label: "Name", type: "text" },
+          { name: "icon", label: "Icon", type: "select", options: [...AUDIENCE_ICONS] },
+        ],
+      },
+    ] satisfies FieldDef[],
+  },
+  "home.benefits": {
+    title: "Homepage: benefits for service businesses",
+    description: "The tabbed section. One tab per benefit group; each has a short summary and bullet points.",
+    schema: benefits,
+    defaults: {
+      eyebrow: "What Papr does for you",
+      title: "Win the work. Get paid. Know where you stand.",
+      intro: "Everything a service business needs between “here is my quote” and “thank you for the payment”.",
+      groups: [
+        {
+          icon: "handshake",
+          title: "Proposals and closing deals",
+          summary: "Turn a conversation into a signed deal, then into an invoice, without re-typing anything.",
+          points: [
+            "Send professional proposals with itemised services and pricing",
+            "Client signs the proposal digitally: legally binding, no printing",
+            "Real-time status: draft → sent → accepted or rejected",
+            "An accepted proposal converts to an invoice automatically",
+          ],
+        },
+        {
+          icon: "wallet",
+          title: "Getting paid faster",
+          summary: "Shorten the time between sending an invoice and seeing the money.",
+          points: [
+            "GST-compliant invoices generated in seconds",
+            "A Razorpay payment link on every invoice, so clients can pay online instantly",
+            "Automated reminders for overdue invoices on day 1, 7 and 14",
+            "Partial payment tracking for milestone-based projects",
+          ],
+        },
+        {
+          icon: "repeat",
+          title: "Recurring revenue",
+          summary: "Retainers and subscriptions that invoice themselves.",
+          points: [
+            "Recurring invoices for retainers, monthly maintenance and subscriptions",
+            "Generated automatically on a schedule: weekly, monthly, quarterly or yearly",
+            "No manual work for repeat clients",
+          ],
+        },
+        {
+          icon: "users",
+          title: "Client management",
+          summary: "Every client’s story in one place.",
+          points: [
+            "Full client history: proposals, invoices and payments together",
+            "Outstanding balance per client at a glance",
+            "Multi-client view with a revenue summary",
+          ],
+        },
+        {
+          icon: "shield",
+          title: "Team and permissions",
+          summary: "Let your team work without handing over the keys.",
+          points: [
+            "Role-based access: owner, admin, employee and accountant",
+            "Employees can raise invoices; only owners can approve or cancel",
+            "An audit trail on every action",
+          ],
+        },
+        {
+          icon: "sparkles",
+          title: "Business intelligence via Claude AI",
+          summary: "Ask your business questions in plain language, and let Claude do the paperwork.",
+          points: [
+            "Ask Claude “Who owes me money this month?” and get an instant answer",
+            "Create invoices and proposals through Claude by just describing the work",
+            "Papr notifies you when Claude creates something on your behalf",
+          ],
+        },
+        {
+          icon: "chart",
+          title: "Financial clarity",
+          summary: "See how the business is doing without building a spreadsheet.",
+          points: [
+            "Dashboard with revenue, outstanding and overdue at a glance",
+            "Expense tracking against revenue",
+            "Reports: monthly income, top clients and payment trends",
+          ],
+        },
+      ],
+    },
+    fields: [
+      { name: "eyebrow", label: "Eyebrow", type: "text" },
+      { name: "title", label: "Heading", type: "textarea" },
+      { name: "intro", label: "Intro", type: "textarea" },
+      {
+        name: "groups", label: "Benefit groups (tabs)", type: "list", itemLabel: "Group",
+        fields: [
+          { name: "title", label: "Tab title", type: "text" },
+          { name: "icon", label: "Icon", type: "select", options: [...BENEFIT_ICONS] },
+          { name: "summary", label: "One-line summary", type: "textarea" },
+          { name: "points", label: "Points (one per line)", type: "lines" },
+        ],
+      },
+    ] satisfies FieldDef[],
+  },
   "home.claude": {
     title: "Homepage: Claude integration",
     description: "Heading above the animated demo. The demo itself is illustrative and fixed.",
@@ -133,7 +303,7 @@ export const specs = {
     defaults: {
       eyebrow: "Claude integration",
       title: "Your AI assistant. Your business documents. One workflow.",
-      intro: "Describe what you need in plain language. Papr prepares the document, applies the tax and hands it back for your approval. Nothing is sent without you.",
+      intro: "Describe the work in plain language, or ask “Who owes me money this month?”. Papr prepares the document, applies the tax and hands it back for your approval, and tells you whenever Claude creates something on your behalf.",
     },
     fields: [
       { name: "eyebrow", label: "Eyebrow", type: "text" },
@@ -146,14 +316,14 @@ export const specs = {
     description: "Feature sections. The interface mockup is chosen per feature.",
     schema: features,
     defaults: {
-      title: "Everything your documents need. Nothing they don’t.",
+      title: "One workspace for the whole client journey.",
       items: [
-        { mockup: "invoice", title: "Smart Invoice Generator", body: "Create professional GST and non-GST invoices." },
-        { mockup: "proposals", title: "Proposal Management", body: "Prepare proposals, manage approvals and track their status." },
-        { mockup: "clients", title: "Client Management", body: "Keep customer details and document history organised." },
-        { mockup: "payments", title: "Payment Tracking", body: "Track received payments, outstanding balances and payment history." },
-        { mockup: "expenses", title: "Expense Management", body: "Organise expenses and financial records." },
-        { mockup: "reports", title: "Business Reports", body: "Understand invoicing, collections and expenses." },
+        { mockup: "invoice", title: "GST-compliant invoices in seconds", body: "Create professional invoices with a Razorpay payment link on every one, so clients can pay online instantly." },
+        { mockup: "proposals", title: "Proposals that close deals", body: "Send itemised proposals, let clients sign digitally, follow the status from draft to accepted, and convert to an invoice automatically." },
+        { mockup: "clients", title: "Every client, in one place", body: "Proposals, invoices and payments per client, with the outstanding balance visible at a glance." },
+        { mockup: "payments", title: "Payments and reminders", body: "Track partial payments for milestone projects and let automated reminders chase overdue invoices on day 1, 7 and 14." },
+        { mockup: "expenses", title: "Expenses against revenue", body: "Record expenses and see them next to what you have earned." },
+        { mockup: "reports", title: "Reports that answer questions", body: "Monthly income, top clients and payment trends, without building a spreadsheet." },
       ],
     },
     fields: [
@@ -176,8 +346,8 @@ export const specs = {
       title: "How Papr works",
       steps: [
         { title: "Connect", body: "Connect Claude with your Papr workspace." },
-        { title: "Create", body: "Use natural-language instructions to prepare documents." },
-        { title: "Manage", body: "Review, approve and track your business documents." },
+        { title: "Create", body: "Describe the work in plain language and Papr prepares the proposal or invoice." },
+        { title: "Manage", body: "Review and approve, then track proposals, payments and what each client owes." },
       ],
     },
     fields: [
@@ -205,7 +375,7 @@ export const specs = {
       ],
       connectorUrl: "https://papr.sarvopaya.com/api/mcp",
       successTitle: "Try asking",
-      prompts: ["What are my pending invoices?", "Show me overdue payments", "Summarise my finances this month", "List my open proposals"],
+      prompts: ["Who owes me money this month?", "What are my pending invoices?", "Show me overdue payments", "Summarise my finances this month", "List my open proposals"],
     },
     fields: [
       { name: "eyebrow", label: "Small label above the heading", type: "text" },
@@ -323,7 +493,7 @@ export const specs = {
     schema: navigation,
     defaults: {
       links: [
-        { label: "Product", href: "/#product" },
+        { label: "Who it’s for", href: "/#built-for" },
         { label: "Features", href: "/#features" },
         { label: "Claude Integration", href: "/#claude" },
         { label: "Pricing", href: "/pricing" },
@@ -409,7 +579,7 @@ export const specs = {
     schema: seo,
     defaults: {
       defaultTitle: "Papr — From conversation to invoice.",
-      description: "Create invoices, manage proposals and organise your business documents with Papr. Bring the power of Claude into your everyday business workflow.",
+      description: "Papr is invoicing and proposals for service businesses: GST invoices, digital proposal signing, Razorpay payment links, recurring invoices and Claude AI.",
       ogImage: "",
       pricingTitle: "Pricing",
       pricingDescription: "Compare Papr plans. Every plan starts with a 7-day free trial and no credit card.",
