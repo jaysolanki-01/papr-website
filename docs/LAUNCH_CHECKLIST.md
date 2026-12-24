@@ -5,6 +5,7 @@ Things only you can do, or that need real services. None of these are done by th
 ## Must do before opening registration
 - [ ] **Pick the Supabase project** for Papr, set `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` (and `NEXT_PUBLIC_SITE_URL`, `SIGNUP_HASH_SECRET`) in the host's environment settings.
 - [ ] Run migrations `0001`, `0002`, `0003` in order; promote the first admin.
+- [ ] Google sign-in: create the Google OAuth client, enable the provider in Supabase and run `supabase/migrations/0004_google_signin.sql` (steps in `docs/AUTH.md`).
 - [ ] Supabase Auth: **Confirm email ON**, password minimum 10 with lower/upper/digit, Site URL + redirect URLs (`/auth/callback`), custom SMTP, branded email templates. Details: `docs/AUTH.md`.
 - [ ] **Do a real end-to-end test**: sign up with a real inbox, click the link, confirm the trial appears on `/account`, then try a duplicate email variant and confirm no second trial. (Only tested so far against a stub and a scratch database.)
 - [ ] Publish reviewed **Terms** and **Privacy Policy** text (Admin → Site content). Sign-up links to both.

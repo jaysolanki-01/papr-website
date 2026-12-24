@@ -27,3 +27,16 @@
 
 ## Legal pages
 `/terms` and `/privacy` render text you enter under Admin → Site content. Until you publish real text they show "This document hasn't been published yet." Sign-up links to both, so publish them **before** opening registration.
+
+## Continue with Google
+
+The login and sign-up pages have a "Continue with Google" button. It needs three things, all outside the code:
+
+1. **Google Cloud Console** → APIs and Services → OAuth consent screen (set the app name, support email, and your domain), then Credentials → Create OAuth client ID → Web application. Under *Authorised redirect URIs* add Supabase's callback, shown in Supabase under Authentication → Sign In / Providers → Google (it looks like `https://<project-ref>.supabase.co/auth/v1/callback`). Copy the Client ID and Client secret.
+2. **Supabase** → Authentication → Sign In / Providers → Google → switch on, paste the Client ID and secret, save.
+3. **Supabase** → Authentication → URL Configuration: the same Site URL and `/auth/callback` Redirect URLs as for email. If Google sends people to the home page instead of /account, change the entry to `https://YOUR-DOMAIN/auth/callback**`.
+4. **Database:** run `supabase/migrations/0004_google_signin.sql` once in the SQL editor.
+
+How the trial works for Google users: Google confirms the email, so there is no verification email. After the first Google sign-in, `/auth/callback` calls `start_trial_for_current_user()`, which starts the 7-day trial only for an account that is brand new (under 30 minutes old), signed in with Google, verified, and has no workspace yet. The one-trial-per-person and per-company-domain rules apply as for email sign-ups. Anyone else is left alone, so existing invoicing-app users who use Google are not given a trial.
+
+Until step 2 is done, the button shows "Google sign-in isn't switched on yet" instead of failing.

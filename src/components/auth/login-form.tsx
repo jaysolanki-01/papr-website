@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { login, resendVerification } from "@/lib/auth/actions";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
+import { GoogleButton } from "./google-button";
 import { Field, FormError, NotConfigured, PasswordInput, Submit, TextInput } from "./ui";
 
 export function LoginForm({ configured, next, linkError }: { configured: boolean; next?: string; linkError: boolean }) {
@@ -24,6 +25,8 @@ export function LoginForm({ configured, next, linkError }: { configured: boolean
   });
 
   return (
+    <>
+    <GoogleButton configured={configured} next={next} />
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       {!configured && <NotConfigured />}
       {error && <FormError>{error}</FormError>}
@@ -43,5 +46,6 @@ export function LoginForm({ configured, next, linkError }: { configured: boolean
       <div className="text-right text-sm"><Link href="/forgot-password" className="inline-block py-3 text-muted underline-offset-4 hover:text-white hover:underline">Forgot password?</Link></div>
       <Submit pending={pending}>Sign in</Submit>
     </form>
+    </>
   );
 }

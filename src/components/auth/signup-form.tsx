@@ -9,6 +9,7 @@ import { Check, Circle } from "lucide-react";
 import { signUp } from "@/lib/auth/actions";
 import { passwordRules, signUpSchema, type SignUpInput } from "@/lib/validations/auth";
 import { cn } from "@/lib/utils";
+import { GoogleButton } from "./google-button";
 import { Field, FormError, NotConfigured, PasswordInput, Submit, TextInput } from "./ui";
 
 export function SignupForm({ configured, trialDays }: { configured: boolean; trialDays: number }) {
@@ -33,6 +34,10 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
   });
 
   return (
+    <>
+    <GoogleButton configured={configured} label="Sign up with Google">
+      By continuing with Google you agree to our <Link href="/terms" className="underline underline-offset-4 hover:text-white">Terms</Link> and <Link href="/privacy" className="underline underline-offset-4 hover:text-white">Privacy Policy</Link>.
+    </GoogleButton>
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       {!configured && <NotConfigured />}
       {formError && <FormError>{formError}</FormError>}
@@ -76,5 +81,6 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
         Your {trialDays}-day free trial starts when you verify your email. No credit card required. You choose a paid package after the trial.
       </p>
     </form>
+    </>
   );
 }

@@ -58,6 +58,30 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
   return { ok: true };
 }
 
+export type OAuthResult = { ok: true; url: string } | { ok: false; error: string };
+
+/** Starts "Continue with Google". The browser is sent to Google, then back to /auth/callback. */
+export async function signInWithGoogle(next?: string): Promise<OAuthResult> {
+  if (!isSupabaseConfigured) return { ok: false, error: "Account services are not connected yet, so this can’t be completed right now." };
+  const supabase = await createSupabaseServer();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${await origin()}/auth/callback?flow=google&next=${encodeURIComponent(safeNext(next))}`,
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  if (error || !data.url) return { ok: false, error: "Something went wrong. Please try again." };
+  // If the Google provider is switched off in Supabase, the authorize URL answers 400. Say so instead of sending people to a raw error page.
+  try {
+    const probe = await fetch(data.url, { redirect: "manual", signal: AbortSignal.timeout(4000) });
+    if (probe.status === 400) return { ok: false, error: "Google sign-in isn’t switched on yet. Please use your email and password for now." };
+  } catch {
+    /* unreachable from the server: let the browser try */
+  }
+  return { ok: true, url: data.url };
+}
+
 export async function resendVerification(email: string): Promise<AuthResult> {
   if (!isSupabaseConfigured) return NOT_CONFIGURED;
   const parsed = forgotSchema.safeParse({ email });
