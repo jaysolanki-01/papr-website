@@ -73,16 +73,18 @@ function StepToken({ reduce }: { reduce: boolean }) {
           <p className="text-sm font-medium">Claude AI</p>
           <p className="text-xs text-muted">Create an access token so Claude can read your Papr data.</p>
           <Button pressed={clicked && !shown}>Generate Token</Button>
-          <motion.div
-            initial={false}
-            animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 8 }}
-            transition={{ duration: 0.4 }}
-            className="rounded-xl border border-border bg-surface p-3"
-          >
-            <p className="text-xs text-muted">Your token (shown once)</p>
-            <p className="mt-1 break-all font-mono text-sm tracking-widest">••••••••••••••••••••••</p>
-            <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-accent-text"><Check size={13} aria-hidden /> Copied</span>
-          </motion.div>
+          {shown && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="rounded-xl border border-border bg-surface p-3"
+            >
+              <p className="text-xs text-muted">Your token (shown once)</p>
+              <p className="mt-1 break-all font-mono text-sm tracking-widest">••••••••••••••••••••••</p>
+              <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-accent-text"><Check size={13} aria-hidden /> Copied</span>
+            </motion.div>
+          )}
         </div>
       </div>
     </Window>
