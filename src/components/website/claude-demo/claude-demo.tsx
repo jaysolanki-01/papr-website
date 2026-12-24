@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
+import { ClaudeIcon } from "@/components/ui/claude-icon";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Check, Loader2, RotateCcw } from "lucide-react";
 import { InvoiceSheet } from "@/components/website/invoice-sheet";
@@ -40,7 +41,7 @@ export function ClaudeDemo() {
     <div ref={ref} className="grid items-start gap-6 lg:grid-cols-[1.05fr_1fr]">
       <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
         <div className="mb-5 flex items-center justify-between">
-          <p className="text-sm font-medium">Claude · Papr workspace</p>
+          <p className="flex items-center gap-2 text-sm font-medium"><ClaudeIcon size={16} /> Claude · Papr workspace</p>
           <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">Illustrative demo</span>
         </div>
 

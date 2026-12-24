@@ -25,6 +25,7 @@ const hero = z.object({
   primaryCta: z.string().min(1),
   secondaryCta: z.string().min(1),
   reassurance: z.string(),
+  badge: z.string().default("Connect Papr to Claude"),
 });
 const claude = z.object({ eyebrow: z.string(), title: z.string().min(1), intro: z.string() });
 const features = z.object({
@@ -113,6 +114,7 @@ export const specs = {
       primaryCta: "Start 7-day free trial",
       secondaryCta: "Explore the product",
       reassurance: "No credit card required.",
+      badge: "Connect Papr to Claude",
     },
     fields: [
       { name: "eyebrow", label: "Eyebrow", type: "text" },
@@ -121,6 +123,7 @@ export const specs = {
       { name: "primaryCta", label: "Primary button", type: "text" },
       { name: "secondaryCta", label: "Secondary button", type: "text" },
       { name: "reassurance", label: "Small reassurance line", type: "text" },
+      { name: "badge", label: "Claude badge above the headline", type: "text", help: "The glowing pill that links to the Claude section. Leave empty to hide it." },
     ] satisfies FieldDef[],
   },
   "home.claude": {
