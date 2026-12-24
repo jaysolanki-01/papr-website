@@ -15,14 +15,14 @@ const mockups: Record<string, () => React.JSX.Element> = {
 export async function Features() {
   const c = await getContent("home.features");
   return (
-    <section id="features" className="py-24 sm:py-32" aria-labelledby="features-title">
+    <section id="features" className="py-14 sm:py-20" aria-labelledby="features-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <h2 id="features-title" className="max-w-2xl text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em]">
             {c.title}
           </h2>
         </Reveal>
-        <div className="mt-16 space-y-20 sm:mt-24 sm:space-y-32">
+        <div className="mt-10 space-y-14 sm:mt-14 sm:space-y-20">
           {c.items.map(({ title, body, mockup }, i) => {
             const Mock = mockups[mockup] ?? InvoiceMock;
             return (

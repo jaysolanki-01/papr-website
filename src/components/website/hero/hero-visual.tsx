@@ -53,7 +53,7 @@ export function HeroVisual() {
         };
 
   return (
-    <div className="relative mt-14 sm:mt-20" role="img" aria-label="Illustration of a Papr dashboard, a sample invoice and a Claude conversation">
+    <div className="relative mt-10 sm:mt-14" role="img" aria-label="Illustration of a Papr dashboard, a sample invoice and a Claude conversation">
       {/* Dashboard window */}
       <motion.div
         {...enter(0.3)}
@@ -168,7 +168,7 @@ export function HeroVisual() {
         </div>
       </motion.div>
       </div>
-      <div className="h-4 md:h-24" />
+      <div className="h-2 md:h-14" />
     </div>
   );
 }

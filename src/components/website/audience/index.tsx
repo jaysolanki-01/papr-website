@@ -5,7 +5,7 @@ import { AudienceGrid } from "./audience-grid";
 export async function AudienceSection() {
   const c = await getContent("home.audience");
   return (
-    <section id="built-for" className="py-20 sm:py-28" aria-labelledby="built-for-title">
+    <section id="built-for" className="py-14 sm:py-20" aria-labelledby="built-for-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="max-w-3xl">

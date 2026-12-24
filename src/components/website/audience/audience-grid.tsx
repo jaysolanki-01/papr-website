@@ -9,7 +9,7 @@ const ICONS = { code: Code2, palette: Palette, megaphone: Megaphone, building: B
 export function AudienceGrid({ items }: { items: { icon: string; title: string }[] }) {
   const reduce = useSafeReducedMotion();
   return (
-    <ul className="mt-12 grid grid-cols-1 gap-3 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((it, i) => {
         const Icon = ICONS[it.icon as keyof typeof ICONS] ?? Briefcase;
         return (

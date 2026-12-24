@@ -8,7 +8,7 @@ import { HeroVisual } from "./hero-visual";
 export async function Hero() {
   const c = await getContent("home.hero");
   return (
-    <section className="relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40" aria-labelledby="hero-title">
+    <section className="relative overflow-hidden pb-10 pt-32 sm:pb-14 sm:pt-40" aria-labelledby="hero-title">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 opacity-60"
