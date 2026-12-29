@@ -79,5 +79,4 @@ Grievance contact: Jay, support@paprnow.in, PNTC, C-1102, Times Of India Press R
 
 ## Changes to this policy
 
-We will post updates on this page with a new effective date, and tell you about important changes by email or in the app.
-`;
+We will post updates on this page with a new effective date, and tell you about important changes by email or in the app.`;
