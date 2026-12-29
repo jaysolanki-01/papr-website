@@ -112,7 +112,7 @@ const pricingData = z.object({
 const navigation = z.object({ links: z.array(link) });
 const footer = z.object({
   tagline: z.string(),
-  contactEmail: z.string().default(""),
+  contactEmail: z.string().default("support@paprnow.in"),
   whatsapp: z.string().default(""),
   address: z.string().default(""),
   columns: z.array(z.object({ title: z.string().min(1), links: z.array(link) })),
@@ -530,7 +530,7 @@ export const specs = {
         { title: "Get started", links: [{ label: "Start free trial", href: "/signup" }, { label: "Sign in", href: "/login" }] },
         { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms and Conditions", href: "/terms" }] },
       ],
-      contactEmail: "",
+      contactEmail: "support@paprnow.in",
       whatsapp: "",
       address: "",
       copyright: "",
