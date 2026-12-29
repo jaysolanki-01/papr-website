@@ -56,3 +56,57 @@ Check Anthropic's branding rules for the button before launch. Signing in with C
 
 ### ChatGPT
 Not offered. OpenAI's "Sign in with ChatGPT" is currently limited to selected partners who register through OpenAI, so there is no way for us to switch it on. Revisit when it opens up; it would be added the same way as Claude (a custom OIDC provider).
+
+---
+
+## Why /signup and /login say "Account services aren't connected yet"
+
+The sign-up and login code is finished. The message appears when the site is built **without** `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (see `isSupabaseConfigured`). On Vercel these two values were not set for this website's project when it was last built. `NEXT_PUBLIC_*` values are copied into the site **at build time**, so adding them is not enough: you must **redeploy** afterwards.
+
+### 1. Vercel → website project → Settings → Environment Variables (Production, then Redeploy)
+
+| Name | Value | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://pkeglbufrjtnzqguayqs.supabase.co` | Supabase → Project Settings → API |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the **anon / public** key | Never use the `service_role` key anywhere in this project |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.paprnow.in` | Used for canonical links, sitemap, robots, email redirects |
+| `NEXT_PUBLIC_APP_URL` | `https://app.paprnow.in` | Where the invoicing app and Claude connector live; change if different |
+| `SIGNUP_HASH_SECRET` | a long random string (`openssl rand -hex 32`) | Salts the hashed IP used for sign-up rate limiting |
+| `NEXT_PUBLIC_AUTH_PROVIDERS` | `google,microsoft` | Only list providers you have enabled in step 3 |
+
+### 2. Supabase → Authentication → URL Configuration
+
+The live project is shared with the invoicing app, so be careful:
+
+- **Redirect URLs: add** `https://www.paprnow.in/auth/callback**` and `http://localhost:3000/auth/callback**`. Without these, email verification links and Google/Microsoft sign-in fail.
+- **Site URL**: it currently points to a Vercel preview address. Set it to the address the invoicing app uses for its own emails (or `https://www.paprnow.in` if you are happy for all confirmation emails to land there). I could not change this for you; it is a dashboard setting.
+
+### 3. Supabase → Authentication → Providers
+
+- **Google**: create an OAuth client at console.cloud.google.com (type: Web application). Authorised redirect URI: `https://pkeglbufrjtnzqguayqs.supabase.co/auth/v1/callback`. Paste the client ID and secret into Supabase and enable it. (Currently **disabled**.)
+- **Azure (Microsoft)**: register an app in Microsoft Entra, redirect URI as above, create a client secret, add the application (client) ID, secret and tenant URL in Supabase and enable it. (Currently **disabled**.)
+
+### 4. Supabase → Authentication → Sign In / Providers → Email, and Policies
+
+- Keep **Confirm email ON** (it is on today). The 7-day trial only starts after the address is verified.
+- Set the minimum password length to **10** (it is 6 today; the website form already requires 10 with upper, lower and a digit, but the server setting is what protects against direct API calls).
+
+### 5. Email delivery
+
+Supabase's built-in mailer is limited (the live project allows about 2 emails per hour in total) so real sign-ups will start failing quickly. Add your own SMTP (Resend, Amazon SES, Zoho, Postmark, etc.) in Supabase → Authentication → SMTP Settings, and edit the email templates so they say Papr and keep the `{{ .ConfirmationURL }}` link.
+
+### 6. Database
+
+`supabase/migrations/0001` to `0004` are already applied on the live database. Nothing more to run.
+
+### What each flow does
+
+| Flow | Behaviour |
+|---|---|
+| Email sign-up | Validates the form, checks disposable domains and rate limit, creates the account, shows "Check your email". |
+| Email verification | The link opens `/auth/callback`, which signs the user in and a database trigger starts the 7-day trial at that moment. |
+| Login | Email and password; wrong details give a clear message; unverified accounts are told to verify first. |
+| Forgot / reset password | Sends a link to `/reset-password`; expired or used links explain that and offer a new one. |
+| Google / Microsoft | Starts the trial at first sign-in (`start_trial_for_current_user`). |
+| Logout | `/account` has a Sign out button. |
+| Trial ended | `/account` shows the trial has ended and the choose-a-plan options; the website deletes nothing. Restricting paid features is done by the invoicing app. |
