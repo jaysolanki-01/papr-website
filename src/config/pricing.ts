@@ -7,13 +7,14 @@ import type { PricingData } from "@/types/content";
  */
 export const defaultPricing: PricingData = {
   currency: "INR",
-  annualDiscountPercent: null, // No annual discount is advertised until configured.
+  annualDiscountPercent: null, // Annual prices are set per plan (10 months' price), so no percentage is needed.
   plans: [
     {
       id: "solo",
       name: "Solo",
       description: "For individuals and freelancers.",
       monthlyPrice: 399,
+      annualPrice: 3990, // 10 months' price: 2 months free
       popular: false,
       cta: { label: "Start free trial", href: "/signup" },
       highlights: [
@@ -31,6 +32,7 @@ export const defaultPricing: PricingData = {
       name: "Pro",
       description: "For growing businesses that need full tracking.",
       monthlyPrice: 799,
+      annualPrice: 7990, // 10 months' price: 2 months free
       popular: true,
       cta: { label: "Start free trial", href: "/signup" },
       highlights: [
@@ -49,6 +51,7 @@ export const defaultPricing: PricingData = {
       name: "Business",
       description: "For teams that need approvals and permissions.",
       monthlyPrice: 1499,
+      annualPrice: 14990, // 10 months' price: 2 months free
       popular: false,
       cta: { label: "Start free trial", href: "/signup" },
       highlights: [

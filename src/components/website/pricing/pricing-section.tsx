@@ -5,7 +5,7 @@ import { SegmentGroup } from "@ark-ui/react/segment-group";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { priceDisplay, type Interval } from "@/lib/pricing";
+import { annualOfferLabel, priceDisplay, type Interval } from "@/lib/pricing";
 import type { PricingData } from "@/types/content";
 
 const options: { value: Interval; label: string }[] = [
@@ -22,6 +22,8 @@ export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = 
       return d.kind === "paid" && d.savingsPercent ? d.savingsPercent : 0;
     }),
   );
+
+  const offer = annualOfferLabel(pricing);
 
   return (
     <div>
@@ -40,12 +42,15 @@ export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = 
               className="relative z-10 inline-flex min-h-10 cursor-pointer items-center rounded-full px-5 text-sm font-medium text-muted transition-colors data-[state=checked]:text-black hover:text-white data-[state=checked]:hover:text-black focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white"
             >
               <SegmentGroup.ItemText>{o.label}</SegmentGroup.ItemText>
+              {o.value === "annual" && offer && (
+                <span className="ml-2 rounded-full bg-accent-fill px-2 py-0.5 text-[0.7rem] font-semibold leading-none text-white">{offer}</span>
+              )}
               <SegmentGroup.ItemControl />
               <SegmentGroup.ItemHiddenInput />
             </SegmentGroup.Item>
           ))}
         </SegmentGroup.Root>
-        {maxSavings > 0 && <p className="text-sm text-accent">Save up to {maxSavings}% with annual billing</p>}
+        {offer ? <p className="text-sm text-accent-text">Pay for 10 months, get 12 with annual billing</p> : maxSavings > 0 && <p className="text-sm text-accent-text">Save up to {maxSavings}% with annual billing</p>}
       </div>
 
       <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
