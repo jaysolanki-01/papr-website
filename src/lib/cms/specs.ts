@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PRIVACY_POLICY_BODY } from "@/content/privacy-policy";
+import { TERMS_BODY } from "@/content/terms";
 import { siteConfig } from "@/config/site";
 import { APP_HOST } from "@/config/app-url";
 import { defaultPricing } from "@/config/pricing";
@@ -572,9 +573,9 @@ export const specs = {
   },
   "legal.terms": {
     title: "Terms and Conditions",
-    description: "Shown at /terms and linked from sign-up. Supply your own reviewed legal text. Leave a blank line between paragraphs; start a line with ## for a heading.",
+    description: "Shown at /terms and linked from sign-up. Leave a blank line between paragraphs; start a line with ## for a heading, with • for a bullet, and put table rows on lines starting with | (first row is the header).",
     schema: legal,
-    defaults: { title: "Terms and Conditions", body: "" },
+    defaults: { title: "Terms and Conditions", body: TERMS_BODY },
     fields: [
       { name: "title", label: "Page title", type: "text" },
       { name: "body", label: "Text", type: "textarea" },
