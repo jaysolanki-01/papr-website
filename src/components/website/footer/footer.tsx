@@ -7,8 +7,8 @@ export async function Footer() {
   const f = await getFooter();
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_repeat(auto-fit,minmax(8rem,1fr))]">
-        <div>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 sm:px-8 md:grid-cols-4 lg:grid-cols-[1.6fr_repeat(4,1fr)] lg:gap-x-10">
+        <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <Logo />
           <p className="mt-3 max-w-xs text-sm text-muted">{f.tagline}</p>
           {(f.contactEmail || f.whatsapp || f.address) && (
@@ -42,7 +42,7 @@ export async function Footer() {
           <p>{f.copyright}</p>
           <p>
             Papr by Sarvopaya · Built by{" "}
-            <a href={siteConfig.builder.url} className="text-white underline underline-offset-4" rel="noopener">
+            <a href={siteConfig.builder.url} className="text-white underline underline-offset-4" rel="nofollow noopener noreferrer">
               {siteConfig.builder.name}
             </a>
           </p>
