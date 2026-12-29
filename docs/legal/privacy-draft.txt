@@ -1,0 +1,85 @@
+DRAFT FOR LEGAL REVIEW. NOT PUBLISHED. Replace every [BRACKET] before publishing. Paste into Admin → Site content → "Privacy Policy" (blank line = new paragraph, "## " = heading).
+
+## 1. Who we are
+
+[LEGAL NAME OF COMPANY], of [REGISTERED ADDRESS] ("Papr", "we", "us"), runs the Papr website and service. For the personal data described here we decide why and how it is used, which makes us the "data fiduciary" under India's Digital Personal Data Protection Act, 2023 ("DPDP Act") and the rules made under it. This policy also reflects the Information Technology Act, 2000 and the rules under it.
+
+If you use Papr for your business and enter your own clients' details, you are responsible for having a lawful basis to do so, and we process that information on your behalf to provide the Service.
+
+## 2. What we collect
+
+Account details. When you register we collect your full name, work email address, company name and, if you choose to give it, your phone number. You also create a password. We never see your password in readable form: our authentication provider stores only a protected (hashed) version. If you sign in with Google or Microsoft, we receive your name and email address from that provider.
+
+Trial and sign-up checks. To give each person and company one free trial and to prevent abuse we keep a normalised version of your email address and your company email domain. To limit repeated sign-ups we keep a one-way scrambled (hashed) version of your IP address for up to one day. We do not store your IP address in readable form in our own database for this purpose.
+
+Account and workspace records. We keep your workspace record (company name, your name, phone, trial dates and subscription status), and a record of your sign-up enquiry, which our team can see so that we can follow up on your registration.
+
+Your Data. Information you put into the Service, such as clients, invoices, proposals, payments and expenses.
+
+Signature records. When a client signs a proposal electronically we record the signer's name, email address, the date and time and IP address. [CONFIRM IN THE APP THAT THIS IS WHAT IS RECORDED AND WHERE.]
+
+Technical data. Our hosting and database providers keep standard server logs, which may include IP addresses and browser information, for security and reliability.
+
+Cookies. We use cookies that are necessary to keep you signed in. We do not use advertising or analytics cookies on this website. [CONFIRM: re-check this if you add analytics.]
+
+## 3. Why we use it
+
+To create and run your account and give you the Service. To start and manage your free trial and to apply the one-trial rule. To send you messages about your account, such as email verification and password reset. To prevent fraud, abuse and misuse. To respond to your questions and registration enquiry. To meet legal obligations. [ADD ANY MARKETING EMAIL ONLY IF YOU WILL SEND IT, WITH SEPARATE CONSENT.]
+
+We rely on your consent, which you give when you register and accept these documents, and on uses the DPDP Act permits without consent, such as legal obligations. You can withdraw consent at any time (see section 8), although some features will stop working.
+
+## 4. Who we share it with
+
+We use these service providers to run Papr. They process data on our behalf.
+
+Supabase provides our database, sign-in system, file storage and, at present, the emails we send for verification and password reset. Our database is hosted in Singapore (AWS ap-southeast-1). [CONFIRM THE REGION BEFORE PUBLISHING AND WHETHER YOU WILL SWITCH TO AN INDIAN REGION.]
+
+Vercel hosts the website and the Papr app. [CONFIRM THE REGIONS USED.]
+
+Google and Microsoft, only if you choose to sign in with them. They tell us who you are; their own privacy policies apply to what they do.
+
+Anthropic (Claude), only if you connect Claude to Papr. When you ask Claude about your business, the information Papr returns through the connection is processed by Claude under Anthropic's terms and privacy policy. We do not send your data to Claude unless you set up and use the connection. [CONFIRM IN THE APP WHAT THE CONNECTION CAN READ.]
+
+[PAYMENT PROVIDER, for example Razorpay] processes payments for subscriptions [and, if you use it, for payment links on your invoices to your clients]. [CONFIRM: what the provider receives and who is the data fiduciary for your clients' payments.]
+
+[EMAIL SERVICE if you move away from Supabase's default sending.]
+
+We do not sell personal data. We may disclose it if the law, a court or a government authority requires it.
+
+## 5. Where it is stored
+
+Your data is stored on servers of the providers above, including outside India (our database is in Singapore). We choose providers that protect data with industry-standard security. [LAWYER TO CONFIRM THE CROSS-BORDER TRANSFER POSITION UNDER THE DPDP ACT AND ITS RULES.]
+
+## 6. How long we keep it
+
+We keep account and workspace data while your account is active. If your free trial ends without a paid plan, we keep your data (we do not delete it because the trial ended). [STATE HOW LONG YOU KEEP DATA AFTER ACCOUNT CLOSURE, FOR EXAMPLE X DAYS, AND ANY LEGAL RETENTION SUCH AS TAX-RECORD PERIODS FOR INVOICES.] Hashed IP records for sign-up limits are deleted after one day. Records we need to enforce the one-trial rule (a normalised email and domain) are kept [FOR HOW LONG? CONFIRM] so that deleting an account does not reopen a second trial.
+
+## 7. Security
+
+Data is sent over encrypted connections. Access to our database is controlled by access rules so that you can only see your own workspace. Passwords are stored in hashed form. No system is perfectly secure, so please use a strong, unique password and keep your Claude access token secret. If a personal data breach affects you we will tell you and the authorities as the law requires.
+
+## 8. Your rights
+
+Under the DPDP Act you can: ask for a summary of the personal data we hold and how it is used; ask us to correct or complete it; ask us to erase it; withdraw your consent; nominate another person to exercise your rights if you die or cannot act; and complain to us and, if we do not resolve it, to the Data Protection Board of India.
+
+To use any of these rights, email [SUPPORT EMAIL] from the address on your account. We will reply within [NUMBER] days. [CONFIRM THE DELETION PROCESS: there is currently no self-service delete button, so requests are handled by our team.]
+
+## 9. Children
+
+Papr is for businesses and people aged 18 or over. We do not knowingly collect personal data from children.
+
+## 10. Changes
+
+We may update this policy and will tell you of material changes by email or in the Service. The date below shows the latest version.
+
+## 11. Grievance Officer and contact
+
+Name: [GRIEVANCE OFFICER NAME]
+Email: [GRIEVANCE EMAIL]
+Address: [REGISTERED ADDRESS]
+Phone / WhatsApp (optional): [NUMBER]
+We aim to acknowledge complaints within [NUMBER] working days and resolve them within [NUMBER] days.
+
+General privacy questions: [SUPPORT EMAIL].
+
+Last updated: [DATE]
