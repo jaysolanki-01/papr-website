@@ -11,7 +11,7 @@ export async function Testimonials() {
         <Reveal>
           <h2 id="testimonials-title" className="mb-12 text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[-0.03em]">What customers say</h2>
         </Reveal>
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {items.map((t, i) => (
             <li key={i}>
               <figure className="h-full rounded-2xl border border-border bg-surface p-6">

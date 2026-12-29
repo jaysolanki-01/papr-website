@@ -51,7 +51,7 @@ export function ConnectWalkthrough({ content }: { content: Content }) {
       onMouseLeave={() => setHold(false)}
       onFocusCapture={() => setHold(true)}
       onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHold(false); }}
-      className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14"
+      className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14"
     >
       <div>
         <ol className="space-y-2">

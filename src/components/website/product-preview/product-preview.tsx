@@ -27,9 +27,9 @@ export function ProductPreview() {
         </Reveal>
 
         <Reveal>
-          <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
             <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {kpis.map(([k, v]) => (
                   <div key={k} className="rounded-xl border border-border bg-black/40 p-4">
                     <p className="text-xs text-muted">{k}</p>
@@ -43,7 +43,7 @@ export function ProductPreview() {
                 <RevenueChartLazy />
               </div>
 
-              <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="rounded-xl border border-border">
                   <p className="border-b border-border px-4 py-3 text-sm font-medium">Recent documents</p>
                   <ul className="divide-y divide-border text-sm">

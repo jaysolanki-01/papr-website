@@ -47,7 +47,7 @@ export default async function AccountPage() {
         {state?.kind === "trial" && ws?.trial_started_at && (
           <section aria-labelledby="trial-title" className="mt-6">
             <h2 id="trial-title" className="sr-only">Free trial</h2>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <StatCard icon={<CalendarClock size={18} aria-hidden />} label="Trial remaining" number={state.daysRemaining} unit={state.daysRemaining === 1 ? "day" : "days"} />
               <StatCard icon={<Hourglass size={18} aria-hidden />} label="Trial ends" text={fmtDate(state.endsAt)} hint={fmtTime(state.endsAt)} />
               <StatCard icon={<ShieldCheck size={18} aria-hidden />} label="Access" text="Full" hint="Every available feature" />
@@ -79,7 +79,7 @@ export default async function AccountPage() {
                 All your customers, invoices, proposals and documents are safe and nothing has been deleted.
               </p>
             </div>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {pricing.plans.map((p) => {
                 const d = priceDisplay(p, "monthly", pricing);
                 return (

@@ -9,7 +9,7 @@ export async function HowItWorks() {
         <Reveal>
           <h2 id="how-title" className="text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[-0.03em]">{c.title}</h2>
         </Reveal>
-        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-8">
+        <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8">
           {c.steps.map((s, i) => (
             <li key={`${s.title}-${i}`}>
               <Reveal delay={i * 0.1}>

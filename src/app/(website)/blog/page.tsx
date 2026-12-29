@@ -24,7 +24,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       <p className="mt-4 max-w-xl text-lg text-muted">Guides and ideas on invoicing, proposals, GST and working with Claude.</p>
       {categories.length > 0 && <div className="mt-8"><CategoryFilter categories={categories} active={category} /></div>}
       {posts.length ? (
-        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p, i) => <PostCard key={p.slug} post={p} priority={i < 3} />)}
         </div>
       ) : (

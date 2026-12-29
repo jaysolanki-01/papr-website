@@ -7,7 +7,7 @@ export async function Footer() {
   const f = await getFooter();
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_repeat(auto-fit,minmax(8rem,1fr))]">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_repeat(auto-fit,minmax(8rem,1fr))]">
         <div>
           <Logo />
           <p className="mt-3 max-w-xs text-sm text-muted">{f.tagline}</p>

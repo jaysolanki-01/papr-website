@@ -20,7 +20,7 @@ function useIsWide() {
 export function BenefitTabs({ groups }: { groups: Group[] }) {
   const wide = useIsWide();
   return (
-    <Tabs.Root defaultValue="g0" orientation={wide ? "vertical" : "horizontal"} className="grid gap-6 lg:grid-cols-[320px_1fr] lg:gap-10">
+    <Tabs.Root defaultValue="g0" orientation={wide ? "vertical" : "horizontal"} className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr] lg:gap-10">
       <Tabs.List
         aria-label="Benefits for service businesses"
         className="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0"

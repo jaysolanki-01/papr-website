@@ -48,7 +48,7 @@ export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = 
         {maxSavings > 0 && <p className="text-sm text-accent">Save up to {maxSavings}% with annual billing</p>}
       </div>
 
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {pricing.plans.map((plan) => {
           const d = priceDisplay(plan, interval, pricing);
           const external = plan.cta.href.startsWith("http");

@@ -65,7 +65,7 @@ export function HeroVisual() {
           <span className="size-2.5 rounded-full bg-[#333]" />
           <span className="ml-3 text-xs text-muted">Papr · Documents</span>
         </div>
-        <div className="grid md:grid-cols-[180px_1fr]">
+        <div className="grid grid-cols-1 md:grid-cols-[180px_1fr]">
           <aside className="hidden border-r border-border p-3 md:block">
             {[
               [LayoutDashboard, "Overview", true],

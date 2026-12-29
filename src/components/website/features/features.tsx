@@ -26,7 +26,7 @@ export async function Features() {
           {c.items.map(({ title, body, mockup }, i) => {
             const Mock = mockups[mockup] ?? InvoiceMock;
             return (
-              <div key={`${title}-${i}`} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+              <div key={`${title}-${i}`} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
                 <Reveal className={cn(i % 2 === 1 && "lg:order-2")}>
                   <p className="mb-3 text-sm tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h3>

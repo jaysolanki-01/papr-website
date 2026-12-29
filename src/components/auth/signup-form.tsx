@@ -49,7 +49,7 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
       </Field>
       <Field id="password" label="Password" error={errors.password?.message}>
         <PasswordInput id="password" autoComplete="new-password" invalid={!!errors.password} aria-describedby="password-rules" {...register("password")} />
-        <ul id="password-rules" className="mt-2 grid gap-1 text-xs sm:grid-cols-2" aria-label="Password requirements">
+        <ul id="password-rules" className="mt-2 grid grid-cols-1 gap-1 text-xs sm:grid-cols-2" aria-label="Password requirements">
           {passwordRules.map((r) => {
             const ok = r.test(password);
             return (

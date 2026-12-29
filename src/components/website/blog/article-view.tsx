@@ -44,7 +44,7 @@ export function ArticleView({ post, related, preview = false }: { post: Post; re
       {related.length > 0 && (
         <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8" aria-labelledby="related-title">
           <h2 id="related-title" className="mb-8 text-2xl font-semibold tracking-tight">Related articles</h2>
-          <div className="grid gap-8 md:grid-cols-3">{related.map((p) => <PostCard key={p.slug} post={p} />)}</div>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">{related.map((p) => <PostCard key={p.slug} post={p} />)}</div>
         </section>
       )}
     </>

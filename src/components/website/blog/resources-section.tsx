@@ -16,7 +16,7 @@ export async function ResourcesSection() {
             <Link href="/blog" className="text-sm text-muted hover:text-white">All articles</Link>
           </div>
         </Reveal>
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {posts.map((p) => <PostCard key={p.slug} post={p} />)}
         </div>
       </div>

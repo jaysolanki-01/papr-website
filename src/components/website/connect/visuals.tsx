@@ -63,7 +63,7 @@ function StepToken({ reduce }: { reduce: boolean }) {
   const shown = useAfter(1700, reduce);
   return (
     <Window title="papr.sarvopaya.com · Settings">
-      <div className="grid h-full gap-4 sm:grid-cols-[9rem_1fr]">
+      <div className="grid grid-cols-1 h-full gap-4 sm:grid-cols-[9rem_1fr]">
         <div className="space-y-2">
           <Row reduce={reduce} icon={<Settings size={15} aria-hidden />} label="General" />
           <Row reduce={reduce} icon={<Plug size={15} aria-hidden />} label="Claude AI" on delay={0.1} />
