@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { formatINR, sampleClients, sampleDocuments, sampleRevenue } from "@/config/sample-data";
-import { InvoiceSheet } from "@/components/website/invoice-sheet";
+import { computeInvoiceTax } from "@/lib/gst";
 import { cn } from "@/lib/utils";
 
 const Frame = ({ children, label }: { children: React.ReactNode; label: string }) => (
@@ -10,14 +10,34 @@ const Frame = ({ children, label }: { children: React.ReactNode; label: string }
   </figure>
 );
 
+const gstCases = [
+  { title: "Same state", route: "Gujarat → Gujarat", tax: computeInvoiceTax({ supplierState: "24", placeOfSupply: "24", lines: [{ amount: 50000, rate: 18 }] }) },
+  { title: "Different state", route: "Gujarat → Maharashtra", tax: computeInvoiceTax({ supplierState: "24", placeOfSupply: "27", lines: [{ amount: 50000, rate: 18 }] }) },
+];
+
 export function InvoiceMock() {
   return (
-    <Frame label="Invoice generator">
-      <div className="mb-4 flex gap-2 text-xs">
+    <Frame label="GST on an invoice">
+      <div className="mb-4 flex flex-wrap gap-2 text-xs">
         <span className="rounded-full bg-white px-3 py-1.5 font-medium text-black">GST invoice</span>
         <span className="rounded-full border border-border px-3 py-1.5 text-muted">Non-GST invoice</span>
       </div>
-      <InvoiceSheet />
+      <p className="mb-3 text-xs text-muted">The rate is set on each line. The place of supply starts as your client’s state, and you can change it.</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {gstCases.map((c) => (
+          <div key={c.title} className="rounded-xl border border-border bg-black/40 p-4">
+            <p className="text-sm font-medium">{c.title}</p>
+            <p className="text-xs text-muted">{c.route}</p>
+            <dl className="mt-3 space-y-1.5 text-sm">
+              <div className="flex justify-between gap-3"><dt className="text-muted">Service, ₹50,000 at 18%</dt></div>
+              {c.tax.summary.map((t) => (
+                <div key={t.label} className="flex justify-between gap-3"><dt>{t.label}</dt><dd className="tabular-nums">{formatINR(t.amount)}</dd></div>
+              ))}
+              <div className="flex justify-between gap-3 border-t border-border pt-1.5 font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatINR(c.tax.total)}</dd></div>
+            </dl>
+          </div>
+        ))}
+      </div>
     </Frame>
   );
 }

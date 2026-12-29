@@ -37,6 +37,9 @@ export async function getFooter() {
   const f = await getContent("site.footer");
   return {
     tagline: f.tagline,
+    contactEmail: f.contactEmail.trim(),
+    whatsapp: f.whatsapp.trim(),
+    address: f.address.trim(),
     columns: f.columns,
     copyright: f.copyright || `© ${new Date().getFullYear()} ${siteConfig.name}. All rights reserved.`,
   };

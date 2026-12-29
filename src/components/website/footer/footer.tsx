@@ -11,6 +11,18 @@ export async function Footer() {
         <div>
           <Logo />
           <p className="mt-3 max-w-xs text-sm text-muted">{f.tagline}</p>
+          {(f.contactEmail || f.whatsapp || f.address) && (
+            <address className="mt-4 space-y-1 text-sm not-italic text-muted">
+              {f.contactEmail && <p><a href={`mailto:${f.contactEmail}`} className="inline-flex min-h-8 items-center text-white underline underline-offset-4">{f.contactEmail}</a></p>}
+              {f.whatsapp && (
+                <p>
+                  WhatsApp:{" "}
+                  <a href={`https://wa.me/${f.whatsapp.replace(/\D/g, "")}`} className="inline-flex min-h-8 items-center text-white underline underline-offset-4" rel="noopener">{f.whatsapp}</a>
+                </p>
+              )}
+              {f.address && <p className="max-w-xs whitespace-pre-line">{f.address}</p>}
+            </address>
+          )}
         </div>
         {f.columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>

@@ -1,6 +1,5 @@
 import { RevenueChartLazy } from "@/components/charts/revenue-chart-lazy";
 import { Reveal } from "@/components/animations/reveal";
-import { InvoiceSheet } from "@/components/website/invoice-sheet";
 import { formatINR, sampleActivity, sampleClients, sampleDocuments } from "@/config/sample-data";
 import { cn } from "@/lib/utils";
 
@@ -79,8 +78,20 @@ export function ProductPreview() {
               </div>
             </div>
             <div className="lg:sticky lg:top-24 lg:self-start">
-              <InvoiceSheet />
-              <p className="mt-3 text-center text-[0.7rem] text-muted">Illustrative sample invoice</p>
+              <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+                <p className="text-sm font-medium">Who owes you</p>
+                <p className="mt-1 text-xs text-muted">Outstanding by client</p>
+                <ul className="mt-4 divide-y divide-border text-sm">
+                  {sampleClients.filter((c) => c.outstanding > 0).sort((a, b) => b.outstanding - a.outstanding).map((c) => (
+                    <li key={c.name} className="flex items-center justify-between gap-3 py-3">
+                      <span className="min-w-0 truncate">{c.name}</span>
+                      <span className="shrink-0 font-semibold tabular-nums">{formatINR(c.outstanding)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 flex justify-between border-t border-border pt-3 text-sm"><span className="text-muted">Total outstanding</span><span className="font-semibold tabular-nums">{formatINR(sampleClients.reduce((n, c) => n + c.outstanding, 0))}</span></p>
+                <p className="mt-3 text-center text-[0.7rem] text-muted">Illustrative sample data</p>
+              </div>
             </div>
           </div>
         </Reveal>

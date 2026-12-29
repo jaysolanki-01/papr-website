@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "@/components/animations/reveal";
 import { getContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,7 @@ export async function Features() {
           </h2>
         </Reveal>
         <div className="mt-10 space-y-14 sm:mt-14 sm:space-y-20">
-          {c.items.map(({ title, body, mockup }, i) => {
+          {c.items.map(({ title, body, mockup, image, imageAlt }, i) => {
             const Mock = mockups[mockup] ?? InvoiceMock;
             return (
               <div key={`${title}-${i}`} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
@@ -33,7 +34,11 @@ export async function Features() {
                   <p className="mt-3 max-w-md text-lg leading-relaxed text-muted">{body}</p>
                 </Reveal>
                 <Reveal delay={0.08} className={cn(i % 2 === 1 && "lg:order-1")}>
-                  <Mock />
+                  {image ? (
+                    <Image src={image} alt={imageAlt || title} width={1280} height={800} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full rounded-2xl border border-border" />
+                  ) : (
+                    <Mock />
+                  )}
                 </Reveal>
               </div>
             );

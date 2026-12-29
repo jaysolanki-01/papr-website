@@ -68,7 +68,7 @@ const hero = z.object({
 const claude = z.object({ eyebrow: z.string(), title: z.string().min(1), intro: z.string() });
 const features = z.object({
   title: z.string().min(1),
-  items: z.array(z.object({ mockup: z.enum(FEATURE_MOCKUPS.map((m) => m.value) as [string, ...string[]]), title: z.string().min(1), body: z.string().min(1) })),
+  items: z.array(z.object({ mockup: z.enum(FEATURE_MOCKUPS.map((m) => m.value) as [string, ...string[]]), title: z.string().min(1), body: z.string().min(1), image: z.string().default(""), imageAlt: z.string().default("") })),
 });
 const how = z.object({ title: z.string().min(1), steps: z.array(z.object({ title: z.string().min(1), body: z.string().min(1) })) });
 const connect = z.object({
@@ -111,6 +111,9 @@ const pricingData = z.object({
 const navigation = z.object({ links: z.array(link) });
 const footer = z.object({
   tagline: z.string(),
+  contactEmail: z.string().default(""),
+  whatsapp: z.string().default(""),
+  address: z.string().default(""),
   columns: z.array(z.object({ title: z.string().min(1), links: z.array(link) })),
   copyright: z.string(),
 });
@@ -151,8 +154,8 @@ export const specs = {
     schema: hero,
     defaults: {
       eyebrow: "Your business workflow, reimagined",
-      headline: "From conversation\nto invoice.",
-      body: "Papr is built for service businesses. Send proposals, get paid faster and manage clients, and let Claude handle the paperwork when you simply describe the work.",
+      headline: "GST invoices and proposals that get you paid faster.",
+      body: "Send proposals, collect payments and track what every client owes. Connect Claude to do it by just describing the work.",
       primaryCta: "Start 7-day free trial",
       secondaryCta: "Explore the product",
       reassurance: "No credit card required.",
@@ -215,7 +218,7 @@ export const specs = {
           summary: "Turn a conversation into a signed deal, then into an invoice, without re-typing anything.",
           points: [
             "Send professional proposals with itemised services and pricing",
-            "Client signs the proposal digitally: legally binding, no printing",
+            "Client signs the proposal with a digital signature: no printing",
             "Real-time status: draft → sent → accepted or rejected",
             "An accepted proposal converts to an invoice automatically",
           ],
@@ -336,6 +339,8 @@ export const specs = {
           { name: "title", label: "Title", type: "text" },
           { name: "body", label: "Description", type: "textarea" },
           { name: "mockup", label: "Interface mockup", type: "select", options: [...FEATURE_MOCKUPS] },
+          { name: "image", label: "Real product screenshot (optional)", type: "text", help: "Upload in Media, then paste the image address here. When set, it replaces the illustrative mockup." },
+          { name: "imageAlt", label: "Screenshot description (for screen readers)", type: "text" },
         ],
       },
     ] satisfies FieldDef[],
@@ -509,7 +514,7 @@ export const specs = {
     description: "Footer text and link columns.",
     schema: footer,
     defaults: {
-      tagline: "Invoices, proposals and business documents, with Claude.",
+      tagline: "GST invoices and proposals that get you paid faster.",
       columns: [
         { title: "Product", links: [
           { label: "Product preview", href: "/#product" },
@@ -522,10 +527,16 @@ export const specs = {
         { title: "Get started", links: [{ label: "Start free trial", href: "/signup" }, { label: "Sign in", href: "/login" }] },
         { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms and Conditions", href: "/terms" }] },
       ],
+      contactEmail: "",
+      whatsapp: "",
+      address: "",
       copyright: "",
     },
     fields: [
       { name: "tagline", label: "Tagline", type: "text" },
+      { name: "contactEmail", label: "Contact email", type: "text", help: "Shown in the footer only when filled in." },
+      { name: "whatsapp", label: "WhatsApp number", type: "text", help: "With country code, e.g. +91 98765 43210. Shown in the footer only when filled in." },
+      { name: "address", label: "Company address", type: "textarea", help: "Shown in the footer only when filled in." },
       { name: "columns", label: "Columns", type: "list", itemLabel: "Column", fields: [
         { name: "title", label: "Column title", type: "text" },
         { name: "links", label: "Links", type: "list", itemLabel: "Link", fields: linkFields },
