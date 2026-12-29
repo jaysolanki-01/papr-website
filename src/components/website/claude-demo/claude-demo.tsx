@@ -13,7 +13,7 @@ const PROMPT = "Create an invoice for ABC Technologies for website development w
 const STEPS = [
   { title: "Identify the client", detail: "ABC Technologies matched in your client list" },
   { title: "Prepare the invoice draft", detail: "Website development · ₹50,000" },
-  { title: "Calculate applicable taxes", detail: "CGST 9% + SGST 9% = ₹9,000" },
+  { title: "Apply the right GST", detail: "Gujarat to Maharashtra: IGST 18% = ₹9,000" },
   { title: "Generate the document", detail: "INV-0042 created" },
   { title: "Present for review", detail: "Waiting for your approval" },
 ];

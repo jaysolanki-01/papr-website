@@ -162,7 +162,7 @@ export function HeroVisual() {
               transition={{ duration: 0.45, ease }}
               className="rounded-xl rounded-bl-sm border border-white/10 px-3.5 py-2.5 text-sm leading-snug text-white/90"
             >
-              Draft INV-0042 is ready: ₹50,000 + 18% GST = <span className="font-semibold">₹59,000</span>. Review and approve?
+              Draft INV-0042 is ready: ₹50,000 + IGST 18% (₹9,000) = <span className="font-semibold">₹59,000</span>. Review and approve?
             </motion.p>
           )}
         </div>

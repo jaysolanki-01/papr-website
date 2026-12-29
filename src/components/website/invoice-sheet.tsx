@@ -26,19 +26,20 @@ export function InvoiceSheet({ compact = false, className }: { compact?: boolean
           <p className="text-neutral-500">Billed to</p>
           <p className="font-semibold">{inv.to.name}</p>
           <p className="text-neutral-500">{inv.to.detail}</p>
+          {!compact && <p className="text-neutral-500">Place of supply: {inv.placeOfSupply}</p>}
         </div>
       </div>
       <table className="mt-4 w-full text-[0.72rem]">
         <thead>
           <tr className="border-b border-neutral-200 text-left text-neutral-500">
-            <th className="pb-1.5 font-normal">Item</th>
+            <th className="pb-1.5 font-normal">Item{compact ? "" : " (GST rate)"}</th>
             <th className="pb-1.5 text-right font-normal">Amount</th>
           </tr>
         </thead>
         <tbody>
           {inv.items.map((i) => (
             <tr key={i.description}>
-              <td className="py-2">{i.description}</td>
+              <td className="py-2">{i.description}{!compact && <span className="text-neutral-500"> ({i.gstRate}%)</span>}</td>
               <td className="py-2 text-right tabular-nums">{formatINR(i.qty * i.rate)}</td>
             </tr>
           ))}

@@ -1,21 +1,26 @@
+import { computeInvoiceTax } from "@/lib/gst";
+
 /**
  * Illustrative sample data used only inside product mockups.
  * Every mockup that renders this data is labelled "Illustrative".
  */
+// Gujarat (supplier) to a client in Pune, Maharashtra: different states, so IGST. The tax is computed by the
+// same GST library the app should use, so the sample can never disagree with the rules.
+const sampleTax = computeInvoiceTax({ supplierState: "24", placeOfSupply: "27", lines: [{ description: "Website development", amount: 50000, rate: 18 }] });
+
 export const sampleInvoice = {
   number: "INV-0042",
   issued: "12 Mar 2026",
   due: "26 Mar 2026",
   from: { name: "Northwind Studio", detail: "Ahmedabad, Gujarat", gstin: "24AAAAA0000A1Z5" },
   to: { name: "ABC Technologies", detail: "Pune, Maharashtra" },
-  items: [{ description: "Website development", qty: 1, rate: 50000 }],
-  taxes: [
-    { label: "CGST 9%", amount: 4500 },
-    { label: "SGST 9%", amount: 4500 },
-  ],
-  subtotal: 50000,
-  total: 59000,
-} as const;
+  placeOfSupply: "Maharashtra",
+  items: [{ description: "Website development", qty: 1, rate: 50000, gstRate: 18 }],
+  taxes: sampleTax.summary.map((t) => ({ label: t.label, amount: t.amount })),
+  subtotal: sampleTax.subtotal,
+  taxTotal: sampleTax.taxTotal,
+  total: sampleTax.total,
+};
 
 export const sampleClients = [
   { name: "ABC Technologies", docs: 6, outstanding: 59000 },

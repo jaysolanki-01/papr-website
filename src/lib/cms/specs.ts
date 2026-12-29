@@ -134,7 +134,7 @@ const defaultFaqItems = [
   ["Does Papr chase overdue invoices?", "Yes. Automated reminders go out for overdue invoices on day 1, 7 and 14. Papr also tracks partial payments, which suits milestone-based projects."],
   ["Can I bill retainers automatically?", "Yes. Recurring invoices can be generated on a schedule (weekly, monthly, quarterly or yearly) for retainers, monthly maintenance and subscriptions."],
   ["How does Claude integration work?", "You connect Claude to your Papr workspace and describe what you need, for example an invoice for a client with applicable GST. Papr prepares a draft and presents it for your review and approval. The conversation shown on this website is an illustrative demonstration."],
-  ["Can I create GST invoices?", "Yes. GST and non-GST invoicing is included on the Pro plan and above. See the plan comparison for details."],
+  ["Can I create GST invoices?", "Yes. GST and non-GST invoicing is included on the Pro plan and above. When your state and the place of supply are the same, tax is split into CGST and SGST (or UTGST in a union territory without a legislature). When they differ, it is IGST. You set the GST rate on each line, and the place of supply starts as your client’s state but can be changed for services with special rules, such as property-related work or events. Please confirm the tax treatment of your own services with your CA."],
   ["Can I create proposals?", "Yes. Every plan includes proposals, with monthly limits that depend on the plan. You can prepare proposals, manage approvals and track their status."],
   ["What happens after my 7-day free trial?", "You choose a paid package. Until you do, paid functionality is restricted, but your customer data, invoices, proposals and documents are preserved. Nothing is deleted."],
   ["Do I need to provide payment details to start?", "No. You don’t need a credit card or any payment details to register. The 7-day trial starts after you verify your email and includes full access to all available features."],
@@ -223,7 +223,7 @@ export const specs = {
           title: "Getting paid faster",
           summary: "Shorten the time between sending an invoice and seeing the money.",
           points: [
-            "GST-compliant invoices generated in seconds",
+            "GST invoices in seconds: the rate is set per line, and CGST + SGST, UTGST or IGST follow the place of supply",
             "A Razorpay payment link on every invoice, so clients can pay online instantly",
             "Automated reminders for overdue invoices on day 1, 7 and 14",
             "Partial payment tracking for milestone-based projects",
@@ -318,7 +318,7 @@ export const specs = {
     defaults: {
       title: "One workspace for the whole client journey.",
       items: [
-        { mockup: "invoice", title: "GST-compliant invoices in seconds", body: "Create professional invoices with a Razorpay payment link on every one, so clients can pay online instantly." },
+        { mockup: "invoice", title: "GST-compliant invoices in seconds", body: "Set the GST rate on each line. Papr applies CGST and SGST, UTGST or IGST from the place of supply, and puts a Razorpay payment link on every invoice." },
         { mockup: "proposals", title: "Proposals that close deals", body: "Send itemised proposals, let clients sign digitally, follow the status from draft to accepted, and convert to an invoice automatically." },
         { mockup: "clients", title: "Every client, in one place", body: "Proposals, invoices and payments per client, with the outstanding balance visible at a glance." },
         { mockup: "payments", title: "Payments and reminders", body: "Track partial payments for milestone projects and let automated reminders chase overdue invoices on day 1, 7 and 14." },
