@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { siteConfig } from "@/config/site";
+import { APP_HOST } from "@/config/app-url";
 import { defaultPricing } from "@/config/pricing";
 import type { FieldDef } from "./types";
 
@@ -367,13 +369,13 @@ export const specs = {
       title: "How to connect Papr to Claude AI",
       intro: "Five short steps, and Claude can answer questions about your business.",
       steps: [
-        { title: "Get your access token from Papr", body: "Create a token in your Papr settings.", details: "Log in to papr.sarvopaya.com\nGo to Settings → Claude AI\nClick “Generate Token”\nCopy the token shown" },
-        { title: "Open Claude.ai settings", body: "Go to claude.ai → profile icon → Settings → Connectors.", details: "" },
-        { title: "Add a custom connector", body: "Click “Add custom connector” and enter the Papr address below.", details: "" },
-        { title: "Enter your token", body: "When prompted for an API key or access token, paste the token you copied from Papr settings.", details: "" },
+        { title: "Get your access token from Papr", body: "Create a token in your Papr settings.", details: `Log in to ${APP_HOST}\nGo to Settings → Claude AI\nClick “Generate Token”\nCopy the token shown` },
+        { title: "Open Claude’s connector settings", body: "In Claude, open Customize → Connectors (claude.ai/customize/connectors).", details: "" },
+        { title: "Add a custom connector", body: "Click the + button, choose “Add custom connector”, name it Papr and paste the connector address below.", details: "" },
+        { title: "Add your token as a request header", body: "Open “Advanced settings” → “Request headers” and add a header named Authorization with the value Bearer followed by a space and your token. Then click Add.", details: "" },
         { title: "You’re connected!", body: "Ask Claude anything about your business.", details: "" },
       ],
-      connectorUrl: "https://papr.sarvopaya.com/api/mcp",
+      connectorUrl: `${siteConfig.appUrl}/api/mcp`,
       successTitle: "Try asking",
       prompts: ["Who owes me money this month?", "What are my pending invoices?", "Show me overdue payments", "Summarise my finances this month", "List my open proposals"],
     },
@@ -381,7 +383,7 @@ export const specs = {
       { name: "eyebrow", label: "Small label above the heading", type: "text" },
       { name: "title", label: "Heading", type: "text" },
       { name: "intro", label: "Intro", type: "textarea" },
-      { name: "steps", label: "Steps (keep the order: token, Claude settings, connector, paste token, connected)", type: "list", itemLabel: "Step", fields: [
+      { name: "steps", label: "Steps (keep the order: token, Claude settings, connector, token header, connected)", type: "list", itemLabel: "Step", fields: [
         { name: "title", label: "Title", type: "text" },
         { name: "body", label: "Description", type: "textarea" },
         { name: "details", label: "Sub-steps (one per line, optional)", type: "textarea" },

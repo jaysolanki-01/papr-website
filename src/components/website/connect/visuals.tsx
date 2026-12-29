@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
+import { APP_HOST } from "@/config/app-url";
 import { Check, ChevronRight, KeyRound, Link2, Plug, Settings, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -62,7 +63,7 @@ function StepToken({ reduce }: { reduce: boolean }) {
   const clicked = useAfter(1300, reduce);
   const shown = useAfter(1700, reduce);
   return (
-    <Window title="papr.sarvopaya.com · Settings">
+    <Window title={`${APP_HOST} · Settings`}>
       <div className="grid grid-cols-1 h-full gap-4 sm:grid-cols-[9rem_1fr]">
         <div className="space-y-2">
           <Row reduce={reduce} icon={<Settings size={15} aria-hidden />} label="General" />
@@ -91,15 +92,15 @@ function StepToken({ reduce }: { reduce: boolean }) {
   );
 }
 
-/* 2 — Claude.ai settings → Connectors */
+/* 2 — Claude: Customize → Connectors */
 function StepSettings({ reduce }: { reduce: boolean }) {
   const a = useAfter(500, reduce), b = useAfter(1200, reduce), c = useAfter(1900, reduce);
   return (
     <Window title="claude.ai">
       <div className="space-y-3">
         <p className="text-xs text-muted">Navigate</p>
-        <Row reduce={reduce} icon={<UserRound size={15} aria-hidden />} label="Profile icon" on={a && !b} />
-        <Row reduce={reduce} icon={<Settings size={15} aria-hidden />} label="Settings" on={b && !c} delay={0.1} />
+        <Row reduce={reduce} icon={<UserRound size={15} aria-hidden />} label="Claude home" on={a && !b} />
+        <Row reduce={reduce} icon={<Settings size={15} aria-hidden />} label="Customize" on={b && !c} delay={0.1} />
         <Row reduce={reduce} icon={<Plug size={15} aria-hidden />} label="Connectors" on={c} delay={0.2} />
       </div>
     </Window>
@@ -113,7 +114,7 @@ function StepConnector({ url, reduce }: { url: string; reduce: boolean }) {
   return (
     <Window title="Connectors">
       <div className="space-y-4">
-        <Button pressed={false}>Add custom connector</Button>
+        <Button pressed={false}>+ Add custom connector</Button>
         <motion.div initial={reduce ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 0.3 }} className="rounded-xl border border-border bg-surface p-4">
           <p className="mb-2 flex items-center gap-2 text-sm font-medium"><Link2 size={15} aria-hidden /> Connector address</p>
           <div className="min-h-11 break-all rounded-lg border border-border bg-black px-3 py-2.5 font-mono text-xs sm:text-sm">
@@ -126,17 +127,20 @@ function StepConnector({ url, reduce }: { url: string; reduce: boolean }) {
   );
 }
 
-/* 4 — paste the token */
+/* 4 — token as a request header (Advanced settings → Request headers) */
 function StepAuth({ reduce }: { reduce: boolean }) {
   const dots = useTyped("•".repeat(22), reduce, 700, 45);
   const done = dots.length >= 22;
   return (
-    <Window title="Connect to Papr">
-      <div className="space-y-4">
-        <p className="flex items-center gap-2 text-sm font-medium"><KeyRound size={15} aria-hidden /> API key / Access token</p>
-        <div className="min-h-11 rounded-lg border border-border bg-black px-3 py-2.5 font-mono text-sm tracking-widest">{dots}</div>
-        <p className="text-xs text-muted">Paste the token you copied from Papr settings.</p>
-        <div className="flex justify-end"><span className={cn("rounded-full px-5 py-2 text-sm transition-colors", done ? "bg-accent-fill text-white" : "border border-border text-muted")}>Connect</span></div>
+    <Window title="Add custom connector · Advanced settings">
+      <div className="space-y-3">
+        <p className="flex items-center gap-2 text-sm font-medium"><KeyRound size={15} aria-hidden /> Request headers</p>
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-2 text-xs sm:text-sm">
+          <div className="min-h-11 rounded-lg border border-border bg-black px-3 py-2.5 font-mono">Authorization</div>
+          <div className="min-h-11 break-all rounded-lg border border-border bg-black px-3 py-2.5 font-mono">Bearer {dots}</div>
+        </div>
+        <p className="text-xs text-muted">Use the token you copied from Papr settings.</p>
+        <div className="flex justify-end"><span className={cn("rounded-full px-5 py-2 text-sm transition-colors", done ? "bg-accent-fill text-white" : "border border-border text-muted")}>Add</span></div>
       </div>
     </Window>
   );
