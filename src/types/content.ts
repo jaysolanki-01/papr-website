@@ -23,6 +23,8 @@ export type PricingData = {
   currency: "INR";
   /** Percentage off when billed yearly. `null` = no discount is advertised. */
   annualDiscountPercent: number | null;
+  /** GST added on top of the listed prices, in percent. `null` = show no GST amounts. */
+  gstPercent?: number | null;
   plans: Plan[];
   comparison: ComparisonRow[];
 };

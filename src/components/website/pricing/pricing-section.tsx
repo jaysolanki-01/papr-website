@@ -70,16 +70,17 @@ export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = 
               )}
               <PlanHeading className="text-lg font-semibold">{plan.name}</PlanHeading>
               <p className="mt-1 min-h-10 text-sm text-muted">{plan.description}</p>
-              <div className="mt-5 min-h-[4.5rem]">
+              <div className="mt-5 min-h-[6.5rem]">
                 {d.kind === "custom" ? (
                   <p className="text-3xl font-bold tracking-tight">Custom</p>
                 ) : (
                   <>
                     <p className="flex items-baseline gap-1">
                       <span className="text-4xl font-bold tabular-nums tracking-tight">{d.perMonth}</span>
-                      <span className="text-sm text-muted">/month</span>
+                      <span className="whitespace-nowrap text-xs text-muted">/month <span className="font-medium text-white">+ GST</span></span>
                     </p>
                     <p className="mt-1 text-xs text-muted">{d.billedNote ?? "Billed monthly"}</p>
+                    {d.gstNote && <p className="text-xs text-muted">{d.gstNote}</p>}
                   </>
                 )}
               </div>

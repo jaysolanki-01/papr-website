@@ -50,6 +50,7 @@ export async function getPricing(): Promise<PricingData> {
   return {
     currency: "INR",
     annualDiscountPercent: p.annualDiscountPercent,
+    gstPercent: p.gstPercent,
     plans: p.plans.map((pl) => ({ ...pl, annualPrice: pl.annualPrice ?? undefined })),
     comparison: p.comparison.map((r) => ({ ...r, group: r.group || undefined })),
   };

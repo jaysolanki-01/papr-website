@@ -89,6 +89,7 @@ const flow = z.object({
 const cta = z.object({ title: z.string().min(1), body: z.string(), button: z.string().min(1) });
 const pricingIntro = z.object({ eyebrow: z.string(), title: z.string().min(1), intro: z.string() });
 const pricingData = z.object({
+  gstPercent: z.number().min(0).max(40).nullable().default(18),
   annualDiscountPercent: z.number().min(0).max(100).nullable(),
   plans: z
     .array(
@@ -459,6 +460,7 @@ export const specs = {
     description: "Plans, prices, limits and the comparison table.",
     schema: pricingData,
     defaults: {
+      gstPercent: defaultPricing.gstPercent ?? null,
       annualDiscountPercent: defaultPricing.annualDiscountPercent,
       plans: defaultPricing.plans.map((p) => ({
         id: p.id, name: p.name, description: p.description, monthlyPrice: p.monthlyPrice,
@@ -467,6 +469,7 @@ export const specs = {
       comparison: defaultPricing.comparison.map((r) => ({ group: r.group ?? "", label: r.label, values: r.values })),
     },
     fields: [
+      { name: "gstPercent", label: "GST added to the listed prices (%)", type: "number", help: "Prices are shown as “₹399 + GST”, with the GST amount worked out at this rate. Leave empty to show “+ GST” without an amount." },
       { name: "annualDiscountPercent", label: "Annual discount (%)", type: "number", help: "Leave empty to advertise no annual discount." },
       {
         name: "plans", label: "Plans", type: "list", itemLabel: "Plan",

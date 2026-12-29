@@ -85,7 +85,8 @@ export default async function AccountPage() {
                 return (
                   <li key={p.id} className="rounded-xl border border-border bg-surface p-5">
                     <p className="font-semibold">{p.name}</p>
-                    <p className="mt-1 text-2xl font-bold tabular-nums">{d.kind === "custom" ? "Custom" : <>{d.perMonth}<span className="text-sm font-normal text-muted"> /month</span></>}</p>
+                    <p className="mt-1 text-2xl font-bold tabular-nums">{d.kind === "custom" ? "Custom" : <>{d.perMonth}<span className="text-sm font-normal text-muted"> /month + GST</span></>}</p>
+                    {d.kind === "paid" && d.gstNote && <p className="text-xs text-muted">{d.gstNote}</p>}
                     <p className="mt-1 text-sm text-muted">{p.description}</p>
                   </li>
                 );

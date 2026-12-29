@@ -7,6 +7,7 @@ import type { PricingData } from "@/types/content";
  */
 export const defaultPricing: PricingData = {
   currency: "INR",
+  gstPercent: 18, // Listed prices exclude GST; confirm the rate with your CA.
   annualDiscountPercent: null, // Annual prices are set per plan (10 months' price), so no percentage is needed.
   plans: [
     {

@@ -5,7 +5,7 @@ export type Interval = "monthly" | "annual";
 
 export type PriceDisplay =
   | { kind: "custom" }
-  | { kind: "paid"; perMonth: string; billedNote: string | null; savingsPercent: number | null };
+  | { kind: "paid"; perMonth: string; billedNote: string | null; savingsPercent: number | null; gstNote: string | null };
 
 /** Yearly total for a plan, honouring an explicit price first, then a configured discount. */
 export function annualTotal(plan: Plan, discount: number | null): number | null {
@@ -32,10 +32,25 @@ export function annualOfferLabel(pricing: Pick<PricingData, "plans" | "annualDis
   return `${free[0]} month${free[0] === 1 ? "" : "s"} free`;
 }
 
-export function priceDisplay(plan: Plan, interval: Interval, pricing: Pick<PricingData, "annualDiscountPercent">): PriceDisplay {
+/** GST on a base price in INR, worked out in whole paise. Returns null when no rate is set. */
+export function gstBreakdown(base: number, percent: number | null | undefined) {
+  if (percent == null || percent <= 0) return null;
+  const baseP = Math.round(base * 100);
+  const gstP = Math.round((baseP * percent) / 100);
+  return { gst: gstP / 100, total: (baseP + gstP) / 100 };
+}
+
+const inr2 = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+
+function gstNote(base: number, percent: number | null | undefined, per: string) {
+  const g = gstBreakdown(base, percent);
+  return g ? `+ ${percent}% GST ${inr2(g.gst)} = ${inr2(g.total)}/${per}` : null;
+}
+
+export function priceDisplay(plan: Plan, interval: Interval, pricing: Pick<PricingData, "annualDiscountPercent" | "gstPercent">): PriceDisplay {
   if (plan.monthlyPrice == null) return { kind: "custom" };
   if (interval === "monthly") {
-    return { kind: "paid", perMonth: formatINR(plan.monthlyPrice), billedNote: null, savingsPercent: null };
+    return { kind: "paid", perMonth: formatINR(plan.monthlyPrice), billedNote: null, savingsPercent: null, gstNote: gstNote(plan.monthlyPrice, pricing.gstPercent, "month") };
   }
   const total = annualTotal(plan, pricing.annualDiscountPercent)!;
   const gross = plan.monthlyPrice * 12;
@@ -45,5 +60,6 @@ export function priceDisplay(plan: Plan, interval: Interval, pricing: Pick<Prici
     perMonth: formatINR(Math.round(total / 12)),
     billedNote: `Billed ${formatINR(total)} yearly${monthsFree(plan, pricing.annualDiscountPercent) ? ` (${monthsFree(plan, pricing.annualDiscountPercent)} months free)` : ""}`,
     savingsPercent: savings,
+    gstNote: gstNote(total, pricing.gstPercent, "year"),
   };
 }
