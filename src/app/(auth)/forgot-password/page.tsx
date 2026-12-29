@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ForgotForm } from "@/components/auth/forgot-form";
 import { AuthCard } from "@/components/auth/ui";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
-export const metadata: Metadata = { title: "Reset your password" };
+export const metadata: Metadata = pageMeta({ title: "Reset your password", description: "Request a link to choose a new Papr password.", path: "/forgot-password", noindex: true });
 
 export default function ForgotPage() {
   return (

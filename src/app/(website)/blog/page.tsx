@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getContent } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 import { CategoryFilter } from "@/components/website/blog/category-filter";
 import { PostCard } from "@/components/website/blog/post-card";
 import { getCategories, getPosts } from "@/lib/blog";
@@ -7,12 +8,7 @@ import { getCategories, getPosts } from "@/lib/blog";
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getContent("site.seo");
-  return {
-    title: seo.blogTitle,
-    description: seo.blogDescription,
-    alternates: { canonical: "/blog" },
-    openGraph: { title: `${seo.blogTitle} | Papr`, description: seo.blogDescription },
-  };
+  return pageMeta({ title: seo.blogTitle, description: seo.blogDescription, path: "/blog", ogImage: seo.ogImage });
 }
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {

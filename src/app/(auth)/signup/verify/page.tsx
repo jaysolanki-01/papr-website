@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Mail } from "lucide-react";
 import { ResendButton } from "@/components/auth/resend-button";
 import { AuthCard } from "@/components/auth/ui";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = { title: "Check your email" };
+export const metadata: Metadata = pageMeta({ title: "Check your email", description: "We have sent you a link to verify your email and start your Papr trial.", path: "/signup/verify", noindex: true });
 
 export default async function VerifyPage({ searchParams }: { searchParams: Promise<{ email?: string }> }) {
   const { email } = await searchParams;

@@ -4,16 +4,12 @@ import { ComparisonTable } from "@/components/website/pricing/comparison-table";
 import { FaqSection } from "@/components/website/faq";
 import { TrialCta } from "@/components/website/cta/trial-cta";
 import { getContent, getPricing } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getContent("site.seo");
-  return {
-    title: seo.pricingTitle,
-    description: seo.pricingDescription,
-    alternates: { canonical: "/pricing" },
-    openGraph: { title: `${seo.pricingTitle} | Papr`, description: seo.pricingDescription },
-  };
+  return pageMeta({ title: seo.pricingTitle, description: seo.pricingDescription, path: "/pricing", ogImage: seo.ogImage });
 }
 
 export default async function PricingPage() {

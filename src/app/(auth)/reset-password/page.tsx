@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ResetForm } from "@/components/auth/reset-form";
 import { AuthCard } from "@/components/auth/ui";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createSupabaseServer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Choose a new password" };
+export const metadata: Metadata = pageMeta({ title: "Choose a new password", description: "Choose a new password for your Papr account.", path: "/reset-password", noindex: true });
 export const dynamic = "force-dynamic";
 
 export default async function ResetPage() {

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { LoginForm } from "@/components/auth/login-form";
 import { AuthCard } from "@/components/auth/ui";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = pageMeta({ title: "Sign in", description: "Sign in to your Papr account.", path: "/login", noindex: true });
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;

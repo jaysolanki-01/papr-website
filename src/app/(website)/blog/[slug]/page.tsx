@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       title: seo.ogTitle ?? title,
       description: seo.ogDescription ?? description,
-      images: image ? [image] : undefined,
+      images: [image ?? "/og.png"],
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: post.author ? [post.author.name] : undefined,

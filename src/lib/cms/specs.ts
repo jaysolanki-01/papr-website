@@ -580,8 +580,8 @@ export const specs = {
     description: "Site-wide defaults and titles for key pages.",
     schema: seo,
     defaults: {
-      defaultTitle: "Papr — From conversation to invoice.",
-      description: "Papr is invoicing and proposals for service businesses: GST invoices, digital proposal signing, Razorpay payment links, recurring invoices and Claude AI.",
+      defaultTitle: "Papr: GST invoices and proposals that get you paid faster",
+      description: "Send proposals, collect payments and track what every client owes. GST invoices for Indian service businesses, with Claude to do it by just describing the work.",
       ogImage: "",
       pricingTitle: "Pricing",
       pricingDescription: "Compare Papr plans. Every plan starts with a 7-day free trial and no credit card.",

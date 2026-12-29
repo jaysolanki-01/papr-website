@@ -15,9 +15,9 @@ function resolveSiteUrl() {
 
 export const siteConfig = {
   name: "Papr",
-  tagline: "From conversation to invoice.",
+  tagline: "GST invoices and proposals that get you paid faster.",
   description:
-    "Create invoices, manage proposals and organise your business documents with Papr. Bring the power of Claude into your everyday business workflow.",
+    "Send proposals, collect payments and track what every client owes. GST invoices for Indian service businesses, with Claude to do it by just describing the work.",
   url: resolveSiteUrl(),
   /** Where the Papr app (login, settings, the Claude connector) lives. Set NEXT_PUBLIC_APP_URL to change it. */
   appUrl: APP_URL,
