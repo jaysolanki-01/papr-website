@@ -1,13 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { supabaseUrl, supabaseAnonKey } from "@/lib/supabase/env";
 
 /**
  * Keeps the Supabase session fresh and bounces signed-out visitors away from /admin and /account.
  * This is a first gate only: every admin page and action re-checks admin rights on the server.
  */
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = supabaseUrl;
+  const key = supabaseAnonKey;
   if (!url || !key) return NextResponse.next();
 
   let response = NextResponse.next({ request });

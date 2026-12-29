@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isSupabaseConfigured, supabaseUrl } from "@/lib/supabase/env";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +14,8 @@ export function GET() {
   return NextResponse.json(
     {
       inBuild: isSupabaseConfigured,
+      // true when the built-in public fallback is used instead of Vercel variables
+      usingFallback: supabaseUrl !== process.env.NEXT_PUBLIC_SUPABASE_URL?.trim(),
       atRuntime: { NEXT_PUBLIC_SUPABASE_URL: present("NEXT_PUBLIC_SUPABASE_URL"), NEXT_PUBLIC_SUPABASE_ANON_KEY: present("NEXT_PUBLIC_SUPABASE_ANON_KEY") },
       commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
       env: process.env.VERCEL_ENV ?? null,
