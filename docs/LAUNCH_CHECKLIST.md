@@ -26,3 +26,9 @@ Things only you can do, or that need real services. None of these are done by th
 - [ ] Deploy with a production domain and HTTPS; confirm `robots.txt` / `sitemap.xml` show the real domain.
 - [ ] Submit the sitemap to Google Search Console.
 - [ ] Consider monitoring and a plan for stronger repeat-trial abuse prevention (phone verification) if needed.
+
+## Verified against the live sites (29 Dec 2026)
+
+- `https://www.paprnow.in/signup` still shows "Account services aren't connected yet": the Supabase variables are missing from the website's Vercel build (see `docs/AUTH.md`).
+- `https://app.paprnow.in/api/mcp` is the real connector endpoint: it answers the MCP `initialize` call, rejects `tools/list` without a token ("Missing token") and with a wrong one ("Invalid token"). `https://www.paprnow.in/api/mcp` and everything on `papr.sarvopaya.com` return 404.
+- The app also publishes OAuth metadata (`/.well-known/oauth-authorization-server`, PKCE) but no dynamic client registration or protected-resource metadata, so the token-as-request-header route in the walkthrough is the one that fits what exists. Not verified: generating a token on a brand-new account (needs a login), and an end-to-end connection from Claude.
