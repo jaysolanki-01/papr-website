@@ -38,7 +38,10 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
 
   const supabase = await createSupabaseServer();
   const { data: allowed, error: rateError } = await supabase.rpc("register_signup_attempt", { p_ip_hash: await ipHash() });
-  if (rateError) return GENERIC;
+  if (rateError) {
+    console.error("[auth] signup rate check failed", { code: rateError.code });
+    return GENERIC;
+  }
   if (allowed === false) return { ok: false, error: "Too many sign-up attempts from your network. Please try again in an hour." };
 
   const { error } = await supabase.auth.signUp({
@@ -52,6 +55,11 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
   if (error) {
     if (error.code === "weak_password") return { ok: false, field: "password", error: "That password is too easy to guess. Try a longer, less common one." };
     if (error.code === "over_email_send_rate_limit") return { ok: false, error: "We’ve sent several emails recently. Please wait a few minutes and try again." };
+    // Logged for diagnosis: status and code only, never the email address or password.
+    console.error("[auth] signUp failed", { status: error.status, code: error.code, name: error.name });
+    if (error.status === 500 || error.code === "unexpected_failure") {
+      return { ok: false, error: `We couldn’t send your confirmation email just now. Please try again in a few minutes, or write to support@paprnow.in.` };
+    }
     return GENERIC;
   }
   // Supabase answers identically for new and already-registered addresses, so we never reveal which accounts exist.
