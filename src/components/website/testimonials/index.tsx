@@ -1,11 +1,15 @@
 import { Reveal } from "@/components/animations/reveal";
 import { ReviewCards } from "./review-cards";
-import { getTestimonials } from "@/lib/content";
+import { getFooter, getTestimonials } from "@/lib/content";
+import { FeedbackStrip } from "./feedback-strip";
 
-/** Renders nothing until real testimonials are added in the CMS. */
+/** Real reviews from the CMS. While there are none, a feedback invitation is shown instead (never made-up reviews). */
 export async function Testimonials() {
   const items = await getTestimonials();
-  if (!items.length) return null;
+  if (!items.length) {
+    const email = (await getFooter()).contactEmail;
+    return email ? <FeedbackStrip email={email} /> : null;
+  }
   return (
     <section className="py-14 sm:py-20" aria-labelledby="testimonials-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
