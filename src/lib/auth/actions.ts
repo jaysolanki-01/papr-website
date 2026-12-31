@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { siteConfig } from "@/config/site";
-import { safeNext } from "@/lib/auth/safe-next";
+import { APP_URL } from "@/config/app-url";
+import { safeAppPath } from "@/lib/auth/safe-path";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { forgotSchema, loginSchema, resetSchema, signUpSchema, type ForgotInput, type LoginInput, type ResetInput, type SignUpInput } from "@/lib/validations/auth";
@@ -48,8 +49,15 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
     email: v.email,
     password: v.password,
     options: {
-      emailRedirectTo: `${await origin()}/auth/callback?next=/account`,
-      data: { signup_source: "papr-website", full_name: v.fullName, company: v.company, phone: v.phone },
+      emailRedirectTo: `${await origin()}/auth/callback?next=/account/onboarding`,
+      data: {
+        signup_source: "papr-website",
+        full_name: v.fullName,
+        first_name: v.fullName.trim().split(/\s+/)[0] ?? "",
+        company: v.company,
+        company_name: v.company,
+        phone: v.phone,
+      },
     },
   });
   if (error) {
@@ -68,10 +76,11 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
 
 export type OAuthResult = { ok: true; url: string } | { ok: false; error: string };
 
-export type SocialProvider = "google" | "microsoft" | "claude";
+export type SocialProvider = "google" | "microsoft" | "linkedin" | "claude";
 const PROVIDERS: Record<SocialProvider, { id: string; scopes?: string; label: string }> = {
   google: { id: "google", label: "Google" },
   microsoft: { id: "azure", scopes: "email", label: "Microsoft" },
+  linkedin: { id: "linkedin_oidc", label: "LinkedIn" },
   // Claude is added in Supabase as a custom OIDC provider with the identifier "claude".
   claude: { id: "custom:claude", label: "Claude" },
 };
@@ -85,7 +94,7 @@ export async function signInWithProvider(provider: SocialProvider, next?: string
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: cfg.id as "google",
     options: {
-      redirectTo: `${await origin()}/auth/callback?flow=oauth&next=${encodeURIComponent(safeNext(next))}`,
+      redirectTo: `${await origin()}/auth/callback?next=${encodeURIComponent(safeAppPath(next))}`,
       scopes: cfg.scopes,
       queryParams: provider === "google" ? { prompt: "select_account" } : undefined,
     },
@@ -106,7 +115,7 @@ export async function resendVerification(email: string): Promise<AuthResult> {
   const parsed = forgotSchema.safeParse({ email });
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
   const supabase = await createSupabaseServer();
-  const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data.email.toLowerCase(), options: { emailRedirectTo: `${await origin()}/auth/callback?next=/account` } });
+  const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data.email.toLowerCase(), options: { emailRedirectTo: `${await origin()}/auth/callback?next=/account/onboarding` } });
   if (error?.code === "over_email_send_rate_limit") return { ok: false, error: "Please wait a minute before requesting another email." };
   return error ? GENERIC : { ok: true };
 }
@@ -121,7 +130,8 @@ export async function login(input: LoginInput, next?: string): Promise<AuthResul
     if (error.code === "email_not_confirmed") return { ok: false, field: "unverified", error: "Please verify your email address first. We can send the link again." };
     return { ok: false, error: "Incorrect email or password." };
   }
-  redirect(safeNext(next));
+  // The dashboard lives in the app. The session cookie is shared, so the app recognises the user straight away.
+  redirect(`${APP_URL}${safeAppPath(next)}`);
 }
 
 export async function requestPasswordReset(input: ForgotInput): Promise<AuthResult> {
@@ -144,10 +154,5 @@ export async function updatePassword(input: ResetInput): Promise<AuthResult> {
   if (!data.user) return { ok: false, error: "This reset link has expired. Request a new one." };
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return error.code === "weak_password" ? { ok: false, field: "password", error: "That password is too easy to guess. Try a longer, less common one." } : GENERIC;
-  redirect("/account");
-}
-
-export async function logout() {
-  if (isSupabaseConfigured) await (await createSupabaseServer()).auth.signOut();
-  redirect("/login");
+  redirect(`${APP_URL}/dashboard`);
 }

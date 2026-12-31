@@ -4,11 +4,20 @@ import Link from "next/link";
 import { SignupForm } from "@/components/auth/signup-form";
 import { AuthCard } from "@/components/auth/ui";
 import { siteConfig } from "@/config/site";
+import { APP_URL } from "@/config/app-url";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { createSupabaseServer } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = pageMeta({ title: "Start your 7-day free trial", description: "Create your Papr account. 7-day free trial, no credit card required. Send proposals, create GST invoices and track what every client owes.", path: "/signup" });
 
-export default function SignupPage() {
+export const dynamic = "force-dynamic";
+
+export default async function SignupPage() {
+  if (isSupabaseConfigured) {
+    const { data } = await (await createSupabaseServer()).auth.getUser();
+    if (data.user) redirect(`${APP_URL}/dashboard`);
+  }
   return (
     <AuthCard
       title={`Start your ${siteConfig.trial.days}-day free trial`}

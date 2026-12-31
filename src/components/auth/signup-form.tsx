@@ -9,6 +9,7 @@ import { Check, Circle } from "lucide-react";
 import { signUp } from "@/lib/auth/actions";
 import { passwordRules, signUpSchema, type SignUpInput } from "@/lib/validations/auth";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
 import { SocialButtons } from "./social-buttons";
 import { Field, FormError, NotConfigured, PasswordInput, Submit, TextInput } from "./ui";
 
@@ -27,7 +28,7 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
     setFormError(null);
     start(async () => {
       const res = await signUp(values);
-      if (res.ok) return router.push(`/signup/verify?email=${encodeURIComponent(values.email)}`);
+      if (res.ok) return router.push(`/verify-email?email=${encodeURIComponent(values.email)}`);
       if (res.field === "email" || res.field === "password") setError(res.field, { message: res.error });
       else setFormError(res.error);
     });
@@ -36,7 +37,7 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
   return (
     <>
     <SocialButtons configured={configured} verb="Sign up with">
-      By continuing with a provider you agree to our <Link href="/terms" className="underline underline-offset-4 hover:text-white">Terms</Link> and <Link href="/privacy" className="underline underline-offset-4 hover:text-white">Privacy Policy</Link>.
+      By continuing with a provider you agree to our <a href={`${siteConfig.url}/terms`} className="underline underline-offset-4 hover:text-white">Terms</a> and <a href={`${siteConfig.url}/privacy`} className="underline underline-offset-4 hover:text-white">Privacy Policy</a>.
     </SocialButtons>
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       {!configured && <NotConfigured />}
@@ -71,7 +72,7 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
       <div>
         <label className="flex items-start gap-3 text-sm leading-relaxed">
           <input type="checkbox" className="terms-checkbox mt-0.5 size-5 shrink-0 cursor-pointer appearance-none rounded-md border-2 border-white/50 bg-transparent bg-center bg-no-repeat transition-colors checked:border-[#ED2830] checked:bg-[#ED2830] hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[invalid=true]:border-[#ED2830]" aria-invalid={!!errors.acceptTerms} {...register("acceptTerms")} />
-          <span>I agree to the <Link href="/terms" target="_blank" className="underline underline-offset-4">Terms and Conditions</Link> and the <Link href="/privacy" target="_blank" className="underline underline-offset-4">Privacy Policy</Link>.</span>
+          <span>I agree to the <a href={`${siteConfig.url}/terms`} target="_blank" className="underline underline-offset-4">Terms and Conditions</a> and the <a href={`${siteConfig.url}/privacy`} target="_blank" className="underline underline-offset-4">Privacy Policy</a>.</span>
         </label>
         {errors.acceptTerms && <p role="alert" className="mt-1.5 text-sm text-accent">{errors.acceptTerms.message}</p>}
       </div>

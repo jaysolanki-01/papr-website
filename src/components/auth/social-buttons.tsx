@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Image from "next/image";
+import { siteConfig } from "@/config/site";
 import { signInWithProvider, type SocialProvider } from "@/lib/auth/actions";
 import { FormError } from "./ui";
 
@@ -26,10 +27,20 @@ function MicrosoftLogo() {
   );
 }
 
+function LinkedInLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
+      <rect width="24" height="24" rx="4" fill="#0A66C2" />
+      <path fill="#fff" d="M6.94 9.5H4.2V19h2.74V9.5zM5.57 5a1.59 1.59 0 100 3.18 1.59 1.59 0 000-3.18zM19.8 13.6c0-2.6-1.4-4.3-3.6-4.3-1.2 0-2.1.6-2.5 1.3V9.5H11V19h2.74v-5.1c0-1.3.6-2.2 1.8-2.2 1.1 0 1.7.8 1.7 2.2V19H20v-5.4z" />
+    </svg>
+  );
+}
+
 const META: Record<SocialProvider, { name: string; icon: React.ReactNode }> = {
   google: { name: "Google", icon: <GoogleG /> },
   microsoft: { name: "Microsoft", icon: <MicrosoftLogo /> },
-  claude: { name: "Claude", icon: <Image src="/brand/claude-icon.png" alt="" width={18} height={18} style={{ width: 18, height: 18 }} /> },
+  linkedin: { name: "LinkedIn", icon: <LinkedInLogo /> },
+  claude: { name: "Claude", icon: <Image unoptimized src={`${siteConfig.url}/brand/claude-icon.png`} alt="" width={18} height={18} style={{ width: 18, height: 18 }} /> },
 };
 
 /**
@@ -37,7 +48,7 @@ const META: Record<SocialProvider, { name: string; icon: React.ReactNode }> = {
  * Only list a provider once it is switched on in Supabase. ChatGPT is not offered: OpenAI limits "Sign in with ChatGPT" to selected partners.
  */
 function enabledProviders(): SocialProvider[] {
-  const raw = process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? "google,microsoft";
+  const raw = process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? "google,microsoft,linkedin";
   return raw.split(",").map((x) => x.trim().toLowerCase()).filter((x): x is SocialProvider => x in META);
 }
 
