@@ -45,7 +45,7 @@ export function Navigation({ links }: { links: NavLink[] }) {
           ))}
         </ul>
         <div className="hidden items-center gap-2 md:flex">
-          <Link href={`${APP_URL}/login`} className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-white">Login</Link>
+          <Link href="https://app.paprnow.in/login" className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-white">Login</Link>
           <Button href={`${APP_URL}/signup`} className="min-h-10 px-5 text-sm">
             Start free trial
           </Button>
@@ -80,7 +80,7 @@ export function Navigation({ links }: { links: NavLink[] }) {
                     </li>
                   ))}
                   <li>
-                    <Link href={`${APP_URL}/login`} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-medium text-white hover:bg-white/5">Login</Link>
+                    <Link href="https://app.paprnow.in/login" onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-medium text-white hover:bg-white/5">Login</Link>
                   </li>
                 </ul>
                 <Button href={`${APP_URL}/signup`} onClick={() => setOpen(false)} className="mt-2 w-full">

@@ -530,7 +530,7 @@ export const specs = {
           { label: "Pricing", href: "/pricing" },
         ] },
         { title: "Resources", links: [{ label: "Blog", href: "/blog" }] },
-        { title: "Get started", links: [{ label: "Start free trial", href: `${APP_URL}/signup` }, { label: "Sign in", href: `${APP_URL}/login` }] },
+        { title: "Get started", links: [{ label: "Start free trial", href: `${APP_URL}/signup` }, { label: "Sign in", href: "https://app.paprnow.in/login" }] },
         { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms and Conditions", href: "/terms" }] },
       ],
       contactEmail: "support@paprnow.in",
