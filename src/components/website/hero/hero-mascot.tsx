@@ -39,7 +39,9 @@ export function HeroMascot({ className }: { className?: string }) {
         io.disconnect();
         import("../../mascot/work/work-scene").then(({ createWorkScene }) => {
           if (cancelled) return;
-          dispose = createWorkScene(el, { auto: true, camera: "threeQuarter", zoomOut: 1.22 }).dispose;
+          // Wide screens: the slot overlaps the headline's edge, so pull back and slide the scene right.
+          const wide = matchMedia("(min-width: 1024px)").matches;
+          dispose = createWorkScene(el, { auto: true, camera: "threeQuarter", zoomOut: wide ? 1.32 : 1.12, offsetX: wide ? 0.07 : 0 }).dispose;
         });
       },
       { rootMargin: "200px" },
