@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/animations/reveal";
 import { getContent } from "@/lib/content";
-import { ClaudeDemo } from "./claude-demo";
+import { ClaudeStage } from "./claude-stage";
 
 export async function ClaudeSection() {
   const c = await getContent("home.claude");
@@ -16,7 +16,7 @@ export async function ClaudeSection() {
             {c.intro && <p className="mt-5 text-lg leading-relaxed text-muted">{c.intro}</p>}
           </div>
         </Reveal>
-        <ClaudeDemo />
+        <ClaudeStage />
       </div>
     </section>
   );

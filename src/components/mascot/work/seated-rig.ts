@@ -5,6 +5,12 @@ import { SHOULDER } from "../mascot-assets";
 import { pointChildLimb, pointLimb, solveTwoBone } from "./ik";
 import type { Laptop } from "./laptop";
 import type { Params } from "./states";
+
+/** What the rig needs to know about the Claude orb. */
+export interface OrbTarget {
+  position: THREE.Vector3;
+  radius: number;
+}
 import { applyHand, buildUpperBody, type Nodes } from "./upper-body";
 
 export const PELVIS = new THREE.Vector3(0, 0.48, -0.05);
@@ -26,6 +32,7 @@ const HAND = {
   typing: [0.6, 0.5, 0.55, 0.62, 0.68, 0.08],
   thumbsUp: [0, 1, 1, 1, 1, 0],
   chin: [0.5, 0.55, 0.6, 0.66, 0.72, 0.1],
+  point: [0.3, 0, 1, 1, 1, 0.12], // index out, the rest curled
 };
 
 interface Typist {
@@ -115,6 +122,13 @@ export function createSeatedMascot(A: MascotAssets, ground: (x: number, z: numbe
   const v = { key: new THREE.Vector3(), rest: new THREE.Vector3(), chin: new THREE.Vector3(), cheer: new THREE.Vector3(), tgt: new THREE.Vector3(), pole: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3() };
   const inv = new THREE.Matrix4();
   const twist = new THREE.Quaternion();
+  const q1 = new THREE.Quaternion();
+  const q2 = new THREE.Quaternion();
+  const q3 = new THREE.Quaternion();
+  const qId = new THREE.Quaternion();
+  const orbT = new THREE.Vector3();
+  const look = new THREE.Vector3();
+  const w = { thumb: new THREE.Vector3(), point: new THREE.Vector3(), f: new THREE.Vector3(), t: new THREE.Vector3() };
 
   const turn = (o: THREE.Object3D, x: number, y: number, z: number, k: number) => {
     eul.set(x, y, z);
@@ -144,7 +158,7 @@ export function createSeatedMascot(A: MascotAssets, ground: (x: number, z: numbe
     return a;
   }
 
-  function update(t: number, dt0: number, p: Params, laptop: Laptop, pointer: { x: number; y: number }) {
+  function update(t: number, dt0: number, p: Params, laptop: Laptop, pointer: { x: number; y: number }, modeT = 0, orb?: OrbTarget) {
     const dt = Math.min(dt0, 0.05);
     const breath = Math.sin(t * 1.7);
 
@@ -167,8 +181,29 @@ export function createSeatedMascot(A: MascotAssets, ground: (x: number, z: numbe
     }
     gaze.x = damp(gaze.x, gaze.tx, 5, dt);
     gaze.y = damp(gaze.y, gaze.ty, 5, dt);
-    const focus = 1 - Math.max(p.rCheer, p.rRest) * 0.5;
-    turn(n.head, p.headPitch + gaze.y * focus - pointer.y * 0.06, p.headYaw + gaze.x * focus + pointer.x * 0.1, p.headRoll + Math.sin(t * 0.5) * 0.02, 1 - Math.exp(-dt * 7));
+    const focus = 1 - Math.max(p.rCheer, p.rRest, p.lookOrb) * 0.5;
+    // Two small nods, eased in by p.nod and timed from the start of the state.
+    const nodBump = modeT > 0.35 && modeT < 1.75 ? 0.5 - 0.5 * Math.cos(((modeT - 0.35) / 0.7) * Math.PI * 2) : 0;
+    const wantsOrb = orb !== undefined && (p.lookOrb > 0.001 || p.pointR > 0.001);
+    let orbYaw = 0;
+    let orbPitch = 0;
+    if (wantsOrb) {
+      // The orb in torso space (the torso has just been leaned and breathed this frame)
+      lean.updateWorldMatrix(true, true);
+      inv.copy(torso.matrixWorld).invert();
+      orbT.copy(orb.position).applyMatrix4(inv);
+      look.setFromMatrixPosition(n.head.matrixWorld).applyMatrix4(inv);
+      look.subVectors(orbT, look);
+      orbYaw = THREE.MathUtils.clamp(Math.atan2(look.x, look.z), -0.75, 0.75);
+      orbPitch = THREE.MathUtils.clamp(-Math.atan2(look.y, Math.hypot(look.x, look.z)), -0.4, 0.3);
+    }
+    turn(
+      n.head,
+      p.headPitch + gaze.y * focus - pointer.y * 0.06 + p.lookOrb * orbPitch * 0.75 + p.nod * nodBump * 0.2,
+      p.headYaw + gaze.x * focus + pointer.x * 0.1 + p.lookOrb * orbYaw * 0.8,
+      p.headRoll + Math.sin(t * 0.5) * 0.02,
+      1 - Math.exp(-dt * 7),
+    );
 
     for (const side of ["R", "L"] as const) {
       const sh = n[`sh${side}`];
@@ -210,24 +245,48 @@ export function createSeatedMascot(A: MascotAssets, ground: (x: number, z: numbe
       v.chin.setFromMatrixPosition(n.chin.matrixWorld).applyMatrix4(inv);
       v.cheer.set(s * 0.74, 0.58 + Math.sin(t * 5) * 0.012, 0.5);
 
-      v.tgt.copy(v.key).lerp(v.rest, wRest).lerp(v.chin, wChin).lerp(v.cheer, wCheer);
-      v.pole.set(s * 0.6, -1, -0.45).lerp(v.a.set(s * 0.9, -1, -0.15), wChin).lerp(v.b.set(s * 0.85, -0.55, -0.3), wCheer);
+      const wPoint = side === "R" && wantsOrb ? p.pointR : 0;
+      const wThumb = side === "R" ? p.thumbR : 0;
+      w.thumb.set(0.6, 0.3, 0.4);
+      if (wPoint > 0.001) {
+        // Reach toward the orb, stopping short so the fingertip keeps a gap from it.
+        const sh0 = n.shR.position;
+        w.f.subVectors(orbT, sh0);
+        const dist = w.f.length();
+        w.f.divideScalar(dist || 1);
+        w.point.copy(sh0).addScaledVector(w.f, THREE.MathUtils.clamp(dist - (orb?.radius ?? 0.16) - 0.1 - 0.4, 0.4, 0.6));
+      } else w.point.copy(v.key);
+
+      v.tgt.copy(v.key).lerp(v.rest, wRest).lerp(v.chin, wChin).lerp(v.cheer, wCheer).lerp(w.thumb, wThumb).lerp(w.point, wPoint);
+      v.pole.set(s * 0.6, -1, -0.45).lerp(v.a.set(s * 0.9, -1, -0.15), wChin).lerp(v.b.set(s * 0.85, -0.55, -0.3), wCheer).lerp(v.c.set(s * 0.55, -1, -0.35), Math.max(wPoint, wThumb));
 
       const sh = n[`sh${side}`];
       solveTwoBone(sh.position, v.tgt, ARM1, ARM2, v.pole, ik.elbow, ik.wrist);
       pointLimb(n[`arm${side}`].quaternion, sh.position, ik.elbow);
       pointChildLimb(n[`elbow${side}`].quaternion, n[`arm${side}`].quaternion, ik.elbow, ik.wrist);
       // Palm turns down for typing and rests a little open otherwise.
-      const pron = lerp(0.2, 0.95, Math.max(typeAmt, 0.0)) * (1 - wCheer) * (1 - wChin * 0.5);
+      const pron = lerp(0.2, 0.95, Math.max(typeAmt, 0.0)) * (1 - wCheer) * (1 - wChin * 0.5) * (1 - wPoint * 0.5) * (1 - wThumb * 0.7);
       twist.setFromAxisAngle(Y, s * (Math.PI / 2) * pron);
+      if (wPoint > 0.001) {
+        // Turn the hand so the pointing finger lines up with the orb, not just with the forearm.
+        q1.copy(n.armR.quaternion).multiply(n.elbowR.quaternion); // forearm frame in torso space
+        w.f.subVectors(ik.wrist, ik.elbow).normalize();
+        w.t.subVectors(orbT, ik.wrist).normalize();
+        q2.setFromUnitVectors(w.f, w.t);
+        q2.slerp(qId, 1 - wPoint * 0.9);
+        q3.copy(q1).invert();
+        q2.premultiply(q3).multiply(q1); // into the forearm's own frame
+        twist.premultiply(q2);
+      }
       n[`wrist${side}`].quaternion.slerp(twist, 1 - Math.exp(-dt * 8));
 
       // Fingers: hover over the keys while typing, curl into a thumbs-up to celebrate, tuck under the chin.
       const target = sim.curl;
       for (let i = 0; i < 6; i++) {
         let base = lerp(HAND.relaxed[i], HAND.typing[i], clamp01(typeAmt));
-        base = lerp(base, HAND.thumbsUp[i], wCheer);
+        base = lerp(base, HAND.thumbsUp[i], Math.max(wCheer, wThumb));
         base = lerp(base, HAND.chin[i], wChin);
+        base = lerp(base, HAND.point[i], wPoint);
         if (i >= 1 && i <= 4) base += sim.pulse[i - 1] * 0.32 * clamp01(a * 2);
         target[i] = damp(target[i], base, 16, dt);
       }

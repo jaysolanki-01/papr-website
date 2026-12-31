@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { frontDecal, planeMark, puck, arcTube, superEllipsoid, surfaceHit, taperedCapsule } from "./geometry";
+import { frontDecal, puck, arcTube, superEllipsoid, surfaceHit, taperedCapsule } from "./geometry";
 import { createMaterials } from "./materials";
 
 /** Joint pivots, in the parent's space. */

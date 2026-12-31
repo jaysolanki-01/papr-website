@@ -3,9 +3,10 @@ import { buildAssets, disposeAssets } from "../mascot-assets";
 import { createBeanBag } from "./bean-bag";
 import { createLaptop } from "./laptop";
 import { createSeatedMascot } from "./seated-rig";
-import { StateMachine, type WorkState } from "./states";
+import { createClaudeOrb } from "./claude-orb";
+import { DUO_STEP_STATE, StateMachine, duoSequence, type DuoState, type DuoStep, type WorkState } from "./states";
 
-export type WorkCamera = "threeQuarter" | "side" | "elevated" | "typing" | "screen";
+export type WorkCamera = "threeQuarter" | "side" | "elevated" | "typing" | "screen" | "duo" | "duoHands";
 
 interface CamDef {
   az: number;
@@ -20,6 +21,8 @@ export const WORK_CAMERAS: Record<WorkCamera, CamDef> = {
   side: { az: 1.42, el: 0.16, dist: 6.3, look: [0, 0.92, 0.2] },
   elevated: { az: 0.7, el: 0.62, dist: 6.4, look: [0, 0.8, 0.2] },
   typing: { az: 1.18, el: 0.5, dist: 3.5, look: [0, 0.95, 0.5] },
+  duo: { az: 0.55, el: 0.28, dist: 6.6, look: [0.3, 1.2, 0.45] },
+  duoHands: { az: -0.5, el: 0.3, dist: 4.4, look: [0.55, 1.1, 0.5] },
   screen: { az: 2.2, el: 0.2, dist: 3.4, look: [0, 1.0, 0.62] },
 };
 
@@ -33,12 +36,16 @@ export interface WorkSceneOptions {
   zoomOut?: number;
   /** Shifts the picture sideways by this fraction of the width (positive moves the scene right). */
   offsetX?: number;
+  /** Adds the Claude companion and switches to the duo state loop. Timings are seconds per step. */
+  duo?: boolean | { timings?: Partial<Record<DuoStep, number>> };
 }
 
 export interface WorkSceneController {
   setState(s: WorkState): void;
   setAuto(on: boolean): void;
   setCamera(c: WorkCamera): void;
+  /** Drives the duo scene from outside (for example the Claude demo). `null` returns to the timed loop. */
+  setDuoStep(step: DuoStep | null): void;
   getState(): WorkState;
   onState(fn: (s: WorkState) => void): () => void;
   dispose(): void;
@@ -120,6 +127,8 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
   laptop.object.position.copy(LAPTOP_POS);
   laptop.object.rotation.x = LAPTOP_TILT;
   scene.add(bag.object, mascot.object, laptop.object);
+  const duo = opts.duo ? createClaudeOrb(quality) : null;
+  if (duo) scene.add(duo.object);
 
   // Soft light from the screen onto the mascot's face and hands
   const glow = new THREE.PointLight(0xcfe0ff, 0.9, 3.2, 1.6);
@@ -151,8 +160,15 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
   // ---- state, camera, interaction ----
   const machine = new StateMachine();
   machine.auto = opts.auto ?? true;
+  if (opts.duo) machine.useSequence(duoSequence(typeof opts.duo === "object" ? opts.duo.timings : undefined));
   if (opts.state) machine.set(opts.state);
-  let camName: WorkCamera = opts.camera ?? "threeQuarter";
+  const offState = duo
+    ? machine.onChange((st) => {
+        if (st === "duo_done") duo.burst();
+        else if (st === "duo_handoff") duo.pulse();
+      })
+    : () => {};
+  let camName: WorkCamera = opts.camera ?? (opts.duo ? "duo" : "threeQuarter");
   const orbit = { yaw: 0, vel: 0, active: false, x: 0, applied: 0 };
   const camPos = new THREE.Vector3();
   const camLook = new THREE.Vector3(...WORK_CAMERAS[camName].look);
@@ -233,7 +249,8 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
 
     machine.update(dt);
     const p = machine.params;
-    mascot.update(t, dt, p, laptop, pointer);
+    duo?.update(t, dt, p, camera);
+    mascot.update(t, dt, p, laptop, pointer, machine.time, duo ?? undefined);
     bag.setSettle(p.bag);
     laptop.update(dt, t, machine.state, machine.time);
 
@@ -281,6 +298,17 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
       orbit.yaw = 0; // each camera starts from a clean orientation
       orbit.vel = 0;
     },
+    setDuoStep: (step) => {
+      if (!duo) return;
+      if (step === null) {
+        machine.setAuto(true);
+        return;
+      }
+      machine.setAuto(false);
+      const target: DuoState = DUO_STEP_STATE[step];
+      if (machine.state === target && step === "done") machine.restart();
+      else machine.set(target);
+    },
     getState: () => machine.state,
     onState: (fn) => machine.onChange(fn),
     dispose() {
@@ -292,6 +320,8 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
       canvas.removeEventListener("pointercancel", up);
+      offState();
+      duo?.dispose();
       mascot.dispose();
       bag.dispose();
       laptop.dispose();
@@ -303,6 +333,7 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
       blobTex.dispose();
       envRT.dispose();
       renderer.dispose();
+      renderer.forceContextLoss(); // release the GPU context now, not whenever the browser gets round to it
       canvas.remove();
     },
   };
