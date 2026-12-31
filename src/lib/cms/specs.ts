@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { APP_HOST } from "@/config/app-url";
 import { defaultPricing } from "@/config/pricing";
 import type { FieldDef } from "./types";
+import { APP_URL } from "@/config/app-url";
 
 const href = z.string().regex(/^(\/|#|https:\/\/|http:\/\/|mailto:)/, "Links must start with /, #, https:// or mailto:");
 const link = z.object({ label: z.string().min(1), href });
@@ -529,7 +530,7 @@ export const specs = {
           { label: "Pricing", href: "/pricing" },
         ] },
         { title: "Resources", links: [{ label: "Blog", href: "/blog" }] },
-        { title: "Get started", links: [{ label: "Start free trial", href: "/signup" }, { label: "Sign in", href: "/login" }] },
+        { title: "Get started", links: [{ label: "Start free trial", href: `${APP_URL}/signup` }, { label: "Sign in", href: "https://app.paprnow.in/login" }] },
         { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms and Conditions", href: "/terms" }] },
       ],
       contactEmail: "support@paprnow.in",
