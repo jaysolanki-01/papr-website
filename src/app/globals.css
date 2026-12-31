@@ -85,3 +85,9 @@ body {
 .prose-papr table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose-papr th, .prose-papr td { border: 1px solid var(--color-border); padding: 0.5em 0.8em; text-align: left; }
 .prose-papr > :first-child { margin-top: 0; }
+
+/* Terms checkbox on the signup form: visible border when empty, red with a white tick when checked */
+.terms-checkbox:checked {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 8.5l3 3 6-6.5'/></svg>");
+  background-size: 14px 14px;
+}

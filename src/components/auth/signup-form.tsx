@@ -70,7 +70,7 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
 
       <div>
         <label className="flex items-start gap-3 text-sm leading-relaxed">
-          <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#ED2830]" aria-invalid={!!errors.acceptTerms} {...register("acceptTerms")} />
+          <input type="checkbox" className="terms-checkbox mt-0.5 size-5 shrink-0 cursor-pointer appearance-none rounded-md border-2 border-white/50 bg-transparent bg-center bg-no-repeat transition-colors checked:border-[#ED2830] checked:bg-[#ED2830] hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[invalid=true]:border-[#ED2830]" aria-invalid={!!errors.acceptTerms} {...register("acceptTerms")} />
           <span>I agree to the <Link href="/terms" target="_blank" className="underline underline-offset-4">Terms and Conditions</Link> and the <Link href="/privacy" target="_blank" className="underline underline-offset-4">Privacy Policy</Link>.</span>
         </label>
         {errors.acceptTerms && <p role="alert" className="mt-1.5 text-sm text-accent">{errors.acceptTerms.message}</p>}
