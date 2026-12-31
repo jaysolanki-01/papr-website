@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Image from "next/image";
+import { siteConfig } from "@/config/site";
 import { signInWithProvider, type SocialProvider } from "@/lib/auth/actions";
 import { FormError } from "./ui";
 
@@ -39,7 +40,7 @@ const META: Record<SocialProvider, { name: string; icon: React.ReactNode }> = {
   google: { name: "Google", icon: <GoogleG /> },
   microsoft: { name: "Microsoft", icon: <MicrosoftLogo /> },
   linkedin: { name: "LinkedIn", icon: <LinkedInLogo /> },
-  claude: { name: "Claude", icon: <Image src="/brand/claude-icon.png" alt="" width={18} height={18} style={{ width: 18, height: 18 }} /> },
+  claude: { name: "Claude", icon: <Image unoptimized src={`${siteConfig.url}/brand/claude-icon.png`} alt="" width={18} height={18} style={{ width: 18, height: 18 }} /> },
 };
 
 /**

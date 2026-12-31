@@ -4,6 +4,7 @@ import { PostCard, formatDate } from "@/components/website/blog/post-card";
 import { Button } from "@/components/ui/button";
 import { articleJsonLd } from "@/lib/seo";
 import type { Post, PostSummary } from "@/types/content";
+import { APP_URL } from "@/config/app-url";
 
 export function ArticleView({ post, related, preview = false }: { post: Post; related: PostSummary[]; preview?: boolean }) {
   return (
@@ -38,7 +39,7 @@ export function ArticleView({ post, related, preview = false }: { post: Post; re
         <aside className="glass mt-14 rounded-2xl p-6 sm:p-8">
           <p className="text-xl font-semibold tracking-tight">Try Papr free for 7 days</p>
           <p className="mt-1 text-muted">Full access. No credit card required.</p>
-          <Button href="/signup" className="mt-5">Start free trial</Button>
+          <Button href={`${APP_URL}/signup`} className="mt-5">Start free trial</Button>
         </aside>
       </article>
       {related.length > 0 && (

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : null;
 
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "https://app.paprnow.in").replace(/\/+$/, "");
+const appHost = new URL(appUrl).host;
 const authPages = ["/login", "/signup", "/verify-email", "/forgot-password", "/reset-password", "/auth/callback"];
 
 const nextConfig: NextConfig = {
@@ -13,6 +14,11 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   poweredByHeader: false,
+  // The sign-in pages are also served at app.paprnow.in/login and /signup: the app forwards those paths here.
+  // "/site-static" is how their scripts and styles are fetched through the app's address (Next.js multi-zones).
+  assetPrefix: "/site-static",
+  // The forms post from app.paprnow.in, so that origin must be allowed for server actions
+  experimental: { serverActions: { allowedOrigins: [appHost] } },
   async redirects() {
     return [
       { source: "/signup/verify", destination: "/verify-email", permanent: true },
