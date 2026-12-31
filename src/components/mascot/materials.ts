@@ -4,7 +4,7 @@ import * as THREE from "three";
  * Adds a procedural micro-bump (fabric weave, skin pores, rubber grain) in object space, so it needs
  * no texture files and has no UV seams. `freq` is cells per unit, `amp` the relief height in units.
  */
-function addMicroBump(mat: THREE.MeshPhysicalMaterial, freq: number, amp: number) {
+export function addMicroBump(mat: THREE.MeshPhysicalMaterial, freq: number, amp: number) {
   mat.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vObjPos;")

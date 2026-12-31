@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { MascotViewer } from "./mascot-viewer";
 import { ANGLES, POSES, type MascotAngle, type MascotPose } from "./poses";
@@ -79,6 +80,9 @@ export function MascotPlayground() {
         <div className={surface}>
           <MascotViewer pose={pose} angle={angle} className="mx-auto max-h-[78vh] max-w-[820px]" />
           <p className="pointer-events-none absolute inset-x-0 top-4 text-center text-xs text-white/40">Drag to rotate</p>
+          <Link href="/mascot-preview/work" className="absolute right-4 top-3.5 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-xs text-muted backdrop-blur transition-colors hover:border-white/25 hover:text-foreground">
+            Working scene →
+          </Link>
         </div>
         <div className="space-y-7 lg:pt-2">
           <Segment label="Pose" options={Object.keys(POSES) as MascotPose[]} labels={POSE_LABEL} value={pose} onChange={setPose} />
