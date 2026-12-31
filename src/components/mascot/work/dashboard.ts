@@ -44,6 +44,91 @@ function plane(g: CanvasRenderingContext2D, x: number, y: number, s: number) {
   g.restore();
 }
 
+const TASKS = [
+  { label: "Draft invoice", detail: "INV-0042 · ₹50,000" },
+  { label: "Send proposal", detail: "Website revamp · Studio Nova" },
+  { label: "Track payment", detail: "Due in 7 days" },
+];
+
+/** The "Claude is working" panel: a coral spark, a shimmering progress bar and a task list that ticks over. */
+function drawClaudeTasks(g: CanvasRenderingContext2D, time: number, working: boolean, t: number) {
+  const done = working ? Math.min(2, 1 + Math.floor(t / 1.8)) : 0;
+  // spark mark beside the title
+  g.save();
+  g.translate(558, 281);
+  g.fillStyle = "#d97757";
+  for (let i = 0; i < 8; i++) {
+    g.rotate(Math.PI / 4);
+    g.beginPath();
+    g.roundRect(-1.8, -11, 3.6, i % 2 ? 7 : 10, 2);
+    g.fill();
+  }
+  g.restore();
+  // progress shimmer
+  g.fillStyle = C.panel2;
+  rr(g, 548, 306, 340, 10, 5);
+  g.fill();
+  const frac = working ? (done + 0.5) / 3 : 0.08;
+  g.fillStyle = "#d97757";
+  rr(g, 548, 306, 340 * frac, 10, 5);
+  g.fill();
+  const sx = 548 + ((time * 160) % (340 * frac + 60)) - 60;
+  const grad = g.createLinearGradient(sx, 0, sx + 60, 0);
+  grad.addColorStop(0, "rgba(255,255,255,0)");
+  grad.addColorStop(0.5, "rgba(255,255,255,0.55)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.save();
+  rr(g, 548, 306, 340 * frac, 10, 5);
+  g.clip();
+  g.fillStyle = grad;
+  g.fillRect(sx, 306, 60, 10);
+  g.restore();
+
+  TASKS.forEach((task, i) => {
+    const y = 350 + i * 76;
+    const complete = i < done;
+    const active = i === done;
+    g.fillStyle = active ? "rgba(217,119,87,0.12)" : "transparent";
+    rr(g, 540, y - 30, 356, 66, 14);
+    g.fill();
+    // status dot
+    if (complete) {
+      g.fillStyle = C.green;
+      g.beginPath();
+      g.arc(574, y + 3, 15, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "#06150e";
+      g.lineWidth = 3.5;
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      g.beginPath();
+      g.moveTo(567, y + 3);
+      g.lineTo(572, y + 8);
+      g.lineTo(581, y - 3);
+      g.stroke();
+    } else if (active) {
+      g.strokeStyle = "#d97757";
+      g.lineWidth = 3.5;
+      g.lineCap = "round";
+      g.beginPath();
+      g.arc(574, y + 3, 14, time * 5, time * 5 + Math.PI * 1.4);
+      g.stroke();
+    } else {
+      g.strokeStyle = "rgba(255,255,255,0.22)";
+      g.lineWidth = 2.5;
+      g.beginPath();
+      g.arc(574, y + 3, 14, 0, Math.PI * 2);
+      g.stroke();
+    }
+    g.fillStyle = complete || active ? C.text : C.muted;
+    g.font = "600 20px system-ui, sans-serif";
+    g.fillText(task.label, 604, y);
+    g.fillStyle = C.muted;
+    g.font = "400 16px system-ui, sans-serif";
+    g.fillText(complete ? task.detail : active ? "In progress…" : task.detail, 604, y + 24);
+  });
+}
+
 const BARS = [0.42, 0.55, 0.48, 0.66, 0.6, 0.78, 0.72, 0.9];
 const ROWS = [
   { name: "Studio Nova", id: "INV-1042", amt: "₹24,500", st: "Paid" },
@@ -56,7 +141,10 @@ const ROWS = [
  * `mode` follows the mascot's state: the dashboard idles while working, shows a draft being written while
  * thinking, and celebrates a payment landing on success. `t` is seconds in the current mode.
  */
-export function drawDashboard(g: CanvasRenderingContext2D, time: number, mode: WorkState, t: number) {
+export function drawDashboard(g: CanvasRenderingContext2D, time: number, rawMode: WorkState, t: number) {
+  // The duo states reuse the existing screens: idle is the working view, done is the success view.
+  const duoWork = rawMode === "duo_handoff" || rawMode === "duo_working";
+  const mode: WorkState = rawMode === "duo_done" ? "success" : rawMode === "duo_idle" || duoWork ? "working" : rawMode;
   const W = SCREEN_W;
   const H = SCREEN_H;
   g.clearRect(0, 0, W, H);
@@ -150,9 +238,11 @@ export function drawDashboard(g: CanvasRenderingContext2D, time: number, mode: W
   g.fill();
   g.fillStyle = C.text;
   g.font = "600 22px system-ui, sans-serif";
-  g.fillText(mode === "thinking" ? "New invoice" : "Recent transactions", 548, 288);
+  g.fillText(duoWork ? "Claude is working" : mode === "thinking" ? "New invoice" : "Recent transactions", duoWork ? 584 : 548, 288);
 
-  if (mode === "thinking") {
+  if (duoWork) {
+    drawClaudeTasks(g, time, rawMode === "duo_working", t);
+  } else if (mode === "thinking") {
     g.fillStyle = C.panel2;
     rr(g, 548, 312, 340, 52, 12);
     g.fill();
@@ -245,7 +335,7 @@ export function drawDashboard(g: CanvasRenderingContext2D, time: number, mode: W
   }
 
   // Working: a blinking caret in the title area, the "someone is typing" cue
-  if (mode === "working" || mode === "returning") {
+  if (!duoWork && (mode === "working" || mode === "returning")) {
     if (Math.floor(time * 1.8) % 2 === 0) {
       g.fillStyle = C.red;
       g.fillRect(262, 38, 3, 26);

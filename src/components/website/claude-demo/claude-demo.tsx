@@ -20,7 +20,10 @@ const STEPS = [
 
 const STEP_MS = 1100;
 
-export function ClaudeDemo() {
+/** Where the scripted demo is, for anything that wants to react to it (the Papr + Claude duo scene). */
+export type DemoPhase = "idle" | "handoff" | "working" | "done";
+
+export function ClaudeDemo({ onPhase }: { onPhase?: (phase: DemoPhase) => void } = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-120px" });
   const reduce = useSafeReducedMotion();
@@ -36,6 +39,12 @@ export function ClaudeDemo() {
   const done = reduce ? STEPS.length : progress;
 
   const finished = done >= STEPS.length;
+
+  // Report the phase: the request is handed over at the start, Claude works through the steps, then it is done.
+  const phase: DemoPhase = !inView ? "idle" : finished ? "done" : done === 0 ? "handoff" : "working";
+  useEffect(() => {
+    onPhase?.(phase);
+  }, [phase, run, onPhase]);
 
   return (
     <div ref={ref} className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.05fr_1fr]">
