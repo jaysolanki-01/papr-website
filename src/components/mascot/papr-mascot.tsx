@@ -177,8 +177,7 @@ export function PaprMascot({ pose, followPointer }: { pose: MascotPose; followPo
       <mesh geometry={A.shell} material={M.shell} position={[0.64, -0.03, 0]} dispose={null} />
       <mesh geometry={A.plate} material={M.hinge} position={[0.71, -0.03, 0]} dispose={null} />
       <group position={[0.727, -0.03, 0]} rotation={[0, Math.PI / 2, 0]} scale={0.1}>
-        <mesh geometry={A.mark.red} material={M.red} dispose={null} />
-        <mesh geometry={A.mark.white} material={M.white} dispose={null} />
+        <primitive object={A.makeLogo(false)} />
       </group>
       <mesh geometry={A.hinge} material={M.hinge} position={[0.64, 0.19, 0]} scale={[1, 1.1, 1.45]} dispose={null} />
     </group>
@@ -207,11 +206,10 @@ export function PaprMascot({ pose, followPointer }: { pose: MascotPose; followPo
         <mesh geometry={A.hoodBack} material={M.hoodie} position={[0, 0.4, -0.18]} dispose={null} />
         <mesh geometry={A.neck} material={M.skin} position={[0, 0.5, 0]} dispose={null} />
 
-        {/* Red Papr mark, set into the chest */}
+        {/* Papr logo on a badge, set into the chest */}
         <group position={A.chest.position} quaternion={A.chest.quaternion}>
           <group scale={0.25} position={[-0.02, 0, 0]} rotation={[0, 0, -0.05]}>
-            <mesh geometry={A.mark.red} material={M.red} dispose={null} />
-            <mesh geometry={A.mark.white} material={M.white} dispose={null} />
+            <primitive object={A.makeLogo(true)} />
           </group>
         </group>
 

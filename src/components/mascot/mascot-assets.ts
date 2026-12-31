@@ -108,9 +108,24 @@ export function buildAssets() {
     const bandEnd = g(new THREE.SphereGeometry(0.04, 16, 12));
 
     const eyeGeo = g(new THREE.SphereGeometry(1, 32, 24));
-    const mark = planeMark();
-    g(mark.red);
-    g(mark.white);
+    // The real Papr logo mark (public/brand/papr-mark.png), applied as a flat decal.
+    const logoTex = new THREE.TextureLoader().load("/brand/papr-mark.png");
+    logoTex.colorSpace = THREE.SRGBColorSpace;
+    logoTex.anisotropy = 8;
+    const logoGeo = g(new THREE.PlaneGeometry(1.2, 1.2));
+    const badgeGeo = g(new THREE.CircleGeometry(0.78, 48));
+    const logoMat = new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, alphaTest: 0.02, roughness: 0.5, envMapIntensity: 0.6, polygonOffset: true, polygonOffsetFactor: -4 });
+    const badgeMat = new THREE.MeshPhysicalMaterial({ color: "#f6f1e8", roughness: 0.75, sheen: 0.5, envMapIntensity: 0.6, polygonOffset: true, polygonOffsetFactor: -2 });
+    /** A fresh logo group (shared geometry and materials). With `badge`, sits on a cream disc so it reads on red cloth. */
+    const makeLogo = (badge: boolean) => {
+      const grp = new THREE.Group();
+      if (badge) grp.add(new THREE.Mesh(badgeGeo, badgeMat));
+      const m = new THREE.Mesh(logoGeo, logoMat);
+      m.position.set(badge ? 0.1 : 0, badge ? -0.05 : 0, 0.004);
+      m.scale.setScalar(badge ? 0.88 : 1);
+      grp.add(m);
+      return grp;
+    };
 
     // Placements found by casting onto the real surfaces, so nothing floats or sinks.
     const eyeL = frontDecal(head, -0.2, 0.03, -0.006);
@@ -130,7 +145,7 @@ export function buildAssets() {
       quat: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), stripeHit?.normal ?? new THREE.Vector3(1, 0, 0)),
     };
 
-    return { mats, geos, head, torso, pocket, hoodBack, collar, neck, upperArm, foreArm, cuff, joint, palm, fingerSeg, thumbA, thumbB, leg, legCuff, upper, sole, toeCap, lace, stripe, band, bandPad, shell, plate, cushion, hinge, bandEnd, eyeGeo, mark, eyeL, eyeR, chest, pocketAt, stringL, stringR, laceY, stripeAt };
+    return { mats, geos, head, torso, pocket, hoodBack, collar, neck, upperArm, foreArm, cuff, joint, palm, fingerSeg, thumbA, thumbB, leg, legCuff, upper, sole, toeCap, lace, stripe, band, bandPad, shell, plate, cushion, hinge, bandEnd, eyeGeo, makeLogo, logoTex, logoMat, badgeMat, eyeL, eyeR, chest, pocketAt, stringL, stringR, laceY, stripeAt };
 
 }
 
@@ -139,4 +154,7 @@ export type MascotAssets = ReturnType<typeof buildAssets>;
 export function disposeAssets(a: MascotAssets) {
   a.geos.forEach((g) => g.dispose());
   Object.values(a.mats).forEach((m) => m.dispose());
+  a.logoTex.dispose();
+  a.logoMat.dispose();
+  a.badgeMat.dispose();
 }

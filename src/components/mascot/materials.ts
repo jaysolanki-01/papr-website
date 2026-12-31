@@ -55,17 +55,17 @@ export function createMaterials() {
   addMicroBump(skin, 150, 0.0005);
 
   const shell = new THREE.MeshPhysicalMaterial({
-    color: C("#2a3fc6"),
+    color: C("#cf2029"),
     roughness: 0.34,
     clearcoat: 0.45,
     clearcoatRoughness: 0.22,
     envMapIntensity: 1.1,
   });
   const cushion = new THREE.MeshPhysicalMaterial({
-    color: C("#1b2a8e"),
+    color: C("#86121a"),
     roughness: 0.88,
     sheen: 0.8,
-    sheenColor: C("#6f86ff"),
+    sheenColor: C("#ff4d55"),
     sheenRoughness: 0.7,
     envMapIntensity: 0.6,
   });
@@ -73,10 +73,10 @@ export function createMaterials() {
   const hinge = new THREE.MeshPhysicalMaterial({ color: C("#2c2f3d"), roughness: 0.38, metalness: 0.75, envMapIntensity: 1.2 });
 
   const hoodie = new THREE.MeshPhysicalMaterial({
-    color: C("#2c44c4"),
+    color: C("#d8232c"),
     roughness: 0.9,
     sheen: 1,
-    sheenColor: C("#7d92ff"),
+    sheenColor: C("#ff4d55"),
     sheenRoughness: 0.55,
     envMapIntensity: 0.7,
   });
@@ -95,7 +95,7 @@ export function createMaterials() {
   addMicroBump(upper, 95, 0.0012);
   const sole = new THREE.MeshPhysicalMaterial({ color: C("#fbfaf6"), roughness: 0.78, envMapIntensity: 0.8 });
   addMicroBump(sole, 130, 0.0007);
-  const stripe = new THREE.MeshPhysicalMaterial({ color: C("#2339b5"), roughness: 0.55, clearcoat: 0.2, envMapIntensity: 0.8 });
+  const stripe = new THREE.MeshPhysicalMaterial({ color: C("#a3161e"), roughness: 0.55, clearcoat: 0.2, envMapIntensity: 0.8 });
   const lace = new THREE.MeshPhysicalMaterial({ color: C("#f7f5ef"), roughness: 0.85, sheen: 0.6, sheenColor: C("#ffffff"), envMapIntensity: 0.6 });
 
   const eye = new THREE.MeshPhysicalMaterial({ color: C("#08080c"), roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.6 });

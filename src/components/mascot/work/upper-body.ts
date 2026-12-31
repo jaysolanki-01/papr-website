@@ -50,8 +50,7 @@ export function buildUpperBody(A: MascotAssets, parent: THREE.Object3D, n: Nodes
   chest.quaternion.copy(A.chest.quaternion);
   const logo = grp(chest, null, [-0.02, 0, 0], 0.25);
   logo.rotation.z = -0.05;
-  add(logo, A.mark.red, M.red);
-  add(logo, A.mark.white, M.white);
+  logo.add(A.makeLogo(true));
 
   const capsule = new THREE.CapsuleGeometry(0.012, 0.13, 6, 12);
   const aglet = new THREE.CylinderGeometry(0.017, 0.017, 0.04, 14);
@@ -100,8 +99,7 @@ export function buildUpperBody(A: MascotAssets, parent: THREE.Object3D, n: Nodes
     add(cup, A.plate, M.hinge, { pos: [0.71, -0.03, 0] });
     const mark = grp(cup, null, [0.727, -0.03, 0], 0.1);
     mark.rotation.y = Math.PI / 2;
-    add(mark, A.mark.red, M.red);
-    add(mark, A.mark.white, M.white);
+    mark.add(A.makeLogo(false));
     add(cup, A.hinge, M.hinge, { pos: [0.64, 0.19, 0], scale: [1, 1.1, 1.45] });
   }
   // Where the right hand rests when the mascot is thinking: just below and in front of the chin.
