@@ -20,7 +20,7 @@ beforeEach(() => {
 
 describe("/auth/callback on the website", () => {
   it("a verified signup goes to onboarding in the app", async () => {
-    expect((await call("?code=abc&next=/onboarding")).to).toBe("https://app.paprnow.in/onboarding");
+    expect((await call("?code=abc&next=/account/onboarding")).to).toBe("https://app.paprnow.in/account/onboarding");
   });
   it("defaults to the app dashboard", async () => {
     expect((await call("?code=abc")).to).toBe("https://app.paprnow.in/dashboard");
@@ -39,7 +39,7 @@ describe("/auth/callback on the website", () => {
     expect((await call("?code=abc&next=/invoices")).to).toBe("https://www.paprnow.in/login?error=link");
   });
   it("token-hash links (email templates) verify the same way", async () => {
-    expect((await call("?token_hash=h&type=signup&next=/onboarding")).to).toBe("https://app.paprnow.in/onboarding");
+    expect((await call("?token_hash=h&type=signup&next=/account/onboarding")).to).toBe("https://app.paprnow.in/account/onboarding");
     expect(verifyOtp).toHaveBeenCalledWith({ type: "signup", token_hash: "h" });
     verifyOtp.mockResolvedValue({ error: { message: "expired" } });
     expect((await call("?token_hash=h&type=recovery")).to).toBe("https://www.paprnow.in/login?error=link");
