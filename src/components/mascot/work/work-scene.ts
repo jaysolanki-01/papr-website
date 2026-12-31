@@ -29,6 +29,8 @@ export interface WorkSceneOptions {
   auto?: boolean;
   /** Drag to orbit the camera. */
   interactive?: boolean;
+  /** Multiplies camera distance; above 1 pulls the camera back for tight slots. */
+  zoomOut?: number;
 }
 
 export interface WorkSceneController {
@@ -248,7 +250,7 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
     orbit.applied = orbit.active ? orbit.yaw : THREE.MathUtils.damp(orbit.applied, orbit.yaw, 16, dt);
     const c = WORK_CAMERAS[camName];
     const aspect = camera.aspect;
-    const dist = c.dist * Math.max(1, 1.0 / aspect) * (aspect > 1.9 ? 0.92 : 1);
+    const dist = c.dist * (opts.zoomOut ?? 1) * Math.max(1, 1.0 / aspect) * (aspect > 1.9 ? 0.92 : 1);
     const az = c.az + orbit.applied;
     const el = Math.max(c.el, 0.08);
     goal.set(Math.sin(az) * Math.cos(el) * dist, Math.max(0.35, c.look[1] + Math.sin(el) * dist), Math.cos(az) * Math.cos(el) * dist).add(new THREE.Vector3(c.look[0], 0, c.look[2]));
