@@ -1,5 +1,5 @@
 /** Privacy Policy text shown at /privacy until it is edited in the CMS (Legal → Privacy Policy). */
-export const PRIVACY_POLICY_BODY = `Effective date: 29/12/2026
+export const PRIVACY_POLICY_BODY = `Effective date: 31/12/2026
 
 ## Who we are
 
@@ -24,13 +24,14 @@ By creating an account, you confirm that you are at least 18 years old.
 
 We use this data with your consent or as the law otherwise permits. You can withdraw consent at any time, but parts of Papr may then stop working.
 
-We do not sell personal data or use it for third-party advertising.
+We do not sell personal data. On our marketing website only, and only if you allow it in the cookie banner, we use Google Analytics to measure visits and the Meta Pixel to measure and improve our ads (see “Cookies and browser storage” below).
 
 ## Who we share data with
 
 We share only what each service needs to do its job:
 
 • Hosting, database and email providers: Vercel (application hosting), Supabase (database, file storage and sign-in; data stored in Singapore) and Hostinger.
+• Google (Analytics) and Meta (Pixel): only if you allow Analytics or Advertising cookies on our marketing website. They receive page views and technical data such as your IP address and browser, never your name, email, GSTIN or invoice data.
 • Razorpay: payment links and payment status. Card and bank details are entered with Razorpay, not Papr.
 • Google or Microsoft: basic profile details if you use them to sign in.
 • Email and WhatsApp: documents you choose to send, and their recipients’ contact details.
@@ -44,7 +45,15 @@ The Claude connection is optional. If you connect it, Claude can access data in 
 
 ## Cookies and browser storage
 
-We use cookies or similar storage to keep you signed in and remember settings. We do not use analytics, tracking or advertising technologies.
+On our marketing website (www.paprnow.in) we ask before using any optional cookie. When you first visit you can choose “Accept all”, “Reject” or “Manage choices”. Until you choose, and if you choose “Reject”, no analytics or advertising cookies are set and no data is sent to Google or Meta. Your choice is remembered for 6 months. You can change it at any time with “Cookie settings” in the footer. Switching a category off deletes its cookies.
+
+| Cookie | Category | What it does | Set by | How long |
+| papr_consent | Necessary | Remembers your cookie choice | Papr | 6 months |
+| Sign-in session (sb-…-auth-token) | Necessary | Keeps you signed in after you log in to Papr | Papr (Supabase) | Until you sign out or your session ends |
+| _ga and _ga_ followed by our measurement ID | Analytics | Google Analytics: counts visits and the pages used | Google | Up to 2 years |
+| _fbp | Advertising | Meta Pixel: measures how our ads perform | Meta | Up to 3 months |
+
+Analytics and Advertising are off by default. We do not send your name, email address, GSTIN or invoice data to Google or Meta. Only page views and standard technical data are sent. Google and Meta handle that data under their own privacy policies, and may process it outside India.
 
 ## Security
 

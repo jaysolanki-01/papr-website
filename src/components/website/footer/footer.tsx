@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { siteConfig } from "@/config/site";
 import { getFooter } from "@/lib/content";
+import { CookieSettingsButton } from "@/components/website/consent/cookie-consent";
 
 export async function Footer() {
   const f = await getFooter();
@@ -39,7 +40,7 @@ export async function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>{f.copyright}</p>
+          <p>{f.copyright} · <CookieSettingsButton className="inline-flex min-h-8 items-center text-white underline underline-offset-4" /></p>
           <p>
             Papr by Sarvopaya · Built by{" "}
             <a href={siteConfig.builder.url} className="text-white underline underline-offset-4" rel="nofollow noopener noreferrer">
