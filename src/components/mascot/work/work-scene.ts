@@ -31,6 +31,8 @@ export interface WorkSceneOptions {
   interactive?: boolean;
   /** Multiplies camera distance; above 1 pulls the camera back for tight slots. */
   zoomOut?: number;
+  /** Shifts the picture sideways by this fraction of the width (positive moves the scene right). */
+  offsetX?: number;
 }
 
 export interface WorkSceneController {
@@ -201,6 +203,7 @@ export function createWorkScene(container: HTMLElement, opts: WorkSceneOptions =
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    if (opts.offsetX) camera.setViewOffset(w, h, -w * opts.offsetX, 0, w, h);
     camera.updateProjectionMatrix();
   };
   const ro = new ResizeObserver(resize);

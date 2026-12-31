@@ -74,7 +74,7 @@ export async function Hero() {
             )}
           </Reveal>
         </div>
-        <HeroMascot className="relative z-0 mx-auto mt-6 h-[300px] w-full max-w-[420px] sm:h-[360px] lg:absolute lg:-right-8 lg:top-10 lg:mt-0 lg:h-[560px] lg:w-[560px] lg:max-w-none xl:right-0" />
+        <HeroMascot className="relative z-0 mx-auto mt-6 h-[340px] w-full max-w-[460px] sm:h-[420px] sm:max-w-[600px] md:h-[500px] md:max-w-[720px] lg:absolute lg:-right-10 lg:top-6 lg:mt-0 lg:h-[580px] lg:w-[620px] lg:max-w-none" />
         <HeroVisual />
       </div>
     </section>
