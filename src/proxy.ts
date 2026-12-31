@@ -1,9 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { sessionCookieOptions } from "@/lib/auth/cookie-options";
 import { supabaseUrl, supabaseAnonKey } from "@/lib/supabase/env";
 
 /**
- * Keeps the Supabase session fresh and bounces signed-out visitors away from /admin and /account.
+ * Keeps the Supabase session fresh and bounces signed-out visitors away from /admin (the CMS). Customers use the app.
  * This is a first gate only: every admin page and action re-checks admin rights on the server.
  */
 export async function proxy(request: NextRequest) {
@@ -13,6 +14,7 @@ export async function proxy(request: NextRequest) {
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
+    cookieOptions: sessionCookieOptions(request.headers.get("x-forwarded-host") ?? request.headers.get("host")),
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(list) {
@@ -27,11 +29,11 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (!data.user && path !== "/admin/login") {
     const to = request.nextUrl.clone();
-    to.pathname = path.startsWith("/admin") ? "/admin/login" : "/login";
-    to.search = path.startsWith("/admin") ? "" : `?next=${encodeURIComponent(path)}`;
+    to.pathname = "/admin/login";
+    to.search = "";
     return NextResponse.redirect(to);
   }
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*", "/account"] };
+export const config = { matcher: ["/admin/:path*"] };

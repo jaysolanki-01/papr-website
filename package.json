@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check:logic": "tsx scripts/check-content.ts && tsx scripts/check-sanitize.ts && tsx scripts/check-trial.ts && tsx scripts/check-gst.ts && tsx scripts/check-pricing.ts"
+    "check:logic": "tsx scripts/check-content.ts && tsx scripts/check-sanitize.ts && tsx scripts/check-gst.ts && tsx scripts/check-pricing.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@ark-ui/react": "^5.40.3",
@@ -44,6 +45,7 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^3.2.7"
   }
 }

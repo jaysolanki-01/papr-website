@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,25 +9,44 @@ import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 import { SocialButtons } from "./social-buttons";
 import { Field, FormError, NotConfigured, PasswordInput, Submit, TextInput } from "./ui";
 
-export function LoginForm({ configured, next, linkError }: { configured: boolean; next?: string; linkError: boolean }) {
+const MAX_ATTEMPTS = 5;
+const LOCKOUT_SECONDS = 30;
+
+export function LoginForm({ configured, next, linkError, notice }: { configured: boolean; next?: string; linkError: boolean; notice?: string }) {
   const { register, handleSubmit, getValues, formState: { errors } } = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: "", password: "" }, mode: "onTouched" });
   const [pending, start] = useTransition();
-  const [error, setError] = useState<string | null>(linkError ? "That email link is invalid or has expired. Sign in, or request a new one." : null);
+  const [error, setError] = useState<string | null>(linkError ? "That email link is invalid or has expired. Sign in, or request a new one." : notice ?? null);
   const [unverified, setUnverified] = useState(false);
   const [resent, setResent] = useState<string | null>(null);
+  // Five wrong passwords lock the form for 30 seconds.
+  const attempts = useRef(0);
+  const lockedUntil = useRef(0);
 
-  const onSubmit = handleSubmit((v) => {
+  function submit(v: LoginInput) {
     setError(null); setUnverified(false); setResent(null);
+    if (Date.now() < lockedUntil.current) {
+      setError(`Too many failed attempts. Try again in ${Math.ceil((lockedUntil.current - Date.now()) / 1000)}s.`);
+      return;
+    }
     start(async () => {
-      const res = await login(v, next); // redirects on success
-      if (res && !res.ok) { setError(res.error); setUnverified(res.field === "unverified"); }
+      const res = await login(v, next); // redirects to the app on success
+      if (res && !res.ok) {
+        setUnverified(res.field === "unverified");
+        if (res.field === "unverified") { setError(res.error); return; }
+        attempts.current += 1;
+        if (attempts.current >= MAX_ATTEMPTS) {
+          lockedUntil.current = Date.now() + LOCKOUT_SECONDS * 1000;
+          attempts.current = 0;
+          setError(`Too many failed attempts. Locked for ${LOCKOUT_SECONDS}s.`);
+        } else setError(res.error);
+      }
     });
-  });
+  }
 
   return (
     <>
     <SocialButtons configured={configured} next={next} />
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form onSubmit={(e) => handleSubmit(submit)(e)} noValidate className="space-y-4">
       {!configured && <NotConfigured />}
       {error && <FormError>{error}</FormError>}
       {unverified && (

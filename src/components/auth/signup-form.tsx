@@ -27,7 +27,7 @@ export function SignupForm({ configured, trialDays }: { configured: boolean; tri
     setFormError(null);
     start(async () => {
       const res = await signUp(values);
-      if (res.ok) return router.push(`/signup/verify?email=${encodeURIComponent(values.email)}`);
+      if (res.ok) return router.push(`/verify-email?email=${encodeURIComponent(values.email)}`);
       if (res.field === "email" || res.field === "password") setError(res.field, { message: res.error });
       else setFormError(res.error);
     });
