@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseUrl, supabaseAnonKey } from "@/lib/supabase/env";
 
 /**
- * Keeps the Supabase session fresh and bounces signed-out visitors away from /admin and /account.
+ * Keeps the Supabase session fresh and bounces signed-out visitors away from /admin (the CMS). Customers sign in at the app.
  * This is a first gate only: every admin page and action re-checks admin rights on the server.
  */
 export async function proxy(request: NextRequest) {
@@ -27,11 +27,11 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (!data.user && path !== "/admin/login") {
     const to = request.nextUrl.clone();
-    to.pathname = path.startsWith("/admin") ? "/admin/login" : "/login";
-    to.search = path.startsWith("/admin") ? "" : `?next=${encodeURIComponent(path)}`;
+    to.pathname = "/admin/login";
+    to.search = "";
     return NextResponse.redirect(to);
   }
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*", "/account"] };
+export const config = { matcher: ["/admin/:path*"] };

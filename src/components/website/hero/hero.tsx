@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/animations/reveal";
 import { getContent } from "@/lib/content";
 import { HeroVisual } from "./hero-visual";
+import { APP_URL } from "@/config/app-url";
 
 export async function Hero() {
   const c = await getContent("home.hero");
@@ -58,7 +59,7 @@ export async function Hero() {
           </Reveal>
           <Reveal delay={0.18}>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href="/signup" className="min-h-12 px-7 text-base">
+              <Button href={`${APP_URL}/signup`} className="min-h-12 px-7 text-base">
                 {c.primaryCta}
               </Button>
               <Button href="#product" variant="glass" className="min-h-12 px-7 text-base">

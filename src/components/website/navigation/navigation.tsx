@@ -9,6 +9,7 @@ import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { NavLink } from "@/lib/content";
+import { APP_URL } from "@/config/app-url";
 
 export function Navigation({ links }: { links: NavLink[] }) {
   const [scrolled, setScrolled] = useState(false);
@@ -44,8 +45,8 @@ export function Navigation({ links }: { links: NavLink[] }) {
           ))}
         </ul>
         <div className="hidden items-center gap-2 md:flex">
-          <Link href="/login" className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-white">Login</Link>
-          <Button href="/signup" className="min-h-10 px-5 text-sm">
+          <Link href={`${APP_URL}/login`} className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-white">Login</Link>
+          <Button href={`${APP_URL}/signup`} className="min-h-10 px-5 text-sm">
             Start free trial
           </Button>
         </div>
@@ -79,10 +80,10 @@ export function Navigation({ links }: { links: NavLink[] }) {
                     </li>
                   ))}
                   <li>
-                    <Link href="/login" onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-medium text-white hover:bg-white/5">Login</Link>
+                    <Link href={`${APP_URL}/login`} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-2xl px-4 text-lg font-medium text-white hover:bg-white/5">Login</Link>
                   </li>
                 </ul>
-                <Button href="/signup" onClick={() => setOpen(false)} className="mt-2 w-full">
+                <Button href={`${APP_URL}/signup`} onClick={() => setOpen(false)} className="mt-2 w-full">
                   Start free trial
                 </Button>
                 <p className="px-2 pb-1 pt-3 text-center text-xs text-muted">7 days free. No credit card required.</p>

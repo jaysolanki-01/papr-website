@@ -1,4 +1,5 @@
 import type { PricingData } from "@/types/content";
+import { APP_URL } from "./app-url";
 
 /**
  * Default pricing. This is the single source of truth until Phase 3 moves it into
@@ -17,7 +18,7 @@ export const defaultPricing: PricingData = {
       monthlyPrice: 399,
       annualPrice: 3990, // 10 months' price: 2 months free
       popular: false,
-      cta: { label: "Start free trial", href: "/signup" },
+      cta: { label: "Start free trial", href: `${APP_URL}/signup` },
       highlights: [
         "1 user",
         "50 invoices/month",
@@ -35,7 +36,7 @@ export const defaultPricing: PricingData = {
       monthlyPrice: 799,
       annualPrice: 7990, // 10 months' price: 2 months free
       popular: true,
-      cta: { label: "Start free trial", href: "/signup" },
+      cta: { label: "Start free trial", href: `${APP_URL}/signup` },
       highlights: [
         "3 users",
         "200 invoices/month",
@@ -54,7 +55,7 @@ export const defaultPricing: PricingData = {
       monthlyPrice: 1499,
       annualPrice: 14990, // 10 months' price: 2 months free
       popular: false,
-      cta: { label: "Start free trial", href: "/signup" },
+      cta: { label: "Start free trial", href: `${APP_URL}/signup` },
       highlights: [
         "10 users",
         "500 invoices/month",

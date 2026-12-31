@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/animations/reveal";
 import { Button } from "@/components/ui/button";
 import { getContent } from "@/lib/content";
+import { APP_URL } from "@/config/app-url";
 
 export async function TrialCta() {
   const c = await getContent("home.cta");
@@ -15,7 +16,7 @@ export async function TrialCta() {
           </h2>
           {c.body && <p className="relative mx-auto mt-5 max-w-xl text-lg text-muted">{c.body}</p>}
           <div className="relative mt-9 flex justify-center">
-            <Button href="/signup" className="min-h-12 px-8 text-base">{c.button}</Button>
+            <Button href={`${APP_URL}/signup`} className="min-h-12 px-8 text-base">{c.button}</Button>
           </div>
         </div>
       </Reveal>
