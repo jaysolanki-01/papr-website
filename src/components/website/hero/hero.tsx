@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/animations/reveal";
 import { getContent } from "@/lib/content";
 import { HeroVisual } from "./hero-visual";
+import { HeroMascot } from "./hero-mascot";
 import { APP_URL } from "@/config/app-url";
 
 export async function Hero() {
@@ -16,7 +17,7 @@ export async function Hero() {
         style={{ background: "radial-gradient(closest-side, rgb(237 40 48 / 0.16), transparent)" }}
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-3xl">
+        <div className="relative z-10 max-w-3xl">
           {c.badge && (
             <Reveal>
               <a
@@ -73,6 +74,7 @@ export async function Hero() {
             )}
           </Reveal>
         </div>
+        <HeroMascot className="relative z-0 mx-auto mt-6 h-[300px] w-full max-w-[420px] sm:h-[360px] lg:absolute lg:-right-8 lg:top-10 lg:mt-0 lg:h-[560px] lg:w-[560px] lg:max-w-none xl:right-0" />
         <HeroVisual />
       </div>
     </section>
