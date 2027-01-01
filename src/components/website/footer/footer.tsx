@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { siteConfig } from "@/config/site";
 import { getFooter } from "@/lib/content";
+import { BeanBagMascot } from "./beanbag-mascot";
 
 export async function Footer() {
   const f = await getFooter();
@@ -23,6 +24,7 @@ export async function Footer() {
               {f.address && <p className="max-w-xs whitespace-pre-line">{f.address}</p>}
             </address>
           )}
+          <BeanBagMascot className="mt-8 hidden h-auto w-80 max-w-full sm:block" />
         </div>
         {f.columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>
