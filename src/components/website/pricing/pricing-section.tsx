@@ -5,7 +5,8 @@ import { SegmentGroup } from "@ark-ui/react/segment-group";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { annualOfferLabel, priceDisplay, type Interval } from "@/lib/pricing";
+import { annualOfferLabel, priceDisplay, pricingCtaHref, type Interval } from "@/lib/pricing";
+import { APP_URL } from "@/config/app-url";
 import type { PricingData } from "@/types/content";
 
 const options: { value: Interval; label: string }[] = [
@@ -85,7 +86,7 @@ export function PricingSection({ pricing, trialDays, planHeading: PlanHeading = 
                 )}
               </div>
               <Button
-                href={plan.cta.href}
+                href={pricingCtaHref(plan.cta.href, plan.id, interval, APP_URL)}
                 variant={plan.popular ? "primary" : "glass"}
                 className="mt-5 w-full"
                 {...(external ? { target: "_blank", rel: "noopener" } : {})}

@@ -63,3 +63,21 @@ export function priceDisplay(plan: Plan, interval: Interval, pricing: Pick<Prici
     gstNote: gstNote(total, pricing.gstPercent, "year"),
   };
 }
+
+/**
+ * The "Start free trial" link on a pricing card, tagged so signups can be traced to the plan and billing choice:
+ *   utm_source=paprnow_website  utm_medium=pricing_page  utm_campaign=free_trial  utm_content=<plan>_<monthly|annual>
+ * Only links into the Papr app get tags (never other sites), and tags already on the link are kept.
+ */
+export function pricingCtaHref(href: string, planId: string, interval: Interval, appUrl: string): string {
+  if (!href.startsWith(appUrl)) return href;
+  const url = new URL(href);
+  const tags: Record<string, string> = {
+    utm_source: "paprnow_website",
+    utm_medium: "pricing_page",
+    utm_campaign: "free_trial",
+    utm_content: `${planId.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_${interval}`,
+  };
+  for (const [k, v] of Object.entries(tags)) if (!url.searchParams.has(k)) url.searchParams.set(k, v);
+  return url.toString();
+}
